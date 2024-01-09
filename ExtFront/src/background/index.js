@@ -1,5 +1,6 @@
 console.log('background is running')
 
+// 这段代码没看
 chrome.runtime.onMessage.addListener((request) => {
   if (request.type === 'COUNT') {
     console.log('background has received a message from popup, and count is ', request?.count)
@@ -21,4 +22,9 @@ chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
       enabled: true
     }
     );
+});
+
+//接收contentscript消息，并将其存储在chrome.storage中
+chrome.runtime.onMessage.addListener(function(message, sender, sendResponse) {
+  chrome.storage.local.set({content: message.content});
 });

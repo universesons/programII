@@ -2,10 +2,9 @@
   <div class="container">
     <div class="scrollable-content">
       <!-- 题干部分 -->
-      <div class="question">
+      <div class="question" >
         <!-- 题干内容 -->
-        <h1>这是可滚动的主要内容</h1>
-        <h2>这是可滚动的主要内容</h2>
+        {{ content }}
       </div>
       <!-- 选择题选项部分 -->
       <div class="options">
@@ -38,15 +37,38 @@
 
 <script>
 export default {
+  data() {
+    return {
+      content: ''
+    };
+  },
   methods: {
     showNotUnderstand() {
       // 处理点击不会按钮的逻辑
     },
     skipQuestion() {
       // 处理点击跳过按钮的逻辑
+    },
+    //更新显示内容函数
+    updateContent(changes, namespace) {
+      for (let key in changes) {
+        if (key === 'content') {
+          let storageChange = changes[key];
+          this.content = storageChange.newValue;
+        }
+      }
     }
+  },
+  //当存储的数据发生变化时，就会调用updateContent方法
+  mounted() {
+    chrome.storage.onChanged.addListener(this.updateContent);
+  },
+  //移除了这个事件监听器，以防止在组件销毁后继续触发更新
+  beforeDestroy() {
+    chrome.storage.onChanged.removeListener(this.updateContent);
   }
 }
+
 </script>
 
 <style>
