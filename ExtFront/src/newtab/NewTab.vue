@@ -1,8 +1,5 @@
 <script setup lang="js">
 import { ref, onMounted, onUnmounted } from 'vue'
-
-const link = ref('https://github.com/guocaoyi/create-chrome-ext')
-
 const getTime = () => {
   const date = new Date()
   const hour = String(date.getHours()).padStart(2, '0')
@@ -56,7 +53,7 @@ body {
   margin: 0;
 }
 
-section::before {
+/* section::before {
   content: '';
   position: fixed;
   z-index: -1;
@@ -65,7 +62,7 @@ section::before {
   background-image: url('https://source.unsplash.com/random');
   background-size: cover;
   filter: blur(10px);
-}
+} */
 
 section {
   width: 100vw;
@@ -78,7 +75,7 @@ section {
 }
 
 h1 {
-  color: #42b983;
+  color: #66ccff;
   text-transform: uppercase;
   font-size: 6rem;
   margin: 2rem auto;

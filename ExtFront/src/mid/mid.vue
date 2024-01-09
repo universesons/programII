@@ -14,7 +14,8 @@
     },
     methods: {
       handleClick() {
-        alert('确定按钮被点击了！');
+        // alert('确定按钮被点击了！');
+        chrome.tabs.create({url: "../../newtab.html"});
       }
     }
   };
