@@ -1,5 +1,8 @@
-# ºöÂÔËùÓÐpycache
+# ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½pycache
 __pycache__/
 
-#ºöÂÔVsCodeÅäÖÃ
+ExtFront/build
+ExtFront/node_modules
+
+#ï¿½ï¿½ï¿½ï¿½VsCodeï¿½ï¿½ï¿½ï¿½
 .vscode/
