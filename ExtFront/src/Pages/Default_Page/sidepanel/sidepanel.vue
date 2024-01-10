@@ -1,27 +1,45 @@
 <template>
     <div>
       <div class="btn-box">
-        <button @click="goToPage('login')" class="btn">跳转到页面1</button>
-        <button @click="goToPage('programming')" class="btn">跳转到页面2</button>
-        <button @click="goToPage('choice')" class="btn">跳转到页面3</button>
-        <button @click="goToPage('answer')" class="btn">跳转到页面4</button>
-        <button @click="goToPage('Mid')" class="btn">跳转到页面5</button>
+        <!-- <button @click="goToPage('login')" class="btn">跳转到页面1</button> -->
+        <button @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')" class="btn">programming</button>
+        <button @click="gotoPage('../../../../HTML/subHTML/QuestionChoice.html')" class="btn">choice</button>
+        <button @click="gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')" class="btn">answer</button>
+        <!-- <button @click="goToPage('Mid')" class="btn">跳转到页面5</button> -->
       </div>
-        <router-view></router-view>
-          <!-- <button @click="goToPage('login')">跳转到页面1</button>
-          <button @click="goToPage('programming')">跳转到页面2</button>
-          <button @click="goToPage('choice')">跳转到页面3</button>
-          <button @click="goToPage('answer')">跳转到页面4</button> -->
-      
+      <div>
+        {{ content }}
+      </div>
     </div>
   </template>
   
   <script>
   export default {
-    methods: {
-      goToPage(page) {
-        this.$router.push('/' + page);
+    data(){
+      return{
+        content:''
       }
+    },
+    methods: {
+      gotoPage(page_url){
+        window.location.href = page_url;
+      },
+      updateContent(changes, namespace) {
+      for (let key in changes) {
+        if (key === 'content') {
+          let storageChange = changes[key];
+          this.content = storageChange.newValue;
+          }
+        }
+      }
+    },
+    //当存储的数据发生变化时，就会调用updateContent方法
+    mounted() {
+      chrome.storage.onChanged.addListener(this.updateContent);
+    },
+    //移除了这个事件监听器，以防止在组件销毁后继续触发更新
+    beforeDestroy() {
+      chrome.storage.onChanged.removeListener(this.updateContent);
     }
   }
   </script>
