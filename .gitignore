@@ -1,5 +1,9 @@
-# 忽略所有pycache
+#忽略所有pycache
 __pycache__/
+
+#忽略依赖库以及build文件
+ExtFront/build/
+ExtFront/node_modules/
 
 #忽略VsCode配置
 .vscode/
