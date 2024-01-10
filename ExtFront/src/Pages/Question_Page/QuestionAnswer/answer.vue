@@ -10,6 +10,7 @@
       <div id="reply-header">
         <h2>&nbsp;回复</h2>
         <div>
+          <button class="button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
           <button class="reply-button">不会</button>
           <button class="reply-button">跳过</button>
           <button class="reply-button">提交</button>
@@ -28,6 +29,11 @@ export default {
     return {
       reply: '' // 绑定回复文本框的数据
     }
+  },
+  methods:{
+    gotoPage(page_url){
+        window.location.href = page_url;
+      },
   }
 }
 </script>
