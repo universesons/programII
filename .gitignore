@@ -7,3 +7,6 @@ ExtFront/node_modules/
 
 #忽略VsCode配置
 .vscode/
+
+#忽略数据库文件
+db.sqlite3
