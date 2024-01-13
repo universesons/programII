@@ -2,10 +2,10 @@
   <div class="container">
     <div class="scrollable-content">
       <!-- 可滚动的内容 -->
-      <h1>可滚动的内容</h1>
-      <h2>可滚动的内容</h2>
+      <h1>header部分</h1>
+      <h2>题目显示部分</h2>
     <div>
-      <img src="../assets/HIT.png" id="logo">
+      <img src="../../../assets/HIT.png" id="logo">
     </div>
     </div>
     <div class="button-container">
@@ -72,7 +72,9 @@ export default{
   /* 可滚动的样式 */
 }
 #logo{
-  float: right;
-  width: 80px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 50px; 
 }
 </style>

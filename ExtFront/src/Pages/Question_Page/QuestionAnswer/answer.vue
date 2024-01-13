@@ -1,23 +1,21 @@
 <template>
   <div id="app">
     <div id="main-content">
-      <h1>这是可滚动的主要内容</h1>
-      <p>这里是一些内容...</p>
-      <!-- 省略部分内容 -->
-      <p>这里是一些内容...</p>
+      <h1>header部分</h1>
+      <p>问题部分</p>
     </div>
     <div id="reply-area">
       <div id="reply-header">
-        <h2>&nbsp;回复</h2>
+        <h2>&nbsp;回答</h2>
         <div>
-          <button class="button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
+          <button class="reply-button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
           <button class="reply-button">不会</button>
           <button class="reply-button">跳过</button>
           <button class="reply-button">提交</button>
         </div>
       </div>
       <div id="reply-body">
-        <textarea v-model="reply" placeholder="请输入你的回复..."></textarea>
+        <textarea v-model="reply" placeholder="请输入你的回答..."></textarea>
       </div>
     </div>
   </div>
@@ -64,8 +62,8 @@ export default {
   border-bottom: 1px solid #ccc;
 }
 .reply-button {
-  margin-left: 10px;
-  padding: 10px 20px;
+  margin-left: 6px;
+  padding: 10px 10px;
   font-size: 16px;
   border: none;
   border-radius: 5px;
