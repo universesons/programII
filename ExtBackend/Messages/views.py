@@ -1,11 +1,12 @@
 from django.shortcuts import render
-from rest_framework import viewsets
+from rest_framework import generics, viewsets
+from Messages.models import TextMessage
+from Messages.serializer import TextMessagesSerializer
 
-# Create your views here.
-from Messages.models import Answers
-from Messages.serializer import MessagesSerializer
+class TextMessageList(generics.ListCreateAPIView):
+    queryset = TextMessage.objects.all()
+    serializer_class = TextMessagesSerializer
 
-
-class MessagesViewSet(viewsets.ModelViewSet):
-    queryset = Answers.objects.all()
-    serializer_class = MessagesSerializer
+class TextMessageDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = TextMessage.objects.all()
+    serializer_class = TextMessagesSerializer

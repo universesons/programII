@@ -22,7 +22,7 @@
 
 <script>
 import { ref, onMounted } from 'vue'
-import { postAnswer } from '../api/api';
+import { postAnswer } from '../../../api/api';
 
 export default {
   data() {

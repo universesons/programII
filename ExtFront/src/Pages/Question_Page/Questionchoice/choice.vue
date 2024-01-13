@@ -29,6 +29,7 @@
      
     </div>
     <div class="button-container">
+      <button class="button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
       <button class="button" @click="showNotUnderstand">不会</button>
       <button class="button" @click="skipQuestion">跳过</button>
     </div>
@@ -57,7 +58,10 @@ export default {
           this.content = storageChange.newValue;
         }
       }
-    }
+    },
+    gotoPage(page_url){
+        window.location.href = page_url;
+      },
   },
   //当存储的数据发生变化时，就会调用updateContent方法
   mounted() {

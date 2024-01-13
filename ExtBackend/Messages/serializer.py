@@ -1,9 +1,8 @@
 from rest_framework import serializers
 
-from Messages.models import Answers
+from Messages.models import Message, TextMessage
 
-
-class MessagesSerializer(serializers.ModelSerializer):
+class TextMessagesSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Answers
-        fields = '__all__'
+        model = TextMessage
+        fields = ['id', 'content']

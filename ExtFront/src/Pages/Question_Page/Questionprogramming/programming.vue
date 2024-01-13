@@ -13,10 +13,19 @@
       <button class="button">跳过</button>
       <button class="button">继续</button>
       <button class="button">新建</button>
+      <button class="button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
     </div>
   </div>
 </template>
-<script></script>
+<script>
+export default{
+  methods:{
+    gotoPage(page_url){
+        window.location.href = page_url;
+      },
+  }
+}
+</script>
 <style>
 .container {
   position: relative;

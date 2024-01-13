@@ -14,10 +14,29 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
 from django.urls import path, include
+from django.contrib.auth.models import User
+from rest_framework import routers, serializers, viewsets
+
+# 定义API表示形式的序列化器.
+class UserSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = User
+        fields = ['url', 'username', 'email', 'is_staff']
+
+# 定义视图表现的视图集.
+class UserViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+
+# 方便的自动决定URL方式
+router = routers.DefaultRouter()
+router.register(r'users', UserViewSet)
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("api/", include('Messages.urls'))
+    path('', include(router.urls)),
+    path('api-auth/', include('rest_framework.urls')),
+    path('', include('Messages.urls')),
 ]
+
+urlpatterns += router.urls

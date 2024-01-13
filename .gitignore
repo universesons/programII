@@ -1,12 +1,12 @@
-#ºöÂÔËùÓĞpycache
+#å¿½ç•¥pycache
 __pycache__/
 
-#ºöÂÔÒÀÀµ¿âÒÔ¼°buildÎÄ¼ş
+#å¿½ç•¥buildç›¸å…³
 ExtFront/build/
 ExtFront/node_modules/
 
-#ºöÂÔVsCodeÅäÖÃ
+#å¿½ç•¥vscodeé…ç½®
 .vscode/
 
-#ºöÂÔÊı¾İ¿âÎÄ¼ş
+#å¿½ç•¥æœ¬åœ°æ•°æ®åº“
 db.sqlite3

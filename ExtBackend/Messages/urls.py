@@ -1,12 +1,10 @@
 from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-
 from Messages import views
-
-
-router = DefaultRouter()
-router.register('messages', views.MessagesViewSet)
+from rest_framework.urlpatterns import format_suffix_patterns
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('TextMessage/', views.TextMessageList.as_view()),
+    path('TextMessage/<int:pk>/', views.TextMessageDetail.as_view()),
 ]
+
+urlpatterns = format_suffix_patterns(urlpatterns)
