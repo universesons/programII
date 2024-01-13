@@ -37,7 +37,32 @@ methods: {
     }).catch(error => {
       console.error(error)
     })
-  }
+  },
+  captureScreen() {
+      // 使用屏幕捕获API获取屏幕流
+      navigator.mediaDevices.getDisplayMedia({video: true}).then(stream => {
+        // 创建一个video元素并设置其源为屏幕流
+        let video = document.createElement('video');
+        video.srcObject = stream;
+        video.onloadedmetadata = function() {
+          // 当video元素加载元数据后，播放video
+          video.play().then(() => {
+            // 创建一个canvas元素并设置其大小为屏幕的大小
+            let canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            // 将video的当前帧绘制到canvas上
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            // 将canvas的内容转换为图片（例如：png格式）
+            let imageUrl = canvas.toDataURL('image/png');
+            // 这里可以将imageUrl发送到后端
+            console.log(imageUrl);
+            // 停止屏幕流
+            stream.getTracks()[0].stop();
+          });
+        };
+      });
+    }
 },
 // 当存储的数据发生变化时，就会调用updateContent方法
 mounted() {
@@ -59,6 +84,8 @@ created(){
     <h1 class="title">header部分（未确定）</h1>
     <div>
       <button @click = "CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')">登录页面</button>
+      <button @click = "captureScreen">截图</button>
+      <!-- <button @click = ""></button> -->
     </div>
     <div>
       <img src="../../../assets/HIT.png" class="logo">

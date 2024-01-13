@@ -7,3 +7,4 @@ ExtFront/node_modules/
 
 #����VsCode����
 .vscode/
+*.sqlite3
