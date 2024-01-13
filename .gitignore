@@ -1,9 +1,12 @@
-#��������pycache
+#忽略pycache
 __pycache__/
 
-#�����������Լ�build�ļ�
+#忽略build相关
 ExtFront/build/
 ExtFront/node_modules/
 
-#����VsCode����
+#忽略vscode配置
 .vscode/
+
+#忽略本地数据库
+db.sqlite3
