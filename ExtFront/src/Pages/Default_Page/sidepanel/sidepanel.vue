@@ -8,6 +8,9 @@ data(){
   }
 },
 methods: {
+  CreateNewPage(page_url) {
+    chrome.tabs.create({url: page_url});
+    },
   gotoPage(page_url){
     window.location.href = page_url;
   },
@@ -54,6 +57,9 @@ created(){
 <template>
   <div class="panel">
     <h1 class="title">header部分（未确定）</h1>
+    <div>
+      <button @click = "CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')">登录页面</button>
+    </div>
     <div>
       <img src="../../../assets/HIT.png" class="logo">
     </div>
