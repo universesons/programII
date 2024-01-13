@@ -12,7 +12,7 @@
       <button class="button">复制</button>
       <button class="button">跳过</button>
       <button class="button">继续</button>
-      <button class="button">新建</button>
+      <button class="button" @click="CreateNewPage('../../../../HTML/subHTML/CompilerPage.html')">新建</button>
       <button class="button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
     </div>
   </div>
@@ -23,6 +23,9 @@ export default{
     gotoPage(page_url){
         window.location.href = page_url;
       },
+    CreateNewPage(page_url) {
+      chrome.tabs.create({url: page_url});
+    },
   }
 }
 </script>

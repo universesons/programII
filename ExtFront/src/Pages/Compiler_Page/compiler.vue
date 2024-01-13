@@ -1,0 +1,92 @@
+<script>
+
+</script>
+<template>
+    <div class="container">
+      <div class="problem-section">
+        <h1 class="problem-title">问题标题</h1>
+        <div class="problem-description">
+          <div>问题描述</div>
+          <div>示例</div>
+        </div>
+        <div class="problem-footer">
+        </div>
+      </div>
+      <div class="editor-section">
+        <div class="language-tabs">
+          <button class="tab">C++</button>
+          <!-- More tabs... -->
+        </div>
+        <textarea class="code-editor">
+          // 代码编辑器
+        </textarea>
+        <div class="editor-footer">
+          <button class="run-btn">运行代码</button>
+          <button class="submit-btn">提交</button>
+        </div>
+      </div>
+    </div>
+  </template>
+  
+  <style scoped>
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  height: calc(100vh - 40px);
+}
+
+.problem-section, .editor-section {
+  width: 45%;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.problem-title, .language-tabs {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.problem-description {
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.problem-footer, .editor-footer {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.language-tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.code-editor {
+  width: 100%;
+  height: 300px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  font-family: 'Courier New', monospace;
+}
+  .editor-footer {
+    display: flex;
+    justify-content: space-between;
+  }
+  </style>
+  

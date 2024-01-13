@@ -1,12 +1,6 @@
 <script>
 export default {
 methods: {
-    handleClick(page_url) {
-    chrome.tabs.create({url: page_url});
-    },
-    gotoPage(page_url){
-        window.location.href = page_url;
-    }
 }
 }
 </script>
