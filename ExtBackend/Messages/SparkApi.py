@@ -13,6 +13,15 @@ from wsgiref.handlers import format_date_time
 
 import websocket  # 使用websocket_client
 answer = ""
+text =[]
+
+appid = "6f2c8915"     #填写控制台中获取的 APPID 信息
+api_secret = "ZWE5NTJlNDZjMWU2MzY3NzVkMzE5Njc0"   #填写控制台中获取的 APISecret 信息
+api_key ="74ce91032c79517d3184f045857431e2"    #填写控制台中获取的 APIKey 信息
+
+domain = "generalv3"
+Spark_url = "ws://spark-api.xf-yun.com/v3.1/chat"
+
 
 class Ws_Param(object):
     # 初始化
@@ -133,4 +142,18 @@ def main(appid, api_key, api_secret, Spark_url,domain, question):
     ws.domain = domain
     ws.run_forever(sslopt={"cert_reqs": ssl.CERT_NONE})
 
+
+def getText(role,content):
+    text = []
+    jsoncon = {}
+    jsoncon["role"] = role
+    jsoncon["content"] = content
+    text.append(jsoncon)
+    return text
+
+def input_text(text):
+    question = getText("user",text)
+    answer = ""
+    main(appid,api_key,api_secret,Spark_url,domain,question)
+    return answer
 
