@@ -118,13 +118,13 @@ def gen_params(appid, domain,question):
         "parameter": {
             "chat": {
                 "domain": domain,
-                "temperature": 0.5,
+                "temperature": 0.7,
                 "max_tokens": 2048
             }
         },
         "payload": {
             "message": {
-                "text": question
+                "text": [{"role":"user","content": "请你扮演教师，每当我提供一段文本时，随机生成一个选择题或者填空题，我回答后给出解析。"}]+question
             }
         }
     }
