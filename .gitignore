@@ -10,3 +10,6 @@ ExtFront/node_modules/
 
 #忽略本地数据库
 db.sqlite3
+
+#忽略密钥
+LLM/config.py

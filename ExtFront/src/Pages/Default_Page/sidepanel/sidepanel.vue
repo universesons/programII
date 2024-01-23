@@ -1,6 +1,6 @@
 <script>
-import { getAnswers, postAnswer, postContent } from '../../../api/api.js'
-
+import { getTextMessage,postTextMessage } from '../../../api/api.js'
+import * as utils from './utils.js'
 export default {
 data(){
   return{
@@ -22,47 +22,66 @@ methods: {
       }
     }
   },
-  // 使用getAnswers函数获取内容
-  fetchAnswers() {
-    getAnswers().then(response => {
-      this.answers = response.data
-    }).catch(error => {
-      console.error(error)
-    })
-  },
-  // 使用sendContent函数发送内容
   sendContent() {
-    postContent(this.content).then(response => {
+    postTextMessage(this.content).then(response => {
       console.log(response.data)
     }).catch(error => {
       console.error(error)
     })
   },
-  captureScreen() {
-      // 使用屏幕捕获API获取屏幕流
-      navigator.mediaDevices.getDisplayMedia({video: true}).then(stream => {
-        // 创建一个video元素并设置其源为屏幕流
+  moniterLearningProgress(){
+    // 监听用户的学习进度
+  },
+  popProblem(){
+    // 弹出问题
+  },
+  // CaptureImg(){
+  //   utils.CaptureScreen()
+  // },
+  CaptureScreen(){
+    // 屏幕截图功能
+    let canvas = document.createElement('canvas');
+    let ctx = canvas.getContext('2d');
+
+    // 声明变量
+    let startX, startY, endX, endY;
+
+    document.addEventListener('mousedown', function(e) {
+        // 记录鼠标按下的位置
+        startX = e.pageX;
+        startY = e.pageY;
+    });
+
+    document.addEventListener('mouseup', async function(e) {
+        // 记录鼠标释放的位置
+        endX = e.pageX;
+        endY = e.pageY;
+
+        // 设置canvas的宽度和高度为鼠标选定的范围
+        canvas.width = endX - startX;
+        canvas.height = endY - startY;
+
+        // 获取屏幕的媒体流
+        let stream = await navigator.mediaDevices.getDisplayMedia({video: true});
         let video = document.createElement('video');
         video.srcObject = stream;
-        video.onloadedmetadata = function() {
-          // 当video元素加载元数据后，播放video
-          video.play().then(() => {
-            // 创建一个canvas元素并设置其大小为屏幕的大小
-            let canvas = document.createElement('canvas');
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            // 将video的当前帧绘制到canvas上
-            canvas.getContext('2d').drawImage(video, 0, 0);
-            // 将canvas的内容转换为图片（例如：png格式）
-            let imageUrl = canvas.toDataURL('image/png');
-            // 这里可以将imageUrl发送到后端
-            console.log(imageUrl);
-            // 停止屏幕流
-            stream.getTracks()[0].stop();
-          });
-        };
-      });
-    }
+        await new Promise(resolve => video.onplaying = resolve);
+        
+        // 将媒体流绘制到canvas上
+        ctx.drawImage(video, startX, startY, endX - startX, endY - startY, 0, 0, endX - startX, endY - startY);
+
+        // 将canvas上的图像转换为DataURL
+        let url = canvas.toDataURL('image/png');
+
+        // 创建一个新的<a>元素，设置它的href属性为DataURL，download属性为文件名
+        let a = document.createElement('a');
+        a.href = url;
+        a.download = 'screenshot.png';
+
+        // 模拟点击这个<a>元素，将截图保存到本地
+        a.click();
+    });
+}
 },
 // 当存储的数据发生变化时，就会调用updateContent方法
 mounted() {
@@ -72,9 +91,6 @@ mounted() {
 beforeDestroy() {
   chrome.storage.onChanged.removeListener(this.updateContent);
 },
-created(){
-  this.fetchAnswers()
-}
 }
 
 </script>
@@ -84,7 +100,7 @@ created(){
     <h1 class="title">header部分（未确定）</h1>
     <div>
       <button @click = "CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')">登录页面</button>
-      <button @click = "captureScreen">截图</button>
+      <button @click = "CaptureScreen()">截图</button>
       <!-- <button @click = ""></button> -->
     </div>
     <div>

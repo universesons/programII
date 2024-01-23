@@ -2,17 +2,17 @@ import asyncio
 import websocket
 
 async def handle_message(websocket, message):
-    # ´¦Àí WebSocket Á¬½Ó
+    # å¤„ç† WebSocket è¿æ¥
     print(message)
 
 async def main():
-    # ´´½¨ WebSocket ·şÎñÆ÷
+    # åˆ›å»º WebSocket æœåŠ¡å™¨
     server = websocket.serve(handle_message, "localhost", 8000)
 
-    # Æô¶¯ WebSocket ·şÎñÆ÷
+    # å¯åŠ¨ WebSocket æœåŠ¡å™¨
     await server.start()
 
-    # ×èÈûÖ÷Ïß³Ì
+    # é˜»å¡ä¸»çº¿ç¨‹
     await asyncio.sleep(None)
 
 if __name__ == "__main__":
