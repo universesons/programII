@@ -7,7 +7,7 @@ ExtFront/node_modules/
 
 #忽略配置
 .vscode/
-.idea/
+ExtBackend/.idea/
 
 #忽略本地数据库
 db.sqlite3
