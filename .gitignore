@@ -5,8 +5,9 @@ __pycache__/
 ExtFront/build/
 ExtFront/node_modules/
 
-#忽略vscode配置
+#忽略配置
 .vscode/
+.idea/
 
 #忽略本地数据库
 db.sqlite3
