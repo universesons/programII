@@ -14,7 +14,8 @@ from datetime import datetime
 from time import mktime
 from urllib.parse import urlencode
 from wsgiref.handlers import format_date_time
-from typing import Optional, List, Dict, Mapping, Any
+from typing import Optional, List, Dict, Mapping, Any, Tuple
+from pydantic import Field
 from langchain.llms.base import LLM
 from langchain.cache import InMemoryCache
   
@@ -84,7 +85,7 @@ def on_message(ws, message):
         if status == 2:
             ws.close()
             setattr(ws, "content", "".join(result_list))
-            print(result_list)
+            # print(result_list)
             result_list.clear()
   
   
@@ -100,8 +101,12 @@ class Spark(LLM):
     path = urlparse(gpt_url).path  # 路径目标解析
     max_tokens = 1024
     temperature = 0.5
-  
-  
+    dialogue: List[Tuple[str, str]] = Field(default_factory=list)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.dialogue = []
+
     @property
     def _llm_type(self) -> str:
         # 模型简介
@@ -134,8 +139,6 @@ class Spark(LLM):
         return url
   
     def _post(self, prompt):
-        #模型请求响应
-        #实际上是由main函数改过来的
         websocket.enableTrace(False)
         wsUrl = self._get_url()
         ws = websocket.WebSocketApp(wsUrl, on_message=on_message, on_error=on_error,
@@ -144,7 +147,12 @@ class Spark(LLM):
         setattr(ws, "temperature", self.temperature)
         setattr(ws, "max_tokens", self.max_tokens)
         ws.run_forever(sslopt={"cert_reqs": ssl.CERT_NONE})
-        return ws.content if hasattr(ws, "content") else ""
+        content = ws.content if hasattr(ws, "content") else ""
+        
+        # 将输入和输出添加到对话内容中
+        self.dialogue.append((prompt, content))
+        
+        return content
   
     def invoke(self, prompt: str,
               stop: Optional[List[str]] = None) -> str:
