@@ -162,7 +162,7 @@ class Spark(LLM):
     
     def _call(self, *args, **kwargs):
         return self.invoke(*args, **kwargs)
-  
+
     @property
     def _identifying_params(self) -> Mapping[str, Any]:
         """
@@ -172,4 +172,6 @@ class Spark(LLM):
             "url": self.gpt_url
         }
         return _param_dict
-  
+    
+
+# if __name__ == "__main__":
