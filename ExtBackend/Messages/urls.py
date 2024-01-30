@@ -1,10 +1,8 @@
-from django.urls import path, include
-from Messages import views
-from rest_framework.urlpatterns import format_suffix_patterns
+from django.urls import path
+from . import views
 
+app_name = "messages"
 urlpatterns = [
-    path('TextMessage/', views.TextMessageViewSet.as_view({'get': 'list',
-                                                           'post': 'create'})),
+    path("", views.index, name="index"),
+    path("<int:question_id>/", views.result, name="result"),
 ]
-
-urlpatterns = format_suffix_patterns(urlpatterns)
