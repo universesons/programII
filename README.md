@@ -115,7 +115,7 @@
 | pageNumber.currentPosition |  页面的标记位置 | String/float | null/-1 | 是    |
 
 ---
-- 接收字符串消息 **pageNumber.currentPosition**
+- 接收字符串消息 **pageNumber.questionNumber**
 
 请求地址： 
 请求参数：  
