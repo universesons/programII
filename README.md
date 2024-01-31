@@ -79,28 +79,53 @@
 
 请求地址：`/api/Operand`  
   
+简要说一下以下过程：
 ---
+首先在页面的生命周期内发送当前页面url至数据库，检查当前页面url是否被标记过。若为是，则返回是与本页标记的题目数量（设为n）与n个scrollbar位置，然后前端检测到页面运行到每个scrollbar位置后向页面发送scrollbar位置请求，返回设定好的题目类型与题目答案本身
+- 发送字符串消息 **currentUrl**
 
-# prompt工程说明
+请求地址： 
+请求参数：  
 
-1.需要对原内容进行简化为尽可能少的几个tokens，节省成本（后端-字符串处理）
+| 字段      | 说明    | 类型     | 默认值  | 是否必填 |
+|---------|-------|--------|------|------|
+| currentUrl |  当前页面Url | String | null | 是    |
 
-2.输入：几个tokens 输出：回答
+---
+- 接收字符串消息 **isMarkedUrl**
 
-回答格式：题目加选项（如果有的话）加答案
+请求地址： 
+请求参数：  
 
-题目要求：
+| 字段      | 说明    | 类型     | 默认值  | 是否必填 |
+|---------|-------|--------|------|------|
+| isMarkedUrl |  是否是标记过的Url | bool | false | 是    |
+| pageNumber |  页面编号 | int | -1 | 是    |
+| questionNumbers |  生成题目数量 | int | -1 | 是    |
+| scrollbarPositions| scrollbar位置 | list[float] | null | 是    |
 
-1.准确：尽可能贴近目标知识点
+---
+- 发送字符串消息 **pageNumber.currentPosition**
 
-2.深度，相关性，创新性，描述问题的准确性
+请求地址： 
+请求参数：  
 
-3.prompt的稳定性：输入确定，输出基本确定
+| 字段      | 说明    | 类型     | 默认值  | 是否必填 |
+|---------|-------|--------|------|------|
+| pageNumber.currentPosition |  页面的标记位置 | String/float | null/-1 | 是    |
 
-答案要求：准确
+---
+- 接收字符串消息 **pageNumber.currentPosition**
 
-对于选择题，需要附带选项
+请求地址： 
+请求参数：  
 
-对于简答题，无特殊要求
+| 字段      | 说明    | 类型     | 默认值  | 是否必填 |
+|---------|-------|--------|------|------|
+| pageNumber.questionNumber | 问题编号 | int | -1 | 是   |
+| questionType | 问题类型 | int | -1 | 是    |
+| questionStem | 题干 | String | null | 是    |
+| questionAnswer | 问题答案 | String | null | 是    |
+| questionAnalysis | 问题解析 | String | null | 是    |
 
-对于编程题，题干需要完成代码的框架，并标注出需要添加代码的位置。而评判也可以采取类似cs224n作业的形式，直接附赠一个简单的评判系统
+---
