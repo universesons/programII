@@ -26,6 +26,10 @@ export default defineManifest({
       js: ['src/contentScript/index.js'],
     },
   ],
+  options_ui:{
+    page:'options.html',
+    open_in_tab:true
+  },
   side_panel: {
     default_path: 'sidepanel.html',
   },
@@ -35,5 +39,5 @@ export default defineManifest({
       matches: [],
     },
   ],
-  permissions: ['sidePanel', 'storage',"tabs"],
+  permissions: ['sidePanel', 'storage',"tabs",'webNavigation',"notifications"],
 })

@@ -58,6 +58,9 @@ console.log('contentScript is running')
 //       sendResponse({farewell: "goodbye"});
 //     });
 
+// 获取当前页面的url
+chrome.runtime.sendMessage({url: window.location.href});
+
 //获取鼠标选中的内容，并将其发送到背景页面
 document.onmouseup = function() {
   let selectedText = window.getSelection().toString();
@@ -65,3 +68,5 @@ document.onmouseup = function() {
     chrome.runtime.sendMessage({content: selectedText});
   }
 };
+
+console.log('contentscript结束')

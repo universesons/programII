@@ -4,7 +4,9 @@ import * as utils from './utils.js'
 export default {
 data(){
   return{
-    content: ''
+    content: '',
+    useless: '',
+    currentUrl:''
   }
 },
 methods: {
@@ -29,65 +31,38 @@ methods: {
       console.error(error)
     })
   },
+  isMarkedPages(){
+    
+    return true
+  },
   moniterLearningProgress(){
     // 监听用户的学习进度
+    //监听scroll
   },
   popProblem(){
     // 弹出问题
   },
-  // CaptureImg(){
-  //   utils.CaptureScreen()
-  // },
-  CaptureScreen(){
-    // 屏幕截图功能
-    let canvas = document.createElement('canvas');
-    let ctx = canvas.getContext('2d');
-
-    // 声明变量
-    let startX, startY, endX, endY;
-
-    document.addEventListener('mousedown', function(e) {
-        // 记录鼠标按下的位置
-        startX = e.pageX;
-        startY = e.pageY;
-    });
-
-    document.addEventListener('mouseup', async function(e) {
-        // 记录鼠标释放的位置
-        endX = e.pageX;
-        endY = e.pageY;
-
-        // 设置canvas的宽度和高度为鼠标选定的范围
-        canvas.width = endX - startX;
-        canvas.height = endY - startY;
-
-        // 获取屏幕的媒体流
-        let stream = await navigator.mediaDevices.getDisplayMedia({video: true});
-        let video = document.createElement('video');
-        video.srcObject = stream;
-        await new Promise(resolve => video.onplaying = resolve);
-        
-        // 将媒体流绘制到canvas上
-        ctx.drawImage(video, startX, startY, endX - startX, endY - startY, 0, 0, endX - startX, endY - startY);
-
-        // 将canvas上的图像转换为DataURL
-        let url = canvas.toDataURL('image/png');
-
-        // 创建一个新的<a>元素，设置它的href属性为DataURL，download属性为文件名
-        let a = document.createElement('a');
-        a.href = url;
-        a.download = 'screenshot.png';
-
-        // 模拟点击这个<a>元素，将截图保存到本地
-        a.click();
-    });
-}
+  listenToBackground() {
+      chrome.runtime.onConnect.addListener((port) => {
+        if (port.name === 'background-sidepanel-link') {
+          port.onMessage.addListener((message) => {
+            console.log(message.toSidePanel); 
+          });
+        }
+      });
+  },
+  getUrl(){
+  // 显示当前页面的url
+    chrome.runtime.sendMessage({action:'getUrl'},(response)=>{
+      this.currentUrl = response.url
+    })
+  },
 },
-// 当存储的数据发生变化时，就会调用updateContent方法
 mounted() {
   chrome.storage.onChanged.addListener(this.updateContent);
+  this.listenToBackground()
+  // this.listenUrlChange()
 },
-// 移除了这个事件监听器，以防止在组件销毁后继续触发更新
 beforeDestroy() {
   chrome.storage.onChanged.removeListener(this.updateContent);
 },
@@ -100,8 +75,13 @@ beforeDestroy() {
     <h1 class="title">header部分（未确定）</h1>
     <div>
       <button @click = "CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')">登录页面</button>
-      <button @click = "CaptureScreen()">截图</button>
-      <!-- <button @click = ""></button> -->
+      <input type="checkbox">
+        <button @click="getUrl">记录页面url</button>
+        <button>说明书页面</button>
+        <button @click="popProblem">弹出消息提示有最新消息</button>
+        <input type="file" id="myFile">
+        <button>上传</button>
+        <!-- <button @click = "()=>{content = null}">清除</button> -->
     </div>
     <div>
       <img src="../../../assets/HIT.png" class="logo">
@@ -120,7 +100,7 @@ beforeDestroy() {
           <button @click="sendContent()" class="btn">发送信息</button>
         </div>
         <div class="footer">
-          <p>footer部分（未确定）</p>
+          <p>当前浏览页面：{{ currentUrl }}</p>
         </div>
       </div>
     </div>
