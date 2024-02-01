@@ -1,12 +1,10 @@
-import axiosInstance from './index'
+import messager from './index'
 
-const axios = axiosInstance
-
-export const getTextMessage = (id) => {
-    axios.get(`http://localhost:8000/TextMessage/${id}/`)
+export const getTextMessage = (id=-1) => {
+    messager.get(`${id}/`)
         .then(response => {
             console.log(response.data);
-            return response.data.content;
+            return response.data;
         })
         .catch(error => {
             console.log(error);
@@ -14,9 +12,12 @@ export const getTextMessage = (id) => {
 }
 
 export const postTextMessage = (content) => {
-    return axios.post(`http://localhost:8000/TextMessage/`, {'content': content})
-}
-
-export const deleteTextMessage = (id) => {
-    return axios.delete(`http://localhost:8000/TextMessage/${id}/`)
+    messager.post(`post/${content}/`)
+        .then(response => {
+            console.log(response.data);
+            return response.data;
+        })
+        .catch(error => {
+            console.log(error);
+        });
 }
