@@ -1,7 +1,9 @@
-from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+from django.http import HttpResponse, HttpResponseRedirect
+from django.utils import timezone
+from .LLM.SparkApi import input_text
 
-from .models import TextMessageReceive
+from .models import TextMessageReceive, TextMessageReturn
 
 def index(request):
     latest_question_list = TextMessageReceive.objects.order_by("-pub_date")
@@ -9,4 +11,19 @@ def index(request):
     return render(request, "Messages/index.html", context)
 
 def result(request, question_id):
-    return HttpResponse("这里会返回问题 %s 的结果。" % question_id)
+    if question_id <= 0: # 默认返回最新的
+        question = TextMessageReceive.objects.order_by("-pub_date")[0]
+    else: # 返回指定问题答案
+        question = get_object_or_404(TextMessageReceive, pk=question_id)
+
+    content = input_text(question.content)
+    return_msg = TextMessageReturn(content=content, question=question)
+    return_msg.save()
+
+    return HttpResponse(content)
+
+def receive(request, content):
+    receive_msg = TextMessageReceive(content=content, pub_date=timezone.now())
+    receive_msg.save()
+    # 返回问题id
+    return HttpResponse(receive_msg.id)
