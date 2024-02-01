@@ -6,21 +6,21 @@ data(){
   return{
     content: '',
     useless: '',
-    currentUrl:''
+    currentUrl:'',
   }
 },
 methods: {
   CreateNewPage(page_url) {
-    chrome.tabs.create({url: page_url});
+    chrome.tabs.create({url: page_url})
     },
   gotoPage(page_url){
-    window.location.href = page_url;
+    window.location.href = page_url
   },
   updateContent(changes, namespace) {
     for (let key in changes) {
       if (key === 'content') {
-        let storageChange = changes[key];
-        this.content = storageChange.newValue;
+        let storageChange = changes[key]
+        this.content = storageChange.newValue
       }
     }
   },
@@ -38,18 +38,35 @@ methods: {
   moniterLearningProgress(){
     // 监听用户的学习进度
     //监听scroll
+    let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
+    // console.log("滚动距离" + scrollTop)
+    alert("滚动距离" + scrollTop)
   },
   popProblem(){
-    // 弹出问题
+    //弹出问题
+  },
+  popNotification(){
+    // 弹出通知
+      if (!("Notification" in window)) {
+      alert("当前浏览器不支持桌面通知")
+    } else if (Notification.permission === "granted") {
+      const notification = new Notification("测试通知")
+    } else if (Notification.permission !== "denied") {
+      Notification.requestPermission().then((permission) => {
+        if (permission === "granted") {
+          const notification = new Notification("测试通知")
+        }
+      })
+    }
   },
   listenToBackground() {
       chrome.runtime.onConnect.addListener((port) => {
         if (port.name === 'background-sidepanel-link') {
           port.onMessage.addListener((message) => {
-            console.log(message.toSidePanel); 
-          });
+            console.log(message.toSidePanel)
+          })
         }
-      });
+      })
   },
   getUrl(){
   // 显示当前页面的url
@@ -59,12 +76,12 @@ methods: {
   },
 },
 mounted() {
-  chrome.storage.onChanged.addListener(this.updateContent);
+  chrome.storage.onChanged.addListener(this.updateContent)
   this.listenToBackground()
   // this.listenUrlChange()
 },
 beforeDestroy() {
-  chrome.storage.onChanged.removeListener(this.updateContent);
+  chrome.storage.onChanged.removeListener(this.updateContent)
 },
 }
 
@@ -78,9 +95,10 @@ beforeDestroy() {
       <input type="checkbox">
         <button @click="getUrl">记录页面url</button>
         <button>说明书页面</button>
-        <button @click="popProblem">弹出消息提示有最新消息</button>
+        <button @click="popNotification">弹出消息提示有最新消息</button>
         <input type="file" id="myFile">
         <button>上传</button>
+        <button @click="sendContent()">发送信息</button>
         <!-- <button @click = "()=>{content = null}">清除</button> -->
     </div>
     <div>
@@ -97,7 +115,7 @@ beforeDestroy() {
           <button @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')" class="btn">编程</button>
           <button @click="gotoPage('../../../../HTML/subHTML/QuestionChoice.html')" class="btn">选择</button>
           <button @click="gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')" class="btn">回答</button>
-          <button @click="sendContent()" class="btn">发送信息</button>
+          <button @click="gotoPage('../../../../HTML/subHTML/PreInstall.html')" class="btn">预设</button>
         </div>
         <div class="footer">
           <p>当前浏览页面：{{ currentUrl }}</p>
