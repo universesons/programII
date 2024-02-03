@@ -94,7 +94,7 @@ beforeDestroy() {
       <button @click = "CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')">登录页面</button>
       <input type="checkbox">
         <button @click="getUrl">记录页面url</button>
-        <button>说明书页面</button>
+        <button @click="gotoPage('../../../../HTML/subHTML/InstructionPage.html')">说明书页面</button>
         <button @click="popNotification">弹出消息提示有最新消息</button>
         <input type="file" id="myFile">
         <button>上传</button>
