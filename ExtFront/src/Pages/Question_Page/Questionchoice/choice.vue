@@ -10,19 +10,19 @@
       <div class="options">
         <div class="option">
           <input type="radio" id="optionA" name="option" value="A">
-          <label for="optionA">A. 选项A的内容</label>
+          <label for="optionA">A. {{ optionA }}</label>
         </div>
         <div class="option">
           <input type="radio" id="optionB" name="option" value="B">
-          <label for="optionB">B. 选项B的内容</label>
+          <label for="optionB">B. {{ optionB }}</label>
         </div>
         <div class="option">
           <input type="radio" id="optionC" name="option" value="C">
-          <label for="optionC">C. 选项C的内容</label>
+          <label for="optionC">C. {{ optionC }}</label>
         </div>
         <div class="option">
           <input type="radio" id="optionD" name="option" value="D">
-          <label for="optionD">D. 选项D的内容</label>
+          <label for="optionD">D. {{ optionD }}</label>
         </div>
         <div id="num">1/10</div>
       </div>
@@ -37,10 +37,16 @@
 </template>
 
 <script>
+import { getTextMessage,postTextMessage } from '../../../api/api.js'
+// import * as utils from '../../../utils/utils.js'
 export default {
   data() {
     return {
-      content: ''
+      content:'',
+      optionA:'显示错误',
+      optionB:'显示错误',
+      optionC:'显示错误',
+      optionD:'显示错误',
     };
   },
   methods: {
@@ -63,11 +69,9 @@ export default {
         window.location.href = page_url;
       },
   },
-  //当存储的数据发生变化时，就会调用updateContent方法
   mounted() {
     chrome.storage.onChanged.addListener(this.updateContent);
   },
-  //移除了这个事件监听器，以防止在组件销毁后继续触发更新
   beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent);
   }
@@ -79,15 +83,15 @@ export default {
 .container {
   position: relative;
   height: 100vh;
-  padding-bottom: 100px; /* 为按钮容器留出空间 */
+  padding-bottom: 100px; 
 }
 
 .question {
   padding: 20px;
   box-sizing: border-box;
   background-color: #fff;
-  overflow-y: auto; /* 允许题干内容区域滚动 */
-  height: 60vh; /* 设置题干内容区域的高度 */
+  overflow-y: auto; 
+  height: 60vh; 
 }
 
 .button-container {
@@ -125,7 +129,7 @@ export default {
 .scrollable-content {
   height: calc(100% - 100px);
   overflow-y: auto;
-  padding-bottom: 120px; /* 为按钮容器留出空间 */
+  padding-bottom: 120px;
 }
 
 .options {
@@ -136,7 +140,7 @@ export default {
   padding: 20px;
   box-sizing: border-box;
   background-color: #f2f2f2;
-  z-index: 1; /* 确保选项部分在最上层 */
+  z-index: 1;
 }
 
 #num{

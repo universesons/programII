@@ -1,4 +1,6 @@
+// 跳转到新页面
 const GotoPage = (page_url)=>{
-    // 跳转到新页面
     indow.location.href = page_url
 }
+import {getTextMessage} from '../api/api.js'
+//接收数据

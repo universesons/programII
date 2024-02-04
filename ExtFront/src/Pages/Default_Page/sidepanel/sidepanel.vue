@@ -4,19 +4,23 @@ import * as utils from './utils.js'
 export default {
 data(){
   return{
-    content: '',
-    useless: '',
-    currentUrl:'',
-    isSidebarOpen:false
+    content: '',// 用户选取内容
+    currentUrl:'',// 当前阅读页面的url
+    contentId:-1,// 发送数据的Id
+    receivedData:"null",// 收到的数据
+    isSidebarOpen:false,
   }
 },
 methods: {
+  //新建页面（浏览器中页面）
   CreateNewPage(page_url) {
     chrome.tabs.create({url: page_url})
     },
+  //跳转页面（side中页面）
   gotoPage(page_url){
     window.location.href = page_url
   },
+  //用户选取数据
   updateContent(changes, namespace) {
     for (let key in changes) {
       if (key === 'content') {
@@ -25,27 +29,72 @@ methods: {
       }
     }
   },
+  //发送数据(题干)
   sendContent() {
-    postTextMessage(this.content).then(response => {
-      console.log(response.data)
-    }).catch(error => {
-      console.error(error)
-    })
+    postTextMessage(this.content)
+      .then(data=>{
+        this.contentId = data
+      }).catch(error => {
+        console.error(error)
+      })
   },
+  //接收数据（根据id从数据库中抽取数据）
+  receiveData(id){
+    getTextMessage(id)
+      .then(data=>{
+        this.receivedData = data
+      })
+      .catch(error=>console.error(error))
+  },
+  //是否是标记过的页面
   isMarkedPages(){
-    
     return true
   },
+  //这个貌似没用，因为监听页面滚动条是contentscript的功能，应该只是测试用的
   moniterLearningProgress(){
-    // 监听用户的学习进度
-    //监听scroll
     let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
     // console.log("滚动距离" + scrollTop)
     alert("滚动距离" + scrollTop)
   },
-  popProblem(){
-    //弹出问题
+  //生成选择题
+  generateChoiceQuestion(){
+    this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
   },
+  //生成填空题
+  generateGapFillingQuestion(){
+    this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
+  },
+  //生成简答题
+  generateShortAnswerQuestion(){
+    this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
+  },
+  //生成编程题
+  generateProgrammingQuestion(){
+    this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
+  },
+  //弹出问题
+  popProblem(problemType){
+    //需要题目种类
+    //确认后
+    switch(problemType){
+      case 1://选择
+      this.generateChoiceQuestion()
+        break
+      case 2://填空
+      this.generateGapFillingQuestion()
+        break
+      case 3://简答
+      this.generateShortAnswerQuestion()
+        break
+      case 4://编程
+      this.generateProgrammingQuestion()
+        break
+      default:
+        console.error(error)
+        break
+    }
+  },
+  //弹出chrome自带的通知
   popNotification(){
     // 弹出通知
       if (!("Notification" in window)) {
@@ -60,6 +109,7 @@ methods: {
       })
     }
   },
+  //这个函数忘了是干啥的了
   listenToBackground() {
       chrome.runtime.onConnect.addListener((port) => {
         if (port.name === 'background-sidepanel-link') {
@@ -69,12 +119,13 @@ methods: {
         }
       })
   },
-  getUrl(){
   // 显示当前页面的url
+  getUrl(){
     chrome.runtime.sendMessage({action:'getUrl'},(response)=>{
       this.currentUrl = response.url
     })
   },
+  // 调整侧边栏是否展开
   shiftSidebarStatus(){
     this.isSidebarOpen = !this.isSidebarOpen
   },
@@ -87,7 +138,6 @@ computed:{
 mounted() {
   chrome.storage.onChanged.addListener(this.updateContent)
   this.listenToBackground()
-  // this.listenUrlChange()
 },
 beforeDestroy() {
   chrome.storage.onChanged.removeListener(this.updateContent)
@@ -97,39 +147,6 @@ beforeDestroy() {
 </script>
 
 <template>
-  <!-- <div class="panel">
-    <div class="logo-container">
-      <img src="../../../assets/HIT.png" class="logo">
-    </div>
-    <h1 class="title">header部分（未确定）</h1>
-    <div>
-      <button @click = "CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')">登录页面</button>
-      <input type="checkbox">
-        <button @click="getUrl">记录页面url</button>
-        <button @click="gotoPage('../../../../HTML/subHTML/InstructionPage.html')">说明书页面</button>
-        <button @click="popNotification">弹出消息提示有最新消息</button>
-        <input type="file" id="myFile">
-        <button>上传</button>
-        <button @click="sendContent()">发送信息</button>
-    </div>
-    <div class="content-box" >
-      <div class="content" >
-        {{ content }}
-      </div>
-    </div>
-    <div class="footer">
-      <div class="btn-footer-container">
-        <div class="btn-box">
-          <button @click="gotoPage('../../../../HTML/subHTML/PreInstall.html')" class="btn">预设</button>
-        </div>
-        <div class="footer">
-          <p>当前浏览页面：{{ currentUrl }}</p>
-        </div>
-      </div>
-    </div>
-  </div> -->
-
-
   <div class="panel">
     <div class="header">
         <button class="openbtn" @click="shiftSidebarStatus">☰</button> 
@@ -140,7 +157,8 @@ beforeDestroy() {
             <a href="#">test</a>
             <a href="#">test</a>
           </div>
-      <h1 class="title">header</h1>
+      <h1 class="title">{{ receivedData }}</h1>
+      <h2>{{ contentId }}</h2>
     </div>
     <div class="content-box">
       {{ content }}
@@ -153,8 +171,8 @@ beforeDestroy() {
     </div>
     <div class="function-box">
       <button class="function-btn">上传</button>
-      <button class="function-btn"></button>
-      <button class="function-btn"></button>
+      <button class="function-btn" @click="receiveData(15)">get</button>
+      <button class="function-btn" @click="popProblem(4)">测试</button>
       <button class="function-btn"></button>
     </div>
 
@@ -165,10 +183,10 @@ beforeDestroy() {
     </div>
     <div class="footer">
       <div class="btn-box">
-        <button class="box-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')">编程</button>
-        <button class="box-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionChoice.html')">选择</button>
-        <button class="box-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')">简答</button>
-        <button class="box-btn" ></button>
+        <button class="box-btn" @click="generateChoiceQuestion">选择</button>
+        <button class="box-btn" @click="generateGapFillingQuestion">填空</button>
+        <button class="box-btn" @click="generateShortAnswerQuestion">简答</button>
+        <button class="box-btn" @click="generateProgrammingQuestion">编程</button>
       </div>
       <p>当前浏览页面：{{ currentUrl }}</p>
     </div>
@@ -188,9 +206,9 @@ beforeDestroy() {
 }
 
 .header{
-  display: flex; /* 添加这一行 */
-  justify-content: flex-start; /* 修改这一行 */
-  align-items: center; /* 添加这一行 */
+  display: flex; 
+  justify-content: flex-start; 
+  align-items: center; 
   margin-left: -20px;
   margin-top: -20px;
   margin-right :-20px ;
@@ -230,9 +248,6 @@ beforeDestroy() {
   margin-left: 50px;
 }
 
-.sidebar-btn{
-
-}
 
 .title {
   text-align: center;
@@ -246,15 +261,16 @@ beforeDestroy() {
 .content-box {
   border: 1px solid #ccc;
   border-radius: 10px;
-  padding: 100px;
+  padding-left: 10px;
+  padding-bottom: 200px;
+  padding-top: 10px;
+  padding-right: 10px;
   margin-bottom: 20px;
   background-color: #fff;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   overflow-y: auto;
 }
-.content {
 
-}
 .function-box{
   display: flex;
   flex-direction: row;
