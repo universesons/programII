@@ -23,7 +23,7 @@ def result(request, question_id):
     return_msg = TextMessageReturn(content=content, question=question)
     return_msg.save()
 
-    return HttpResponse(content)
+    return HttpResponse(question.content)
 
 @csrf_exempt
 def receive(request, content):
