@@ -1,5 +1,12 @@
 <template>
   <div class="container">
+    <div class="header">
+      <div class="return">
+        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+      </div>
+    </div>
     <div class="scrollable-content">
       <!-- 可滚动的内容 -->
       <h1>header部分</h1>
@@ -35,16 +42,41 @@ export default{
   height: 100vh; /* 设置容器高度为视窗高度 */
   padding-bottom: 100px; /* 为按钮容器留出空间 */
 }
+.header{
+  height: 25px;
 
+}
+.return{
+    margin-top: 5px;
+    margin-left: 5px;
+    border: 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:25px;
+    height:25px;
+    font-size:30px;
+    color:#969ba3;
+    background-color:#fff;
+    cursor:pointer;
+    transition:all .3s;
+}
+.return:hover{
+    color:#000000;
+    transform:scale(1.2)
+}
+.bi-arrow-left{
+  font-size: 25px;
+}
 .button-container {
   position: fixed;
-  bottom: 0; /* 将按钮容器固定在页面底部 */
-  width: 100%; /* 撑满整个宽度 */
+  bottom: 0; 
+  width: 100%; 
   display: flex;
   justify-content: space-between;
   padding: 20px;
-  box-sizing: border-box; /* 让padding计算在内 */
-  background-color: #f2f2f2; /* 添加背景色 */
+  box-sizing: border-box;
+  background-color: #f2f2f2; 
 }
 
 .button {
@@ -53,26 +85,24 @@ export default{
   color: #fff;
   border: none;
   cursor: pointer;
-  /* 美化按钮样式 */
-  text-align: center; /* 将文本居中 */
-  text-decoration: none; /* 去除文本下划线 */
-  font-size: 16px; /* 设置字体大小 */
-  line-height: 1; /* 设置行高 */
-  letter-spacing: 2px; /* 设置字母间距 */
-  border-radius: 5px; /* 设置圆角 */
-  transition: all 0.3s ease-in-out; /* 添加过渡效果 */
+  text-align: center; 
+  text-decoration: none; 
+  font-size: 16px; 
+  line-height: 1; 
+  letter-spacing: 2px; 
+  border-radius: 5px; 
+  transition: all 0.3s ease-in-out; 
 }
 
 .button:hover {
-  transform: scale(1.05); /* 鼠标悬停时放大按钮 */
-  background-color: #2c81bf; /* 鼠标悬停时改变背景色 */
+  transform: scale(1.05); 
+  background-color: #2c81bf;
 }
 
 .scrollable-content {
-  height: 100%; /* 设置滚动内容高度为容器高度 */
+  height: 100%; 
   overflow-y: auto;
-  padding-bottom: 120px; /* 为按钮容器留出空间 */
-  /* 可滚动的样式 */
+  padding-bottom: 120px; 
 }
 #logo{
   position: absolute;

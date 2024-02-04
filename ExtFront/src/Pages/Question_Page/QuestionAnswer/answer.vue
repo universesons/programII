@@ -1,5 +1,12 @@
 <template>
   <div id="app">
+    <div class="header">
+      <div class="return">
+        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+      </div>
+    </div>
     <div id="main-content">
       <h1>header部分</h1>
       <p>问题部分</p>
@@ -8,7 +15,6 @@
       <div id="reply-header">
         <h2>&nbsp;回答</h2>
         <div>
-          <button class="reply-button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
           <button class="reply-button">不会</button>
           <button class="reply-button">跳过</button>
           <button class="reply-button">提交</button>
@@ -61,26 +67,38 @@ export default {
   padding: 5px;
   border-bottom: 1px solid #ccc;
 }
-.reply-button {
-  margin-left: 6px;
-  padding: 10px 10px;
-  font-size: 16px;
-  border: none;
-  border-radius: 5px;
-  background-color: #3498db;
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.3s;
-}
-.reply-button:hover {
-  transform: scale(1.05);
-  background-color: #3498db;
-}
+
 #reply-body {
   padding: 10px;
-  height: calc(100% - 50px); /* 减去 header 的高度和下方的 padding */
+  height: calc(100% - 50px);
   display: flex;
   flex-direction: column;
+}
+.header{
+  height: 25px;
+
+}
+.return{
+    margin-top: 5px;
+    margin-left: 5px;
+    border: 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:25px;
+    height:25px;
+    font-size:30px;
+    color:#969ba3;
+    background-color:#fff;
+    cursor:pointer;
+    transition:all .3s;
+}
+.return:hover{
+    color:#000000;
+    transform:scale(1.2)
+}
+.bi-arrow-left{
+  font-size: 25px;
 }
 textarea {
   width: 100%;

@@ -1,10 +1,18 @@
 <template>
   <div class="container">
+    <div class="header">
+      <div class="return">
+        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+      </div>
+    </div>
     <div class="scrollable-content">
       <!-- 题干部分 -->
       <div class="question" >
         <!-- 题干内容 -->
         {{ content }}
+        
       </div>
       <!-- 选择题选项部分 -->
       <div class="options">
@@ -29,7 +37,6 @@
      
     </div>
     <div class="button-container">
-      <button class="button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
       <button class="button" @click="showNotUnderstand">不会</button>
       <button class="button" @click="skipQuestion">跳过</button>
     </div>
@@ -80,6 +87,7 @@ export default {
 </script>
 
 <style>
+
 .container {
   position: relative;
   height: 100vh;
@@ -93,7 +101,32 @@ export default {
   overflow-y: auto; 
   height: 60vh; 
 }
+.header{
+  height: 25px;
 
+}
+.return{
+    margin-top: 5px;
+    margin-left: 5px;
+    border: 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:25px;
+    height:25px;
+    font-size:30px;
+    color:#969ba3;
+    background-color:#fff;
+    cursor:pointer;
+    transition:all .3s;
+}
+.return:hover{
+    color:#000000;
+    transform:scale(1.2)
+}
+.bi-arrow-left{
+  font-size: 25px;
+}
 .button-container {
   left: 0;
   position: fixed;
