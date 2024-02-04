@@ -26,11 +26,7 @@ methods: {
     }
   },
   sendContent() {
-    postTextMessage(this.content).then(response => {
-      console.log(response.data)
-    }).catch(error => {
-      console.error(error)
-    })
+    getTextMessage(5)
   },
   isMarkedPages(){
     

@@ -1,7 +1,7 @@
 import messager from './index'
 
 export const getTextMessage = (id=-1) => {
-    messager.get(`${id}/`)
+    messager.get(`${id}`)
         .then(response => {
             console.log(response.data);
             return response.data;
@@ -12,7 +12,7 @@ export const getTextMessage = (id=-1) => {
 }
 
 export const postTextMessage = (content) => {
-    messager.post(`post/${content}/`)
+    messager.post(`post/${content}`)
         .then(response => {
             console.log(response.data);
             return response.data;
