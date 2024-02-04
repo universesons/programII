@@ -19,7 +19,7 @@ def result(request, question_id):
     else: # 返回指定问题答案
         question = get_object_or_404(TextMessageReceive, pk=question_id)
 
-    content = input_text(question.content)
+    content = question
     return_msg = TextMessageReturn(content=content, question=question)
     return_msg.save()
 
