@@ -1,3 +1,4 @@
+
 console.log('contentScript is running')
 // 获取当前页面的url
 chrome.runtime.sendMessage({url: window.location.href})
@@ -50,5 +51,14 @@ window.addEventListener('scroll', function() {
     });
   }
 })
+let video = document.querySelector('video')
 
+if(video){
+  console.log("找到video")
+  video.addEventListener('timeupdate',()=>{
+    console.log(video.currentTime)
+    chrome.runtime.sendMessage({currentTime:video.currentTime})
+  })
+
+}
 console.log('contentscript结束')

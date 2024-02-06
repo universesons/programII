@@ -8,7 +8,9 @@ data(){
     currentUrl:'',// 当前阅读页面的url
     contentId:-1,// 发送数据的Id
     receivedData:"null",// 收到的数据
-    isSidebarOpen:false,
+    isSidebarOpen:false,// sidebar状态
+    isEditable:true,//是否可编辑
+    videoTime:0
   }
 },
 methods: {
@@ -129,6 +131,11 @@ methods: {
   shiftSidebarStatus(){
     this.isSidebarOpen = !this.isSidebarOpen
   },
+  //调整可编辑模式
+  shiftEditStatus(){
+    this.isEditable = !this.isEditable
+  },
+  //获取播放时间
 },
 computed:{
   sideBarWidth(){
@@ -138,6 +145,13 @@ computed:{
 mounted() {
   chrome.storage.onChanged.addListener(this.updateContent)
   this.listenToBackground()
+
+  //监听视频播放进度
+  chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+      if (request.currentTime) {
+          this.videoTime = request.currentTime;
+      }
+  });
 },
 beforeDestroy() {
   chrome.storage.onChanged.removeListener(this.updateContent)
@@ -162,8 +176,9 @@ beforeDestroy() {
       <h1 class="title">{{ receivedData }}</h1>
       <h2>{{ contentId }}</h2>
     </div>
-    <div class="content-box">
+    <div class="content-box" :contenteditable="isEditable" >
       {{ content }}
+      <!-- <div class="pasteImage-box" @paste="pasteImg" v-html="img"></div> -->
     </div>
     <div class="function-box">
       <div class="combination">
@@ -194,9 +209,9 @@ beforeDestroy() {
     <div class="function-box">
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="captureVideoPlayTime"><i class="bi bi-link-45deg"></i></button>
         </div>
-        <div class="function-discription">url</div>
+        <div class="function-discription">{{videoTime}}</div>
       </div>
       <div class="combination">
         <div class="function-btn-box">
@@ -219,7 +234,7 @@ beforeDestroy() {
     </div>
 
     <div class="affirm">
-      <button class="affirm-btn">
+      <button class="affirm-btn" @click="shiftEditStatus">
         确认
       </button>
     </div>
@@ -330,7 +345,9 @@ beforeDestroy() {
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   overflow-y: auto;
 }
-
+.pasteImage-box{
+  border: 1px solid;
+}
 .function-btn-box{
 }
 .function-box{
