@@ -149,7 +149,9 @@ beforeDestroy() {
 <template>
   <div class="panel">
     <div class="header">
-        <button class="openbtn" @click="shiftSidebarStatus">☰</button> 
+      <div class="side-btn-box">
+        <button class="side-btn" @click="shiftSidebarStatus"><i class="bi bi-list"></i></button> 
+      </div>
           <div class="sidebar" :style="{width:sideBarWidth}">
             <a href="javascript:void(0)" class="closebtn" @click="shiftSidebarStatus">×</a>
             <a href="#">test</a>
@@ -164,16 +166,56 @@ beforeDestroy() {
       {{ content }}
     </div>
     <div class="function-box">
-      <button class="function-btn" @click="getUrl">url</button>
-      <button class="function-btn" @click = "CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')">login</button>
-      <button class="function-btn" @click="popNotification">Notify</button>
-      <button class="function-btn" @click="sendContent()">发送</button>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+        </div>
+        <div class="function-discription">url</div>
+      </div>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="popNotification"><i class="bi bi-bell"></i></button>
+        </div>
+        <div class="function-discription">notify</div>
+      </div>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')"><i class="bi bi-box-arrow-in-right"></i></button>
+        </div>
+        <div class="function-discription">login</div>
+      </div>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="sendcontent()"><i class="bi bi-box-arrow-in-up"></i></button>
+        </div>
+        <div class="function-discription">send</div>
+      </div>
     </div>
     <div class="function-box">
-      <button class="function-btn">上传</button>
-      <button class="function-btn" @click="receiveData(15)">get</button>
-      <button class="function-btn" @click="popProblem(4)">测试</button>
-      <button class="function-btn"></button>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+        </div>
+        <div class="function-discription">url</div>
+      </div>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+        </div>
+        <div class="function-discription">url</div>
+      </div>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+        </div>
+        <div class="function-discription">url</div>
+      </div>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+        </div>
+        <div class="function-discription">url</div>
+      </div>
     </div>
 
     <div class="affirm">
@@ -212,8 +254,26 @@ beforeDestroy() {
   margin-left: -20px;
   margin-top: -20px;
   margin-right :-20px ;
+  /* border: 1px solid; */
 }
+.side-btn-box{
+  /* border: 1px solid; */
+  margin-top: -20px;
+  margin-left: 10px;
+}
+.side-btn{
+  background-color: transparent;
+  transition: color 0.3s ease;
+  border: none;
+  font-size: 20px;
+  color: gray;
+}
+.side-btn:hover{
+  cursor: pointer;
+  /* transform: scale(1.2); */
+  color: #f1f1f1;
 
+}
 .sidebar {
   height: 100%;
   width: 0;
@@ -271,6 +331,8 @@ beforeDestroy() {
   overflow-y: auto;
 }
 
+.function-btn-box{
+}
 .function-box{
   display: flex;
   flex-direction: row;
@@ -278,14 +340,34 @@ beforeDestroy() {
   border-radius: 10px;
   padding: 20px 20px 20px 20px;
   margin-bottom: 20px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
-.function-btn{
-   margin-top: -20px;
-   margin-bottom: -20px; 
-   width: 40px; 
-   height: auto; 
+.combination{
+  margin-top: -20px;
+  margin-bottom: -20px; 
+  height: auto;
+  padding: 0px 8px 0px 8px;
+  /* border: 1px solid rgb(154, 153, 153); */
 }
+.function-btn {
+  color: gray;
+  transition: transform 0.3s ease;
+}
+
+.function-btn:hover {
+  cursor: pointer;
+  transform: scale(1.5);
+  color: rgb(0, 17, 255);
+}
+
+.function-btn {
+  background-color: transparent;
+  border: none;
+}
+.function-discription {
+  text-align: center;
+  color: rgb(154, 153, 153);
+}
+
 .affirm{
   border-radius: 10px;
   padding: 0; 
@@ -331,31 +413,5 @@ beforeDestroy() {
   right: 10px;
   width: 50px; 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 </style>
