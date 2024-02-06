@@ -3,7 +3,10 @@ from . import views
 
 app_name = "messages"
 urlpatterns = [
-    path("", views.index, name="index"),
-    path("<int:question_id>", views.result, name="result"),
-    path("post/<str:content>", views.receive, name="receive"),
+    path("getText/<int:question_id>", views.getNakedQuestion, name="result"),
+    path("postText/<str:content>", views.postNakedQuestion, name="receive"),
+    path("recordQuestion/<str:url>/<int:crrPos>/<int:qid>/<int:qtype>/<str:stem>/<str:answer>/<str:analysis>", 
+         views.recordQuestion, name="recordQuestion"),
+    path("getQuestion/<str:url>/<int:crrPos>", views.getQuestion, name="getQuestion"),
+    path("getQuestionList/<str:url>", views.getQuestionList, name="getQuestionList"),
 ]

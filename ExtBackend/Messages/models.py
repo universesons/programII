@@ -1,15 +1,16 @@
 from django.db import models
 
-class TextMessageReceive(models.Model):
-    content = models.CharField(max_length=200)
-    pub_date = models.DateTimeField("date published")
+class Question(models.Model):
+    url = models.CharField(max_length=200, default="")
+    qid = models.IntegerField(default=0)
+    qstem = models.CharField(max_length=2000, default="")
+    qtype = models.IntegerField(default=1)
+    position = models.IntegerField(default=0)
+    answer = models.CharField(max_length=2000, default="")
+    analysis = models.CharField(max_length=2000, default="")
 
     def __str__(self):
-        return "Me:" + self.content
-
-class TextMessageReturn(models.Model):
-    question = models.ForeignKey(TextMessageReceive, on_delete=models.CASCADE)
-    content = models.CharField(max_length=200)
-
-    def __str__(self):
-        return "Spark:" + self.content
+        return "Answer:" + self.answer + "\nAnalysis:" + self.analysis
+    
+class Page(models.Model):
+    url = models.CharField(max_length=200)
