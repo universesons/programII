@@ -40,6 +40,7 @@ export const getTextMessage = (id=-1) => {
 // | stem | 题干 | String |
 // | answer | 问题答案 | String |
 // | analysis | 问题解析 | String |
+// | pageid | 页面的id | int | 
 // | position | 页面的标记位置 | int | 
 export const listQuestionInUrl = (url) => {
     return messager.get(`listQuestionInUrl/${url}`)
