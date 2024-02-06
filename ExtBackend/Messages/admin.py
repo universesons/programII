@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import TextMessageReceive, TextMessageReturn
+from .models import Question, Page
 
-admin.site.register(TextMessageReceive)
-admin.site.register(TextMessageReturn)
+admin.site.register(Question)
+admin.site.register(Page)
