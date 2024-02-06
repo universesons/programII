@@ -52,6 +52,7 @@ def getQuestion(request, url, crrPos):
 @csrf_exempt
 def getQuestionList(request, url):
     questions = Question.objects.filter(url=url)
+    page = Page.objects.filter(url=url)
     if questions:
         return HttpResponse(json.dumps([{
             "qid": question.qid,
@@ -59,6 +60,7 @@ def getQuestionList(request, url):
             "stem": question.qstem,
             "answer": question.answer,
             "analysis": question.analysis,
+            "pageid": page[0].id,
             "position": question.position
         } for question in questions]))
     return HttpResponse(json.dumps([]))
