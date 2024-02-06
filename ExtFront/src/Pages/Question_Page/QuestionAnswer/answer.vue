@@ -8,14 +8,21 @@
       </div>
     </div>
     <div id="main-content">
-      <h1>header部分</h1>
-      <p>问题部分</p>
+      <div class="stem" >
+        题目：{{ questionStem }}
+      </div>
+      <div class="answer" v-if="isShowAnswer">
+        {{ questionAnswer }}
+      </div>
+      <div class="analysis" v-if="isShowAnswer">
+        {{ questionAnalysis }}
+      </div>
     </div>
     <div id="reply-area">
       <div id="reply-header">
         <h2>&nbsp;回答</h2>
         <div>
-          <button class="reply-button">不会</button>
+          <button class="reply-button" @click="showAnswer">不会</button>
           <button class="reply-button">跳过</button>
           <button class="reply-button">提交</button>
         </div>
@@ -31,13 +38,20 @@
 export default {
   data() {
     return {
-      reply: '' // 绑定回复文本框的数据
+      reply: '', 
+      questionStem:'题干部分测试',
+      questionAnswer:'答案',
+      questionAnalysis:'解析',
+      isShowAnswer:false
     }
   },
   methods:{
     gotoPage(page_url){
         window.location.href = page_url;
-      },
+    },
+    showAnswer(){
+      this.isShowAnswer = !this.isShowAnswer
+    },
   }
 }
 </script>
@@ -77,6 +91,26 @@ export default {
 .header{
   height: 25px;
 
+}
+.stem {
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  /* overflow-y: auto;  */
+  height: auto; 
+  border: 1px solid ;
+}
+.answer{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
+}
+.analysis{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
 }
 .return{
     margin-top: 5px;

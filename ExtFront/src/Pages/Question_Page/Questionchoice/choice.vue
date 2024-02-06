@@ -8,11 +8,14 @@
       </div>
     </div>
     <div class="scrollable-content">
-      <!-- 题干部分 -->
-      <div class="question" >
-        <!-- 题干内容 -->
-        {{ content }}
-        
+      <div class="stem" >
+        题目：{{ questionStem }}
+      </div>
+      <div class="answer" v-if="isShowAnswer">
+        {{ questionAnswer }}
+      </div>
+      <div class="analysis" v-if="isShowAnswer">
+        {{ questionAnalysis }}
       </div>
       <!-- 选择题选项部分 -->
       <div class="options">
@@ -38,6 +41,7 @@
     </div>
     <div class="button-container">
       <button class="button" @click="showNotUnderstand">不会</button>
+      <button class="button" @click="showAnswer">确认</button>
       <button class="button" @click="skipQuestion">跳过</button>
     </div>
   </div>
@@ -54,9 +58,16 @@ export default {
       optionB:'显示错误',
       optionC:'显示错误',
       optionD:'显示错误',
+      questionStem:'题干部分测试',
+      questionAnswer:'答案',
+      questionAnalysis:'解析',
+      isShowAnswer:false
     };
   },
   methods: {
+    showAnswer(){
+      this.isShowAnswer = !this.isShowAnswer
+    },
     showNotUnderstand() {
       // 处理点击不会按钮的逻辑
     },
@@ -94,12 +105,25 @@ export default {
   padding-bottom: 100px; 
 }
 
-.question {
+.stem {
   padding: 20px;
   box-sizing: border-box;
   background-color: #fff;
-  overflow-y: auto; 
-  height: 60vh; 
+  /* overflow-y: auto;  */
+  height: auto; 
+  border: 1px solid ;
+}
+.answer{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
+}
+.analysis{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
 }
 .header{
   height: 25px;

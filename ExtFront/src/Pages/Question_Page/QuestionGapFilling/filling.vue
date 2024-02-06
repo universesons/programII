@@ -7,10 +7,21 @@
         </button>
       </div>
     </div>
-  <div class="centered">
-    <p style="font-weight: bold;">{{ message }}</p>
-    <button @click="handleClick">确定</button>
-  </div>
+    <div class="stem" >
+      题目：{{ questionStem }}
+    </div>
+    <div class="answer" v-if="isShowAnswer">
+      {{ questionAnswer }}
+    </div>
+    <div class="analysis" v-if="isShowAnswer">
+      {{ questionAnalysis }}
+    </div>
+    <div class="button-container">
+      <button class="button" @click="showAnswer">答案</button>
+      <button class="button">复制</button>
+      <button class="button">跳过</button>
+      <button class="button" @click="CreateNewPage('../../../../HTML/subHTML/CompilerPage.html')">新建</button>
+    </div>
   </div>
 </template>
 
@@ -18,12 +29,15 @@
 export default {
   data() {    
     return {
-      message: '请您选择合适的区域'
+      questionStem:'题干部分测试',
+      questionAnswer:'答案',
+      questionAnalysis:'解析',
+      isShowAnswer:false
     };
   },
   methods: {
-    handleClick() {
-      chrome.tabs.create({url: "../../HTML/newtab.html"});
+    showAnswer(){
+      this.isShowAnswer = !this.isShowAnswer
     },
     gotoPage(page_url){
         window.location.href = page_url;
@@ -59,6 +73,26 @@ export default {
 .bi-arrow-left{
   font-size: 25px;
 }
+.stem {
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  /* overflow-y: auto;  */
+  height: auto; 
+  border: 1px solid ;
+}
+.answer{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
+}
+.analysis{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
+}
 .centered {
   position: absolute;
   top: 50%;
@@ -66,5 +100,35 @@ export default {
   transform: translate(-50%, -50%);
   text-align: center;
   font-size: 30px;
+}
+.button-container {
+  position: fixed;
+  bottom: 0; 
+  width: 100%; 
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #f2f2f2; 
+}
+
+.button {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-align: center; 
+  text-decoration: none; 
+  font-size: 16px; 
+  line-height: 1; 
+  letter-spacing: 2px; 
+  border-radius: 5px; 
+  transition: all 0.3s ease-in-out; 
+}
+
+.button:hover {
+  transform: scale(1.05); 
+  background-color: #2c81bf;
 }
 </style>

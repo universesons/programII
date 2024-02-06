@@ -1,5 +1,14 @@
 <template>
   <div class="container">
+    <div class="stem" >
+      题目：{{ questionStem }}
+    </div>
+    <div class="answer" v-if="isShowAnswer">
+      {{ questionAnswer }}
+    </div>
+    <div class="analysis" v-if="isShowAnswer">
+      {{ questionAnalysis }}
+    </div>
     <div class="header">
       <div class="return">
         <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
@@ -8,30 +17,46 @@
       </div>
     </div>
     <div class="scrollable-content">
-      <!-- 可滚动的内容 -->
-      <h1>header部分</h1>
-      <h2>题目显示部分</h2>
+      <div class="stem" >
+        题目：{{ questionStem }}
+      </div>
+      <div class="answer" v-if="isShowAnswer">
+        {{ questionAnswer }}
+      </div>
+      <div class="analysis" v-if="isShowAnswer">
+        {{ questionAnalysis }}
+      </div>
     <div>
       <img src="../../../assets/HIT.png" id="logo">
     </div>
     </div>
     <div class="button-container">
+      <button class="button" @click="showAnswer">答案</button>
       <button class="button">复制</button>
       <button class="button">跳过</button>
-      <button class="button">继续</button>
       <button class="button" @click="CreateNewPage('../../../../HTML/subHTML/CompilerPage.html')">新建</button>
-      <button class="button" @click="gotoPage('../../../../../sidepanel.html')">返回</button>
     </div>
   </div>
 </template>
 <script>
 export default{
+  data(){
+    return{
+      questionStem:'题干部分测试',
+      questionAnswer:'答案',
+      questionAnalysis:'解析',
+      isShowAnswer:false
+    }
+  },
   methods:{
     gotoPage(page_url){
         window.location.href = page_url;
       },
     CreateNewPage(page_url) {
       chrome.tabs.create({url: page_url});
+    },
+    showAnswer(){
+      this.isShowAnswer = !this.isShowAnswer
     },
   }
 }
@@ -45,6 +70,26 @@ export default{
 .header{
   height: 25px;
 
+}
+.stem {
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  /* overflow-y: auto;  */
+  height: auto; 
+  border: 1px solid ;
+}
+.answer{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
+}
+.analysis{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
 }
 .return{
     margin-top: 5px;
