@@ -62,7 +62,7 @@ export default {
     height:25px;
     font-size:30px;
     color:#969ba3;
-    background-color:#fff;
+    background-color:transparent;
     cursor:pointer;
     transition:all .3s;
 }

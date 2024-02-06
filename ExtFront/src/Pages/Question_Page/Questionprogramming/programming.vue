@@ -1,14 +1,5 @@
 <template>
   <div class="container">
-    <div class="stem" >
-      题目：{{ questionStem }}
-    </div>
-    <div class="answer" v-if="isShowAnswer">
-      {{ questionAnswer }}
-    </div>
-    <div class="analysis" v-if="isShowAnswer">
-      {{ questionAnalysis }}
-    </div>
     <div class="header">
       <div class="return">
         <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
@@ -102,7 +93,7 @@ export default{
     height:25px;
     font-size:30px;
     color:#969ba3;
-    background-color:#fff;
+    background-color:transparent;
     cursor:pointer;
     transition:all .3s;
 }
