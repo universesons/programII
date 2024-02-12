@@ -56,9 +56,29 @@ let video = document.querySelector('video')
 if(video){
   console.log("找到video")
   video.addEventListener('timeupdate',()=>{
-    console.log(video.currentTime)
     chrome.runtime.sendMessage({currentTime:video.currentTime})
   })
-
 }
+
+// chrome.runtime.onMessage.addListener(
+//   function(request, sender, sendResponse) {
+//     if (request.action == "pauseVideo") {
+//       console.log("收到暂停视频的消息");
+//       video.pause()
+//     }
+//   }
+// );
+
+chrome.runtime.onMessage.addListener(
+  function(request, sender, sendResponse) {
+    if (request.action == "pauseVideo") {
+      console.log("收到暂停视频的消息");
+      // 在这里添加暂停视频的代码
+      sendResponse({result: "视频已暂停"});
+      return true;  // 表示异步发送响应
+    }
+  }
+);
+
+
 console.log('contentscript结束')

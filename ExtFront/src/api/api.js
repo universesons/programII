@@ -7,13 +7,17 @@ import messager from './index'
 export const postTextMessage = (content) => {
     return messager.post(`postText/${content}`)
         .then(response => {
-            console.log(response.content);
-            return JSON.parse(response.content);
+            console.log(response)
+            // console.log(response.content);
+            // return JSON.parse(response.content);
+            return response.data
         })
         .catch(error => {
             console.log(error);
         });
 }
+//测试结果：正常
+
 
 //发送：content.questionId，考虑到题目生成质量参差不齐，可能需要多次生成题目
 // 返回：字典，包含以下键值对
@@ -25,7 +29,8 @@ export const getTextMessage = (id=-1) => {
     return messager.get(`getText/${id}`)
         .then(response => {
             console.log(response.content);
-            return JSON.parse(response.content);
+            // return JSON.parse(response.content);
+            return response.data
         })
         .catch(error => {
             console.log(error);
@@ -74,6 +79,8 @@ export const recordQuestion = (url, position, number, type, stem, answer, analys
             console.log(error);
         });
 };
+//
+
 
 //get行为（获取记录过的题目）
 //发送:pageNumber.currentPosition
@@ -89,7 +96,8 @@ export const getQuestion = (url, position) => {
     return messager.get(`getQuestion/${url}/${position}`)
         .then(response => {
             console.log(response.content);
-            return response.content;
+            // return response.content;
+            return response.data
         })
         .catch(error => {
             console.log(error);

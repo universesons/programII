@@ -1,5 +1,5 @@
 <script>
-import { getTextMessage,postTextMessage } from '../../../api/api.js'
+import { getTextMessage,postTextMessage,listQuestionInUrl,recordQuestion,getQuestion } from '../../../api/api.js'
 import * as utils from './utils.js'
 export default {
 data(){
@@ -7,10 +7,11 @@ data(){
     content: '',// 用户选取内容
     currentUrl:'',// 当前阅读页面的url
     contentId:-1,// 发送数据的Id
-    receivedData:"null",// 收到的数据
+    receivedData:null,// 收到的数据
     isSidebarOpen:false,// sidebar状态
     isEditable:true,//是否可编辑
-    videoTime:0
+    videoTime:0,//视频播放时间
+    scrollPostion:0//滚动条位置
   }
 },
 methods: {
@@ -30,15 +31,6 @@ methods: {
         this.content = storageChange.newValue
       }
     }
-  },
-  //发送数据(题干)
-  sendContent() {
-    postTextMessage(this.content)
-      .then(data=>{
-        this.contentId = data
-      }).catch(error => {
-        console.error(error)
-      })
   },
   //接收数据（根据id从数据库中抽取数据）
   receiveData(id){
@@ -135,7 +127,19 @@ methods: {
   shiftEditStatus(){
     this.isEditable = !this.isEditable
   },
-  //获取播放时间
+  // 发送暂停视频指令（未成功）
+  pauseVideo() {
+    chrome.runtime.sendMessage({action: 'pauseVideo'})
+    console.log("执行")
+  },
+  //发送数据
+  sendContent(){
+    postTextMessage(this.content).then(data => {
+      this.contentId = data.id
+    }).catch(error => {
+      console.error(error)
+    })
+  }
 },
 computed:{
   sideBarWidth(){
@@ -146,12 +150,18 @@ mounted() {
   chrome.storage.onChanged.addListener(this.updateContent)
   this.listenToBackground()
 
-  //监听视频播放进度
+  // 监听视频播放进度
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       if (request.currentTime) {
           this.videoTime = request.currentTime;
       }
   });
+
+  chrome.runtime.onMessage.addListener((request,sender,sendRequest)=>{
+    if(request.scrollPosition){
+      this.scrollPostion=parseInt(request.scrollPosition)
+    }
+  })
 },
 beforeDestroy() {
   chrome.storage.onChanged.removeListener(this.updateContent)
@@ -168,7 +178,7 @@ beforeDestroy() {
       </div>
           <div class="sidebar" :style="{width:sideBarWidth}">
             <a href="javascript:void(0)" class="closebtn" @click="shiftSidebarStatus">×</a>
-            <a href="#">test</a>
+            <a href="../../../../HTML/subHTML/InstructionPage.html">preInstall</a>
             <a href="#">test</a>
             <a href="#">test</a>
             <a href="#">test</a>
@@ -178,6 +188,7 @@ beforeDestroy() {
     </div>
     <div class="content-box" :contenteditable="isEditable" >
       {{ content }}
+      {{ receivedData }}
       <!-- <div class="pasteImage-box" @paste="pasteImg" v-html="img"></div> -->
     </div>
     <div class="function-box">
@@ -201,7 +212,7 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="sendcontent()"><i class="bi bi-box-arrow-in-up"></i></button>
+          <button class="function-btn" @click="sendContent"><i class="bi bi-box-arrow-in-up"></i></button>
         </div>
         <div class="function-discription">send</div>
       </div>
@@ -209,27 +220,27 @@ beforeDestroy() {
     <div class="function-box">
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="captureVideoPlayTime"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="pauseVideo"><i class="bi bi-clock"></i></button>
         </div>
         <div class="function-discription">{{videoTime}}</div>
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="getUrl"><i class="bi bi-hourglass-split"></i></button>
+        </div>
+        <div class="function-discription">{{ scrollPostion }}</div>
+      </div>
+      <div class="combination">
+        <div class="function-btn-box">
+          <button class="function-btn" @click="receiveData(1)"><i class="bi bi-link-45deg"></i></button>
         </div>
         <div class="function-discription">url</div>
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="testFunction"><i class="bi bi-link-45deg"></i></button>
         </div>
-        <div class="function-discription">url</div>
-      </div>
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
-        </div>
-        <div class="function-discription">url</div>
+        <div class="function-discription">test</div>
       </div>
     </div>
 

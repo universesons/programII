@@ -35,6 +35,7 @@
 </template>
 
 <script>
+import * as apis from '../../../api/api.js'
 export default {
   data() {
     return {
@@ -52,7 +53,21 @@ export default {
     showAnswer(){
       this.isShowAnswer = !this.isShowAnswer
     },
-  }
+    ReceiveQuestion(QuestionId){
+      apis.getTextMessage(QuestionId).then(data=>{
+        this.receivedObject = data
+        this.questionStem = this.receivedObject.stem
+        this.questionAnswer = this.receivedObject.answer
+        this.questionAnalysis = this.receivedObject.analysis
+      })
+    },
+  },
+  mounted() {
+    this.ReceiveQuestion(28)// 测试用28
+  },
+  updated(){
+
+  },
 }
 </script>
 

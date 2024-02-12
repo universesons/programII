@@ -48,8 +48,8 @@
 </template>
 
 <script>
-import { getTextMessage,postTextMessage } from '../../../api/api.js'
-// import * as utils from '../../../utils/utils.js'
+import * as apis from '../../../api/api.js'
+
 export default {
   data() {
     return {
@@ -61,7 +61,8 @@ export default {
       questionStem:'题干部分测试',
       questionAnswer:'答案',
       questionAnalysis:'解析',
-      isShowAnswer:false
+      isShowAnswer:false,
+      receivedObject:'null'
     };
   },
   methods: {
@@ -78,17 +79,27 @@ export default {
     updateContent(changes, namespace) {
       for (let key in changes) {
         if (key === 'content') {
-          let storageChange = changes[key];
-          this.content = storageChange.newValue;
+          let storageChange = changes[key]
+          this.content = storageChange.newValue
         }
       }
     },
     gotoPage(page_url){
-        window.location.href = page_url;
-      },
+      window.location.href = page_url
+    },
+    //根据题目id调取题目
+    ReceiveQuestion(QuestionId){
+      apis.getTextMessage(QuestionId).then(data=>{
+        this.receivedObject = data
+        this.questionStem = this.receivedObject.stem
+        this.questionAnswer = this.receivedObject.answer
+        this.questionAnalysis = this.receivedObject.analysis
+      })
+    },
   },
   mounted() {
-    chrome.storage.onChanged.addListener(this.updateContent);
+    chrome.storage.onChanged.addListener(this.updateContent)
+    this.ReceiveQuestion(28)// 测试用28
   },
   beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent);
@@ -96,7 +107,6 @@ export default {
 }
 
 </script>
-
 <style>
 
 .container {
