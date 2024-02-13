@@ -4,15 +4,13 @@ import messager from './index'
 
 
 
-//发送:用户选取内容content
+//发送:用户选取内容content,题目类型qTyoe
 //返回：一个object，包含发送内容对应id和状态码（不用判断是否重复）
 //注意，用户选取的内容经过模型处理后生成的题目要保存在同一张表里，也就是说，post是增删改操作，get是查操作
-export const postTextMessage = (content) => {
-    return messager.post(`postText/${content}`)
+export const postTextMessage = (content,qType) => {
+    return messager.post(`postText/${content}/${qType}`)
         .then(response => {
             console.log(response)
-            // console.log(response.content);
-            // return JSON.parse(response.content);
             return response.data
         })
         .catch(error => {

@@ -8,8 +8,8 @@ from django.views.decorators.csrf import csrf_exempt
 from .models import Question, Page
 
 @csrf_exempt
-def postNakedQuestion(request, content):
-    receive_msg = Question(qstem=content, qtype=1, answer=content, 
+def postNakedQuestion(request, content,qtype):
+    receive_msg = Question(qstem=content, qtype=qtype, answer=content, 
                            analysis=content)
     receive_msg.save()
     # 返回问题id

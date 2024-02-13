@@ -11,7 +11,8 @@ data(){
     isSidebarOpen:false,// sidebar状态
     isEditable:true,//是否可编辑
     videoTime:0,//视频播放时间
-    scrollPostion:0//滚动条位置
+    scrollPostion:0,//滚动条位置
+    qType:2,// 题目类型
   }
 },
 methods: {
@@ -134,7 +135,7 @@ methods: {
   },
   //发送数据
   sendContent(){
-    postTextMessage(this.content).then(data => {
+    postTextMessage(this.content,this.qType).then(data => {
       this.contentId = data.id
     }).catch(error => {
       console.error(error)
