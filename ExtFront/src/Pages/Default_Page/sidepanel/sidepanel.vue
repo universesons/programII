@@ -139,6 +139,9 @@ methods: {
     }).catch(error => {
       console.error(error)
     })
+  },
+  testFunc(){
+    gotoPage('../../../../HTML/subHTML/PreInstall.html')
   }
 },
 computed:{
@@ -238,7 +241,7 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="testFunction"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="gotoPage('../../../../HTML/subHTML/PreInstall.html')"><i class="bi bi-link-45deg"></i></button>
         </div>
         <div class="function-discription">test</div>
       </div>

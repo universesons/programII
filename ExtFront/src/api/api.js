@@ -1,4 +1,7 @@
 import messager from './index'
+//
+
+
 
 
 //发送:用户选取内容content
@@ -16,7 +19,6 @@ export const postTextMessage = (content) => {
             console.log(error);
         });
 }
-//测试结果：正常
 
 
 //发送：content.questionId，考虑到题目生成质量参差不齐，可能需要多次生成题目
