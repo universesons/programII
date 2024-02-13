@@ -13,8 +13,9 @@ with open('ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\id_to_text2.
 query = "pip install langchain-openai"
 query_vector = np.array([nlp(query).vector])
 
+
 D, I = index.search(query_vector, k=2)
 
 for i in I[0]:
-    toJson = json.loads(id_to_text[i])
-    print(toJson['page_content'])
+    print("-"*100)
+    print(id_to_text[i])

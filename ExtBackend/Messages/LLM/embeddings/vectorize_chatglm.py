@@ -1,0 +1,55 @@
+import numpy as np
+import faiss
+import pickle
+from langchain import text_splitter
+from zhipuai import ZhipuAI
+import json
+import os
+from langchain.text_splitter import CharacterTextSplitter
+import time
+import traceback
+
+zhipu_key = os.getenv("ZHIPU_KEY")
+id_to_text = {}
+
+d = 1024 # 智谱AI
+
+index = faiss.IndexFlatL2(d)  # 创建一个L2距离索引
+
+text_splitter = CharacterTextSplitter(        
+    separator = "",
+    chunk_size = 500,
+    chunk_overlap  = 10,
+    length_function = len,
+)
+client = ZhipuAI(api_key=zhipu_key)
+with open("ExtBackend\\Messages\\LLM\\knowledge_base\\raw_content\\test3.txt", "r",encoding='utf-8') as f:
+    Text = f.read() 
+    texts = text_splitter.create_documents([Text])
+    for i, chunk in enumerate(texts):
+        # print(type(json.loads(chunk.json())["page_content"]))
+        # print(json.loads(chunk.json())["page_content"])
+        tmp_str = json.loads(chunk.json())["page_content"]
+        id_to_text[i] = tmp_str
+        try: 
+            response = client.embeddings.create(
+                model="embedding-2", 
+                input=tmp_str,
+            )
+            # print(response)
+            embedding = np.array(json.loads(response.model_dump_json())['data'][0]['embedding']).reshape(1, -1)
+            index.add(embedding)  # 将一维数组转换为二维数组
+            # time.sleep(0.2)
+        except:
+            print(f'error {traceback.format_exc()}')
+            exit()
+
+    # 保存索引
+    faiss.write_index(index, "ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\vector4.index")
+
+    # 保存映射
+    with open("ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\id_to_text4.pkl", 'wb') as f:
+        pickle.dump(id_to_text, f)
+
+    print("*"*100)
+    print("success!")
