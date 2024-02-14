@@ -103,3 +103,20 @@ export const getQuestion = (url, position) => {
             console.log(error);
         });
 };
+
+
+//post行为，用于将chat页面的用户信息发送至模型并且调取模型
+//发送:userContent
+// | userContent | 用户聊天内容 | String |
+//返回:modelContent
+// | modelContent | 模型回复消息 | String |
+export const postChatContent = (userContent) => {
+    return messager.post(`chatContent/${userContent}`)
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error);
+        });
+}

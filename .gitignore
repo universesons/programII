@@ -18,3 +18,5 @@ ExtBackend/Messages/LLM/configs/key_config.py
 #忽略向量数据库
 ExtBackend/Messages/LLM/knowledge_base/raw_content/*
 ExtBackend/Messages/LLM/knowledge_base/vector_store/*
+
+ExtBackend/Messages/LLM/configs/prompt_config.txt

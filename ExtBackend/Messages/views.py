@@ -2,17 +2,37 @@ import json
 from django.shortcuts import get_object_or_404
 from django.http import HttpResponse
 from django.utils import timezone
-from .LLM.SparkApi import input_text
+# from .LLM.SparkApi import input_text
 from django.views.decorators.csrf import csrf_exempt
-
 from .models import Question, Page
+from .LLM.embeddings.query_chatglm import sendUserContent
+from langchain.chains import SimpleSequentialChain
+from langchain.llms import chatglm
+from langchain.prompts import PromptTemplate
+from .LLM.LLM_ChatGLM import *
+import os
 
 @csrf_exempt
 def postNakedQuestion(request, content,qtype):
-    receive_msg = Question(qstem=content, qtype=qtype, answer=content, 
-                           analysis=content)
-    receive_msg.save()
     # 返回问题id
+    print(f"content:{content}")
+    print(f"qtype:{qtype}")
+    qtype = 0
+    matchedList = sendUserContent(content)
+    if qtype == 0:
+        modelResponse = GenerateChoiceQuestion(matchedList[0]) #先以0试试
+    elif qtype ==1:
+        modelResponse = GenerateGapFillingQuestion(matchedList[0])
+    elif qtype == 2:
+        modelResponse = GenerateAnswerQuestion(matchedList[0])
+    elif qtype == 3:
+        modelResponse = GenerateProgrammingQuestion(matchedList[0])
+    
+    result = format_to_dict(modelResponse=modelResponse)
+
+    receive_msg = Question(qstem=result['stem'], qtype=qtype, answer=result['answer'], 
+                        analysis=result['analysis'])
+    receive_msg.save()
     return HttpResponse(json.dumps({"id": receive_msg.id}))
 
 @csrf_exempt
@@ -64,3 +84,23 @@ def getQuestionList(request, url):
             "position": question.position
         } for question in questions]))
     return HttpResponse(json.dumps([]))
+
+@csrf_exempt
+def postChatContent(request, userContent):
+    matchedList=sendUserContent(userContent=userContent)
+    inputContent = ""
+    for sentence in matchedList:
+        if sentence == "null":
+            inputContent = "null"
+        else:
+            inputContent += sentence 
+    llm = chatglm(temperature = 0.7)
+    ChoiceQuestionTemplate = PromptTemplate(
+        input_variables=["inputContent","userContent"],
+        template="请根据如下提供的内容回答问题，若内容为null则请生成答案。提供的内容为:{modelContent};需要回答的问题是:{userContent}"
+    )
+    # output = ChoiceQuestionTemplate.format(inputContent,userContent)
+
+    return HttpResponse(json.dumps({"modelResponse":output}))
+
+

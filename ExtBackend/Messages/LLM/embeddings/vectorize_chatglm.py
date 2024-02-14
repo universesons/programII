@@ -23,7 +23,7 @@ text_splitter = CharacterTextSplitter(
     length_function = len,
 )
 client = ZhipuAI(api_key=zhipu_key)
-with open("ExtBackend\\Messages\\LLM\\knowledge_base\\raw_content\\test3.txt", "r",encoding='utf-8') as f:
+with open("ExtBackend\\Messages\\LLM\\knowledge_base\\raw_content\\function.txt", "r",encoding='utf-8') as f:
     Text = f.read() 
     texts = text_splitter.create_documents([Text])
     for i, chunk in enumerate(texts):
@@ -39,16 +39,18 @@ with open("ExtBackend\\Messages\\LLM\\knowledge_base\\raw_content\\test3.txt", "
             # print(response)
             embedding = np.array(json.loads(response.model_dump_json())['data'][0]['embedding']).reshape(1, -1)
             index.add(embedding)  # 将一维数组转换为二维数组
+            print("-"*110)
+            print(f"第{i}次成功")
             # time.sleep(0.2)
         except:
             print(f'error {traceback.format_exc()}')
             exit()
 
     # 保存索引
-    faiss.write_index(index, "ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\vector4.index")
+    faiss.write_index(index, "ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\function.index")
 
     # 保存映射
-    with open("ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\id_to_text4.pkl", 'wb') as f:
+    with open("ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\function.pkl", 'wb') as f:
         pickle.dump(id_to_text, f)
 
     print("*"*100)

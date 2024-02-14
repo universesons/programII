@@ -9,4 +9,5 @@ urlpatterns = [
          views.recordQuestion, name="recordQuestion"),
     path("getQuestion/<str:url>/<int:crrPos>", views.getQuestion, name="getQuestion"),
     path("getQuestionList/<str:url>", views.getQuestionList, name="getQuestionList"),
+    path("chatContent/<str:userContent>", views.postChatContent, name="postChatContent"),
 ]

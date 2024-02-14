@@ -143,6 +143,10 @@ methods: {
   },
   testFunc(){
     gotoPage('../../../../HTML/subHTML/PreInstall.html')
+  },
+  //更新content
+  updateInnerContent(event) {
+    this.content = event.target.innerText;
   }
 },
 computed:{
@@ -188,11 +192,11 @@ beforeDestroy() {
             <a href="#">test</a>
           </div>
       <h1 class="title">{{ receivedData }}</h1>
+      {{ content }}
       <h2>{{ contentId }}</h2>
     </div>
-    <div class="content-box" :contenteditable="isEditable" >
+    <div class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
       {{ content }}
-      {{ receivedData }}
       <!-- <div class="pasteImage-box" @paste="pasteImg" v-html="img"></div> -->
     </div>
     <div class="function-box">
