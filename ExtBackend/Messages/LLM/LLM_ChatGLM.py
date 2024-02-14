@@ -29,11 +29,6 @@ def Chat_with_GLM4(api_key:str, user_input:str, previous_messages=None):
 
     return assistant_message, messages
 
-'''根据选取片段生成题目
-输入为用户选取片段在向量数据库中的文字块
-输出为一道题目相关信息的obeject，包括题干，选项，解答，解析
-其中解答和解析可以通过多次推理获得正确结果
-要求就是生成的题目尽可能细和个性化，同时还要尽可能减少token'''
 def GenerateChoiceQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     prompt_template = f'''            
@@ -54,18 +49,48 @@ def GenerateChoiceQuestion(chunk):
     return modelResponse
     
     
-def GenerateAnswerQuestion():
-    #生成简答题
-    pass
+def GenerateAnswerQuestion(chunk):
+    api_key = os.getenv("ZHIPU_KEY")
+    prompt_template = f'''            
+    '<指令>请根据选取片段的主要知识点，生成一道简答题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+            '生成内容请使用中文，生成题目尽可能为根据知识点生成的需要逻辑推理的应用题，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限)：。 </指令>\n'
+            <格式>:
+            题目:xxx...
+            答案:xxx...
+            解析:xxx...
+            </格式>
+    <片段>{chunk}</片段>'''
+    modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
+    return modelResponse
 
-def GenerateProgrammingQuestion():
-    #生成编程题
-    pass
+def GenerateProgrammingQuestion(chunk):
+    api_key = os.getenv("ZHIPU_KEY")
+    prompt_template = f'''            
+    '<指令>请根据选取片段的主要知识点，生成一道编程练习题，使用语言为C语言。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+            '生成内容请使用中文，生成题目为代码补全类型题目，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"_"表示被挖空位置)：。 </指令>\n'
+            <格式>:
+            题目:xxx...
+            代码:xxx_xxx...
+            答案:第一处:xxx\n第二处:xxx\n...
+            解析:xxx...
+            </格式>
+    <片段>{chunk}</片段>'''
+    modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
+    return modelResponse
 
-def GenerateGapFillingQuestion(self):
-    #生成挖空题
-    words = jieba.lcut(self.TextMessage)
-    return words
+def GenerateGapFillingQuestion(chunk):
+    api_key = os.getenv("ZHIPU_KEY")
+    prompt_template = f'''            
+    '<指令>请根据选取片段的主要知识点，生成一道填空题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+            '生成内容请使用中文，生成题目为根据知识点生成的原文填空，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"_"表示被挖空位置)：。 </指令>\n'
+            <格式>:
+            题目:xxx_xxx_...
+            答案:第一处:xxx\n第二处:xxx\n...
+            解析:xxx...
+            </格式>
+    <片段>{chunk}</片段>'''
+    modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
+    return modelResponse
 
 def GenerateSolution():
     #生成答案

@@ -16,8 +16,8 @@ import os
 def postNakedQuestion(request, content,qtype):
     # 返回问题id
     print(f"content:{content}")
+    qtype = 2
     print(f"qtype:{qtype}")
-    qtype = 0
     matchedList = sendUserContent(content)
     if qtype == 0:
         modelResponse = GenerateChoiceQuestion(matchedList[0]) #先以0试试
@@ -25,11 +25,12 @@ def postNakedQuestion(request, content,qtype):
         modelResponse = GenerateGapFillingQuestion(matchedList[0])
     elif qtype == 2:
         modelResponse = GenerateAnswerQuestion(matchedList[0])
+        print(modelResponse)
     elif qtype == 3:
         modelResponse = GenerateProgrammingQuestion(matchedList[0])
     
     result = format_to_dict(modelResponse=modelResponse)
-
+    print(f"result:{result}")
     receive_msg = Question(qstem=result['stem'], qtype=qtype, answer=result['answer'], 
                         analysis=result['analysis'])
     receive_msg.save()
