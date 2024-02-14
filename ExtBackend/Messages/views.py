@@ -5,7 +5,7 @@ from django.utils import timezone
 # from .LLM.SparkApi import input_text
 from django.views.decorators.csrf import csrf_exempt
 from .models import Question, Page
-from .LLM.embeddings.query_chatglm import sendUserContent
+from .LLM.embeddings.query_chatglm import query_using_chatglm
 from langchain.chains import SimpleSequentialChain
 from langchain.llms import chatglm
 from langchain.prompts import PromptTemplate
@@ -18,7 +18,7 @@ def postNakedQuestion(request, content,qtype):
     print(f"content:{content}")
     qtype = 2
     print(f"qtype:{qtype}")
-    matchedList = sendUserContent(content)
+    matchedList = query_using_chatglm(content)
     if qtype == 0:
         modelResponse = GenerateChoiceQuestion(matchedList[0]) #先以0试试
     elif qtype ==1:
@@ -88,7 +88,7 @@ def getQuestionList(request, url):
 
 @csrf_exempt
 def postChatContent(request, userContent):
-    matchedList=sendUserContent(userContent=userContent)
+    matchedList=query_using_chatglm(userContent=userContent)
     inputContent = ""
     for sentence in matchedList:
         if sentence == "null":

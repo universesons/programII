@@ -1,7 +1,7 @@
 from zhipuai import ZhipuAI,ZhipuAIError
 import os
 import logging
-from .embeddings.query_chatglm import sendUserContent
+from .embeddings.query_chatglm import query_using_chatglm
 import json
 import re
 api_key = os.getenv("ZHIPU_KEY")

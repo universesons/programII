@@ -195,9 +195,9 @@ beforeDestroy() {
       </div>
           <div class="sidebar" :style="{width:sideBarWidth}">
             <a href="javascript:void(0)" class="closebtn" @click="shiftSidebarStatus">×</a>
-            <a href="../../../../HTML/subHTML/InstructionPage.html">preInstall</a>
+            <a href="../../../../HTML/subHTML/InstructionPage.html">chat</a>
             <a href="../../../../HTML/subHTML/HistoryPage.html">history</a>
-            <a href="#">test</a>
+            <a href="../../../../HTML/subHTML/PreInstall.html">preInstall</a>
             <a href="#">test</a>
           </div>
       <h1 class="title">{{ receivedData }}</h1>
