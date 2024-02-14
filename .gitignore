@@ -20,3 +20,6 @@ ExtBackend/Messages/LLM/knowledge_base/raw_content/*
 ExtBackend/Messages/LLM/knowledge_base/vector_store/*
 
 ExtBackend/Messages/LLM/configs/prompt_config.txt
+
+#忽略临时文件
+useless

@@ -19,7 +19,7 @@ methods: {
   //新建页面（浏览器中页面）
   CreateNewPage(page_url) {
     chrome.tabs.create({url: page_url})
-    },
+  },
   //跳转页面（side中页面）
   gotoPage(page_url){
     window.location.href = page_url
@@ -147,6 +147,15 @@ methods: {
   //更新content
   updateInnerContent(event) {
     this.content = event.target.innerText;
+  },
+  //上传文件(不知道这个通信函数能不能用？)
+  uploadFile(event){
+    const file = event.target.files[0]
+    uploadFile(file).then(data=>{
+      console.log("upload file successfully!")
+    }).catch(error=>{
+      console.log("upload file failed")
+    })
   }
 },
 computed:{
@@ -194,6 +203,9 @@ beforeDestroy() {
       <h1 class="title">{{ receivedData }}</h1>
       {{ content }}
       <h2>{{ contentId }}</h2>
+    </div>
+    <div>
+      <input type="file" @change="uploadFile">
     </div>
     <div class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
       {{ content }}

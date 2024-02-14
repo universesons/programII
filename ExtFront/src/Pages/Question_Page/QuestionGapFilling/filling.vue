@@ -53,7 +53,7 @@ export default {
     },
   },
   mounted() {
-    this.ReceiveQuestion(28)// 测试用28
+    this.ReceiveQuestion(35)// 测试用28
   },
 };
 </script>

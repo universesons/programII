@@ -9,7 +9,8 @@
     </div>
     <div class="scrollable-content">
       <div class="stem" >
-        题目：{{ questionStem }}
+        <!-- 题目：{{ questionStem }} -->
+        {{ questionDescription }}
       </div>
       <div class="answer" v-if="isShowAnswer">
         {{ questionAnswer }}
@@ -43,6 +44,7 @@
       <button class="button" @click="showNotUnderstand">不会</button>
       <button class="button" @click="showAnswer">确认</button>
       <button class="button" @click="skipQuestion">跳过</button>
+      <button class="button" @click="parseStem">测试</button>
     </div>
   </div>
 </template>
@@ -54,16 +56,18 @@ export default {
   data() {
     return {
       content:'',
+      options:{},
       optionA:'显示错误',
       optionB:'显示错误',
       optionC:'显示错误',
       optionD:'显示错误',
       questionStem:'题干部分测试',
+      questionDescription:'纯题干',//真正的题干
       questionAnswer:'答案',
       questionAnalysis:'解析',
       isShowAnswer:false,
       receivedObject:'null'
-    };
+    }
   },
   methods: {
     showAnswer(){
@@ -94,15 +98,40 @@ export default {
         this.questionStem = this.receivedObject.stem
         this.questionAnswer = this.receivedObject.answer
         this.questionAnalysis = this.receivedObject.analysis
+        this.parseStem()
       })
     },
+    parseStem(){
+      const stemRegex = /^(.*?)选项:/s;
+      const optionsRegex = /选项:(.*)$/s;
+      const stemMatch = this.questionStem.match(stemRegex)
+      const optionsMatch = this.questionStem.match(optionsRegex)
+      this.questionDescription = stemMatch
+      if(stemMatch && optionsMatch) {
+        this.questionDescription = stemMatch[1].trim()
+        const optionsArray = optionsMatch[1].trim().split(/(?=A:|B:|C:|D:)/)
+        this.options = optionsArray.reduce((acc, option) => {
+          const [key, value] = option.split(/:(.+)/)
+          acc[`option${key}`] = value.trim()
+          return acc
+        }, {})
+
+        this.optionA = this.options.optionA
+        this.optionB = this.options.optionB
+        this.optionC = this.options.optionC
+        this.optionD = this.options.optionD
+      } else {
+        console.error('Matching failed')
+      }
+    }
   },
   mounted() {
     chrome.storage.onChanged.addListener(this.updateContent)
-    this.ReceiveQuestion(28)// 测试用28
+    this.ReceiveQuestion(34)// 测试用34
+    // this.parseStem()
   },
   beforeDestroy() {
-    chrome.storage.onChanged.removeListener(this.updateContent);
+    chrome.storage.onChanged.removeListener(this.updateContent)
   }
 }
 

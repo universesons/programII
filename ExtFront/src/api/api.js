@@ -120,3 +120,4 @@ export const postChatContent = (userContent) => {
             console.log(error);
         });
 }
+
