@@ -23,3 +23,9 @@ ExtBackend/Messages/LLM/configs/prompt_config.txt
 
 #忽略临时文件
 useless
+
+#忽略bilibili的cookie
+ExtBackend/Messages/reptail/scripts/config.py
+
+#忽略bilibili下载字幕文件
+ExtBackend/Messages/reptail/bilibili_subtitle_files/*
