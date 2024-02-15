@@ -7,8 +7,19 @@ import messager from './index'
 //发送:用户选取内容content,题目类型qTyoe
 //返回：一个object，包含发送内容对应id和状态码（不用判断是否重复）
 //注意，用户选取的内容经过模型处理后生成的题目要保存在同一张表里，也就是说，post是增删改操作，get是查操作
-export const postTextMessage = (content,qType) => {
-    return messager.post(`postText/${content}/${qType}`)
+// export const postTextMessage = (content,qType) => {
+//     return messager.post(`postText/${content}/${qType}`)
+//         .then(response => {
+//             console.log(response)
+//             return response.data
+//         })
+//         .catch(error => {
+//             console.log(error);
+//         });
+// }
+
+export const postUrlTextMessage = (apiKey,url,content,qType) => {
+    return messager.post(`postText/${url}/${content}/${qType}`)
         .then(response => {
             console.log(response)
             return response.data
@@ -17,7 +28,6 @@ export const postTextMessage = (content,qType) => {
             console.log(error);
         });
 }
-
 
 //发送：content.questionId，考虑到题目生成质量参差不齐，可能需要多次生成题目
 // 返回：字典，包含以下键值对
@@ -120,4 +130,24 @@ export const postChatContent = (userContent) => {
             console.log(error);
         });
 }
+
+//post行为，用于将chat页面的用户信息发送至模型并且调取模型
+//发送:object
+// | startTime | 开启时间 | String |
+// | endTime | 结束时间 | String |
+// | qtype | 题目种类 | int |
+//返回:题目id
+export const postVideoRange = (startTime,endTime,qType) => {
+    return messager.post(`videoRange/${startTime}/${endTime}/${qType}`)
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error);
+        });
+}
+
+
+
 

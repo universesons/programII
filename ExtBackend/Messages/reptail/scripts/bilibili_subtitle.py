@@ -3,8 +3,11 @@ from bilibili_api import video, Credential
 from bilibili_api.video import Video
 import traceback
 import requests
-from config import SESSDATA
-# 你的 sessdata
+import re
+# from configs.config import SESSDATA
+SESSDATA = "09a8cdd8%2C1723286663%2C688a3%2A22CjDjOBgzmKErfNvFqjxHUWEBthi5LDLRqzIbPs50XqRFVoTsPaX_X2QaPA_6mSzW0W4SVnpvcElCRkJ2LTFBbWRaWURpamgwdEp1NjdZMXZZUkpBVVc5R2ROc2o2dnU4Rm85YUdPczVXbXppdTEwLXNoSE51alNDWUtpZWg2Y2VVcEk0M0NucVhBIIEC"
+import json
+
 async def get_subtitle_for_bv(bv_number:str,sessData:str) -> dict:
     try:
         # 创建 Credential 对象
@@ -51,8 +54,44 @@ def download_subtitle_file(subtitle_url:str,bv_number:str):
     except:
         traceback.print_exc()
 
+'''获取指定范围内的字幕并连接为字符串'''
+def get_subtitles_in_range(subtitle_file_path:str, start_time:str, end_time:str) -> str:
 
-if __name__ == "__main__":
-    url = asyncio.run(get_download_url(bv_number="BV1Jb411U7u2",sessData=SESSDATA))
-    download_subtitle_file(url,"BV1Jb411U7u2")
+    subtitles = ""
+    with open(subtitle_file_path,"rb") as f:
+        subtitle_file = f.read()
 
+    subtitle_file =json.loads(subtitle_file)
+
+    for subtitle in subtitle_file["body"]:
+        # print("+"*100)
+        if subtitle["from"] >= start_time and subtitle["to"] <= end_time:
+            subtitles += subtitle["content"] + " "
+
+    return subtitles
+
+'''获取全部字幕并链接为字符串'''
+def get_all_subtitles(subtitle_file_path:str) ->str:
+    subtitles = ""
+    with open(subtitle_file_path,"rb") as f:
+        subtitle_file = f.read()
+
+    subtitle_file =json.loads(subtitle_file)
+
+    for subtitle in subtitle_file["body"]:
+            subtitles += subtitle["content"] + " "
+
+    return subtitles
+
+def extract_bv(url:str):
+    pattern = r"https://www\.bilibili\.com/video/(BV[\w]+)/"
+    bv_number = re.match(pattern,url)
+    return bv_number.group(1) 
+
+# if __name__ == "__main__":
+    # url = asyncio.run(get_download_url(bv_number="BV1Jb411U7u2",sessData=SESSDATA))
+    # download_subtitle_file(url,"BV1Jb411U7u2")
+    # ans = get_all_subtitles("D:\\myFirstExtension\\EduExtension-HIT\\ExtBackend\\Messages\\reptail\\bilibili_subtitle_files\\BV1Jb411U7u2.json")
+    # print(ans)
+    # ans = extract_bv("https://www.bilibili.com/video/BV1XV411Q7Qv/?spm_id_from=333.1007.tianma.1-2-2.click")
+    # print(ans)
