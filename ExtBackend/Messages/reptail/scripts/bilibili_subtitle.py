@@ -4,8 +4,9 @@ from bilibili_api.video import Video
 import traceback
 import requests
 import re
+import os
 # from configs.config import SESSDATA
-SESSDATA = "09a8cdd8%2C1723286663%2C688a3%2A22CjDjOBgzmKErfNvFqjxHUWEBthi5LDLRqzIbPs50XqRFVoTsPaX_X2QaPA_6mSzW0W4SVnpvcElCRkJ2LTFBbWRaWURpamgwdEp1NjdZMXZZUkpBVVc5R2ROc2o2dnU4Rm85YUdPczVXbXppdTEwLXNoSE51alNDWUtpZWg2Y2VVcEk0M0NucVhBIIEC"
+SESSDATA = "aa7e48cb%2C1723569698%2C4f965%2A22CjAaHImARTS_gHW8xqpF4RSuR2H7y5aptwEgB9gnVzFGgk1BNqfRK2k8s6ADp8o4LoESVnRxUEJUNFhBME5rdncyU0E3UFBxdlQzQ2swdFdya3pBbzkwYVNpZ01jRHlkMU1qU0xPTHVJT1hhLXowUEhPUVpJQjZ2UDFwOHE5Mm5VWnkxakY3MFRRIIEC"
 import json
 
 async def get_subtitle_for_bv(bv_number:str,sessData:str) -> dict:
@@ -25,12 +26,12 @@ async def get_subtitle_for_bv(bv_number:str,sessData:str) -> dict:
     except Exception as e:
         print(f"获取字幕时出现错误: {e}")
         traceback.print_exc()  # 打印详细的错误信息
-
+'''获取字幕下载链接'''
 async def get_download_url(bv_number:str,sessData:str) -> str:
     bv_number = bv_number
     subtitle_info = await get_subtitle_for_bv(bv_number,sessData)
     if subtitle_info:
-        # print("字幕信息:", subtitle_info)
+        print("字幕信息:", subtitle_info)
         subtitles = subtitle_info['subtitles']
         for subtitle in subtitles:
             # 打印字幕的 URL
@@ -43,14 +44,15 @@ async def get_download_url(bv_number:str,sessData:str) -> str:
 def download_subtitle_file(subtitle_url:str,bv_number:str):
     # 字幕的 URL
     subtitle_url = f"https:{subtitle_url}"
+    print(f"请求地址为:{subtitle_url}")
     # 发送 GET 请求
     try:
         response = requests.get(subtitle_url)
         response.raise_for_status()
-
-        with open(f'ExtBackend\\Messages\\reptail\\bilibili_subtitle_files\\{bv_number}.json', 'wb') as f:
+        file_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),f'bilibili_subtitle_files\\{bv_number}.json')
+        with open(file_path, 'wb') as f:
             f.write(response.content)
-        print("success!")
+        print("视频信息提取成功！")
     except:
         traceback.print_exc()
 
@@ -73,6 +75,7 @@ def get_subtitles_in_range(subtitle_file_path:str, start_time:str, end_time:str)
 '''获取全部字幕并链接为字符串'''
 def get_all_subtitles(subtitle_file_path:str) ->str:
     subtitles = ""
+    
     with open(subtitle_file_path,"rb") as f:
         subtitle_file = f.read()
 
@@ -89,9 +92,10 @@ def extract_bv(url:str):
     return bv_number.group(1) 
 
 # if __name__ == "__main__":
-    # url = asyncio.run(get_download_url(bv_number="BV1Jb411U7u2",sessData=SESSDATA))
-    # download_subtitle_file(url,"BV1Jb411U7u2")
+    # url = asyncio.run(get_download_url(bv_number="BV15y421a78c",sessData=SESSDATA))
+    # download_subtitle_file(url,"BV15y421a78c")
     # ans = get_all_subtitles("D:\\myFirstExtension\\EduExtension-HIT\\ExtBackend\\Messages\\reptail\\bilibili_subtitle_files\\BV1Jb411U7u2.json")
     # print(ans)
     # ans = extract_bv("https://www.bilibili.com/video/BV1XV411Q7Qv/?spm_id_from=333.1007.tianma.1-2-2.click")
     # print(ans)
+    # print(extract_bv())

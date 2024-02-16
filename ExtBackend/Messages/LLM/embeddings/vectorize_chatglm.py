@@ -60,7 +60,11 @@ def vectorize_chatglm(api_key,seperator,chunk_size,chunk_overlap,raw_content_nam
     id_to_text = {}
 
     d = 1024 # 智谱AI embedding维度
-
+    # 设置绝对路径
+    raw_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\raw_content\\{raw_content_name}")
+    pkl_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vector_store\\{base_name}.pkl")
+    index_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vector_store\\{base_name}.index")
+    
     index = faiss.IndexFlatL2(d)  # 创建一个L2距离索引
 
     text_splitter = CharacterTextSplitter(        
@@ -70,7 +74,7 @@ def vectorize_chatglm(api_key,seperator,chunk_size,chunk_overlap,raw_content_nam
         length_function = len,
     )
     client = ZhipuAI(api_key=api_key)
-    with open(f"ExtBackend\\Messages\\LLM\\knowledge_base\\raw_content\\{raw_content_name}", "r",encoding='utf-8') as f:
+    with open(raw_path, "r",encoding='utf-8') as f:
         Text = f.read() 
         texts = text_splitter.create_documents([Text])
         for i, chunk in enumerate(texts):
@@ -84,17 +88,18 @@ def vectorize_chatglm(api_key,seperator,chunk_size,chunk_overlap,raw_content_nam
                 embedding = np.array(json.loads(response.model_dump_json())['data'][0]['embedding']).reshape(1, -1)
                 index.add(embedding)  # 将一维数组转换为二维数组
                 print("-"*110)
-                print(f"第{i}次成功")
+                print(f"第{i}次embedding成功")
             except:
                 print(f'error {traceback.format_exc()}')
                 exit()
 
         # 保存索引
-        faiss.write_index(index, f"ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\{base_name}.index")
-
+        faiss.write_index(index, index_path)
+        print("索引文件构建成功")
         # 保存映射
-        with open(f"ExtBackend\\Messages\\LLM\\knowledge_base\\vector_store\\{base_name}.pkl", 'wb') as f:
+        with open(pkl_path, 'wb') as f:
             pickle.dump(id_to_text, f)
+        print("映射文件构建成功")
 
-        print("*"*100)
-        print("success!")
+if __name__ == "__main__":
+    print(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vectory_store\\sss.index"))

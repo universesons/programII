@@ -1,3 +1,4 @@
+import os
 import json
 from django.shortcuts import get_object_or_404
 from django.http import HttpResponse
@@ -16,12 +17,11 @@ from langchain.llms import chatglm
 from langchain.prompts import PromptTemplate
 from .LLM.LLM_ChatGLM import *
 
-from .reptail.scripts.bilibili_subtitle import get_subtitles_in_range,get_all_subtitles,extract_bv
-from .reptail.scripts.download_page_text import crawl_webpage,del_symbols
+from .reptail.scripts.bilibili_subtitle import get_subtitles_in_range,get_all_subtitles,extract_bv,download_subtitle_file,get_download_url
+from .reptail.scripts.download_page_text import crawl_webpage
 # from .LLM.configsimport 
 import hashlib
-
-import os
+import asyncio
 
 '''动态构建知识库的难题
 首先需要一个数据库查询该页面是否已经被构建过
@@ -32,22 +32,43 @@ import os
 构建知识库是一致的，
 查询语句也差不多，但是可以写成两个函数'''
 @csrf_exempt
-def post_contents_page_glm(request,api_key,query_sentence,url,qtype):
+def post_contents_page_glm(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        url = data.get('url')
+        query_sentence = data.get('content')
+        qtype = data.get('qType')
+        file_name = del_symbols(url=url)
+        file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\raw_content\\{file_name}.txt")
+        index_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\vector_store\\{file_name}.index")
     '''这个函数就专为浏览器阅读使用'''
     try:
         #先查询
-        url_msg = Page().objects.get(url=url)
+        url_msg = Page.objects.get(url=url)
+        print(f"url_msg:{url_msg}")
     except Page.DoesNotExist:
         # 没找到那就先构建向量数据库
-        crawl_webpage(url=url)
-        file_name = del_symbols(url=url)
-        vectorize_chatglm(api_key=api_key,seperator='',chunk_size=200,chunk_overlap=10,raw_content_name=file_name,base_name=file_name)
+        if(os.path.exists(file_path)):
+
+            print("已经下载过页面但因错误未构建索引和映射文件")
+        else:
+            print("开始下载...")
+            crawl_webpage(url=url,file_path=file_path)
+            print("下载成功")
+        if(os.path.exists(index_path)):
+            print("索引与映射文件构建完毕")
+        else:
+            vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
+            print("构建完毕")
+        # 创建新的Page对象并保存到数据库
+        url_msg = Page.objects.create(url=url)
     except Page.MultipleObjectsReturned:
         # 如果找到多个符合条件的实例，会抛出MultipleObjectsReturned异常
         print("Error!MultipleObjectsReturned")
         return
 
-    matchedList = query_using_chatglm(api_key=api_key,base_name=url,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
+    matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
+    print("匹配完毕")
     if qtype == 0:
         modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
     elif qtype ==1:
@@ -68,28 +89,51 @@ def post_contents_page_glm(request,api_key,query_sentence,url,qtype):
         
     return HttpResponse(json.dumps({"id": receive_msg.id}))
 
+
 @csrf_exempt
-def post_contents_video_glm(request,api_key,start_time,end_time,url,qtype):
+def post_contents_video_glm(request):
     '''这个函数专为bilibilli视频浏览使用'''
-    try:
-        #先查询
-        url_msg = Page().objects.get(url=url)
-    except Page.DoesNotExist:
-        # 没找到那就先构建向量数据库
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        url = data.get('url')
+        # query_sentence = data.get('content')
+        start_time = data.get('startTime')
+        end_time = data.get('endTime')
+        qtype = data.get('qType')
         bv_number = extract_bv(url)
-        subtitles = get_all_subtitles(f'ExtBackend\\Messages\\reptail\\bilibili_subtitle_files\\{bv_number}.json')
         file_name = del_symbols(url=url)
-        with open(file_name,"w",encoding='utf-8') as f:
+        file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\raw_content\\{file_name}.txt")
+        subtitle_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"reptail\\bilibili_subtitle_files\\{bv_number}.json")
+        print(f"subtitle_path:{subtitle_path}")
+    try:
+        url_msg = Page.objects.get(url=url)
+        print(f"url_msg:{url_msg}")
+    except Page.DoesNotExist:
+        # 没找到那就先构建向量数据库,提取字幕信息写为raw_content
+        print("视频数据缺失,即将开始构建...")
+
+        SESSDATA = "aa7e48cb%2C1723569698%2C4f965%2A22CjAaHImARTS_gHW8xqpF4RSuR2H7y5aptwEgB9gnVzFGgk1BNqfRK2k8s6ADp8o4LoESVnRxUEJUNFhBME5rdncyU0E3UFBxdlQzQ2swdFdya3pBbzkwYVNpZ01jRHlkMU1qU0xPTHVJT1hhLXowUEhPUVpJQjZ2UDFwOHE5Mm5VWnkxakY3MFRRIIEC"
+
+        subtitle_url = asyncio.run(get_download_url(bv_number=bv_number,sessData=SESSDATA))# 自动化获取SESSDATA
+        download_subtitle_file(subtitle_url=subtitle_url,bv_number=bv_number)
+
+        subtitles = get_all_subtitles(subtitle_path)
+        with open(file_path,"w",encoding='utf-8') as f:
             f.write(subtitles)
-        vectorize_chatglm(api_key=api_key,seperator='',chunk_size=200,chunk_overlap=10,raw_content_name=file_name,base_name=file_name)
+            # print("字幕信息下载成功")
+            # print("视频信息提取成功！")
+
+        vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
+        # 创建新的Page对象并保存到数据库
+        url_msg = Page.objects.create(url=url)
     except Page.MultipleObjectsReturned:
         # 如果找到多个符合条件的实例，会抛出MultipleObjectsReturned异常
         print("Error!MultipleObjectsReturned")
         return
 
-    query_sentence = get_subtitles_in_range(start_time,end_time)
+    query_sentence = get_subtitles_in_range(subtitle_path,start_time,end_time)
 
-    matchedList = query_using_chatglm(api_key=api_key,base_name=url,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
+    matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
     if qtype == 0:
         modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
     elif qtype ==1:
@@ -245,3 +289,11 @@ def calculate_file_hash(file_path):
         file_data = f.read()
         file_hash = hashlib.sha256(file_data).hexdigest()
     return file_hash
+
+def del_symbols(url):
+    file_name = re.sub(r'[^a-zA-Z0-9]', '', url)
+    return file_name
+
+if __name__ == "__main__":
+    subtitle_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"reptail\\bilibili_subtitle_files\\???.json")
+    print(subtitle_path)

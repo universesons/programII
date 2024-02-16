@@ -1,5 +1,5 @@
 <script>
-import { getTextMessage,postTextMessage,listQuestionInUrl,recordQuestion,getQuestion } from '../../../api/api.js'
+import { postUrlTextMessage,listQuestionInUrl,recordQuestion,getQuestion, postUrlVideoMessage } from '../../../api/api.js'
 import * as utils from './utils.js'
 export default {
 data(){
@@ -34,13 +34,13 @@ methods: {
     }
   },
   //接收数据（根据id从数据库中抽取数据）
-  receiveData(id){
-    getTextMessage(id)
-      .then(data=>{
-        this.receivedData = data
-      })
-      .catch(error=>console.error(error))
-  },
+  // receiveData(id){
+  //   getTextMessage(id)
+  //     .then(data=>{
+  //       this.receivedData = data
+  //     })
+  //     .catch(error=>console.error(error))
+  // },
   //是否是标记过的页面
   isMarkedPages(){
     return true
@@ -134,19 +134,22 @@ methods: {
     console.log("执行")
   },
   //发送数据
-  sendContent(){
-    postTextMessage(this.content,this.qType).then(data => {
-      this.contentId = data.id
-    }).catch(error => {
-      console.error(error)
-    })
-  },
+  // sendContent(){
+  //   postTextMessage(this.content,this.qType).then(data => {
+  //     this.contentId = data.id
+  //   }).catch(error => {
+  //     console.error(error)
+  //   })
+  // },
   testFunc(){
-    gotoPage('../../../../HTML/subHTML/PreInstall.html')
+    postUrlTextMessage(this.currentUrl,this.content,0)
+  },
+  testFunc222(){
+    postUrlVideoMessage(this.currentUrl,30,50,0)
   },
   //更新content
   updateInnerContent(event) {
-    this.content = event.target.innerText;
+    this.content = event.target.innerText
   },
   //上传文件(不知道这个通信函数能不能用？)
   uploadFile(event){
@@ -258,7 +261,7 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="gotoPage('../../../../HTML/subHTML/PreInstall.html')"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="testFunc222()"><i class="bi bi-link-45deg"></i></button>
         </div>
         <div class="function-discription">test</div>
       </div>

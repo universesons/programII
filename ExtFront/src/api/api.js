@@ -17,9 +17,38 @@ import messager from './index'
 //             console.log(error);
 //         });
 // }
+//文章阅读模式
+export const postUrlTextMessage = (url,content,qType) => {
+    let headers = {
+        
+    }
+    let data = {
+        url:url,
+        content:content,
+        qType:qType
+    }
+    return messager.post(`postText`,data,{headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error);
+        });
+}
 
-export const postUrlTextMessage = (apiKey,url,content,qType) => {
-    return messager.post(`postText/${url}/${content}/${qType}`)
+//b站视频模式
+export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
+    let headers = {
+
+    }
+    let data = {
+        url:url,
+        startTime:startTime,
+        endTime:endTime,
+        qType:qType
+    }
+    return messager.post(`postVideo`,data,{headers:headers})
         .then(response => {
             console.log(response)
             return response.data
@@ -149,5 +178,28 @@ export const postVideoRange = (startTime,endTime,qType) => {
 }
 
 
+
+// export const recordQuestion = (url, position, number, type, stem, answer, analysis) => {
+//     let headers = {
+//         'Content-Type': 'application/json',
+//         'Type': type  // 将type放入请求头
+//     };
+//     let data = {
+//         url: url,  // 将url放入请求体
+//         position: position,
+//         number: number,
+//         stem: stem,
+//         answer: answer,
+//         analysis: analysis
+//     };
+//     return messager.post('recordQuestion', data, {headers: headers})
+//         .then(response => {
+//             console.log(response.data);
+//             return response.data;
+//         })
+//         .catch(error => {
+//             console.log(error);
+//         });
+// };
 
 
