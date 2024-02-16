@@ -1,0 +1,146 @@
+<template>
+  <div class="container">
+    <div class="header">
+      <div class="return">
+        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+      </div>
+    </div>
+    <div class="stem" >
+      题目：{{ questionStem }}
+    </div>
+    <div class="answer" v-if="isShowAnswer">
+      {{ questionAnswer }}
+    </div>
+    <div class="analysis" v-if="isShowAnswer">
+      {{ questionAnalysis }}
+    </div>
+    <div class="button-container">
+      <button class="button" @click="showAnswer">答案</button>
+      <button class="button">复制</button>
+      <button class="button">跳过</button>
+      <button class="button" @click="CreateNewPage('../../../../HTML/subHTML/CompilerPage.html')">新建</button>
+    </div>
+  </div>
+</template>
+
+<script>
+import * as apis from '../../../api/api.js'
+export default {
+  data() {    
+    return {
+      questionStem:'题干部分测试',
+      questionAnswer:'答案',
+      questionAnalysis:'解析',
+      isShowAnswer:false
+    };
+  },
+  methods: {
+    showAnswer(){
+      this.isShowAnswer = !this.isShowAnswer
+    },
+    gotoPage(page_url){
+        window.location.href = page_url;
+    },
+    ReceiveQuestion(QuestionId){
+      apis.getTextMessage(QuestionId).then(data=>{
+        this.receivedObject = data
+        this.questionStem = this.receivedObject.stem
+        this.questionAnswer = this.receivedObject.answer
+        this.questionAnalysis = this.receivedObject.analysis
+      })
+    },
+  },
+  mounted() {
+    this.ReceiveQuestion(35)// 测试用28
+  },
+};
+</script>
+
+<style scoped>
+.header{
+  height: 25px;
+
+}
+.return{
+    margin-top: 5px;
+    margin-left: 5px;
+    border: 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:25px;
+    height:25px;
+    font-size:30px;
+    color:#969ba3;
+    background-color:transparent;
+    cursor:pointer;
+    transition:all .3s;
+}
+.return:hover{
+    color:#000000;
+    transform:scale(1.2)
+}
+.bi-arrow-left{
+  font-size: 25px;
+}
+.stem {
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  /* overflow-y: auto;  */
+  height: auto; 
+  border: 1px solid ;
+}
+.answer{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
+}
+.analysis{
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid ;
+}
+.centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-size: 30px;
+}
+.button-container {
+  position: fixed;
+  bottom: 0; 
+  width: 100%; 
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #f2f2f2; 
+}
+
+.button {
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  text-align: center; 
+  text-decoration: none; 
+  font-size: 16px; 
+  line-height: 1; 
+  letter-spacing: 2px; 
+  border-radius: 5px; 
+  transition: all 0.3s ease-in-out; 
+}
+
+.button:hover {
+  transform: scale(1.05); 
+  background-color: #2c81bf;
+}
+</style>

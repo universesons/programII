@@ -1,4 +1,4 @@
-import {postTextMessage } from '../../../api/api.js'
+// import {postTextMessage } from '../../../api/api.js'
 
 const CreateNewPage = (page_url)=>{
     // 创建新页面
@@ -18,13 +18,13 @@ const updateContent = (changes, namespace)=> {
     }
     }
 }
-const SendContent = () =>{
-    postTextMessage(this.content).then(response => {
-    console.log(response.data)
-    }).catch(error => {
-    console.error(error)
-    })
-}
+// const SendContent = () =>{
+//     postTextMessage(this.content).then(response => {
+//     console.log(response.data)
+//     }).catch(error => {
+//     console.error(error)
+//     })
+// }
 export const CaptureScreen = () => {
     // 屏幕截图功能
     let canvas = document.createElement('canvas');

@@ -13,4 +13,20 @@ ExtBackend/.idea/
 db.sqlite3
 
 #忽略密钥
-LLM/config.py
+ExtBackend/Messages/LLM/configs/key_config.py
+
+#忽略向量数据库
+ExtBackend/Messages/LLM/knowledge_base/raw_content/*
+ExtBackend/Messages/LLM/knowledge_base/vector_store/*
+
+ExtBackend/Messages/LLM/configs/prompt_config.txt
+
+#忽略临时文件
+useless
+useless.*
+
+#忽略bilibili的cookie
+ExtBackend/Messages/reptail/scripts/config.py
+
+#忽略bilibili下载字幕文件
+ExtBackend/Messages/reptail/bilibili_subtitle_files/*

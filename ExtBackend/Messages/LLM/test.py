@@ -8,7 +8,7 @@ from langchain.memory import ConversationSummaryBufferMemory
 # from langchain.cache import
 # from langchain.output_parsers import json 
 
-from config import *
+from ExtBackend.Messages.LLM.configs.key_config import *
 
 from typing import Any,Optional,List
 import re

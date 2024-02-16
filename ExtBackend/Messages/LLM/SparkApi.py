@@ -153,6 +153,7 @@ def getText(role,content):
 
 def input_text(text):
     question = getText("user",text)
+    global answer
     answer = ""
     main(appid,api_key,api_secret,Spark_url,domain,question)
     return answer
