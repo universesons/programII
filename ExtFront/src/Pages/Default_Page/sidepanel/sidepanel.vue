@@ -1,6 +1,6 @@
 <script>
 import { postUrlTextMessage,listQuestionInUrl,recordQuestion,getQuestion, postUrlVideoMessage } from '../../../api/api.js'
-import * as utils from './utils.js'
+import mitt from 'mitt'
 export default {
 data(){
   return{
@@ -13,6 +13,19 @@ data(){
     videoTime:0,//视频播放时间
     scrollPostion:0,//滚动条位置
     qType:2,// 题目类型
+    read_mode:true,//true为文本，false为视频
+    startTime: {
+      hour: '00',
+      minute: '00',
+      second: '00',
+      to_second:0
+    },
+    endTime: {
+      hour: '00',
+      minute: '00',
+      second: '00',
+      to_second:0
+    }
   }
 },
 methods: {
@@ -159,6 +172,14 @@ methods: {
     }).catch(error=>{
       console.log("upload file failed")
     })
+  },
+  //转换显示模式（视频还是文本）
+  shiftReadMode(){
+    this.read_mode = !this.read_mode
+  },
+  //计算时间为秒
+  calculateToSeconds(h,m,s){
+    return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
   }
 },
 computed:{
@@ -204,15 +225,33 @@ beforeDestroy() {
             <a href="#">test</a>
           </div>
       <h1 class="title">{{ receivedData }}</h1>
-      {{ content }}
       <h2>{{ contentId }}</h2>
     </div>
     <div>
       <input type="file" @change="uploadFile">
     </div>
-    <div class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
+    <div v-if="read_mode == true" class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
       {{ content }}
       <!-- <div class="pasteImage-box" @paste="pasteImg" v-html="img"></div> -->
+    </div>
+    <div v-if="read_mode == false" class="time-selector-box">
+      <div class="time-selector">
+        <input type="number" id="time-box" min="0" max="23" :value="startTime.hour"> 
+        <label for="start-hour">时</label>
+        <input type="number" id="time-box" min="0" max="59" :value="startTime.minute"> 
+        <label for="start-minute">分</label>
+        <input type="number" id="time-box" min="0" max="59" :value="startTime.second">
+        <label for="start-second">秒</label>
+
+    </div>
+    <div class="time-selector">
+        <input type="number" id="time-box" min="0" max="23" :value="endTime.hour"> 
+        <label for="end-hour">时</label>
+        <input type="number" id="time-box" min="0" max="59" :value="endTime.minute"> 
+        <label for="end-minute">分</label>
+        <input type="number" id="time-box" min="0" max="59" :value="endTime.second">
+        <label for="end-second">秒</label>
+      </div>
     </div>
     <div class="function-box">
       <div class="combination">
@@ -261,7 +300,7 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="testFunc222()"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="testfunc333"><i class="bi bi-link-45deg"></i></button>
         </div>
         <div class="function-discription">test</div>
       </div>
@@ -464,5 +503,32 @@ beforeDestroy() {
   right: 10px;
   width: 50px; 
 }
+.time-selector-box{
+  height: 35%;
+  display: flex;
+  flex-direction:column;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.time-selector {
+  height: 40%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.time-selector input[type="number"] {
+  font-size: 40px;
+  text-align: center;
+}
+.time-selector label {
+}
+#time-box{
+  height: 80%;
+  width: 20%;
+  border-radius: 10px;
+  background-color: transparent;
 
+}
 </style>

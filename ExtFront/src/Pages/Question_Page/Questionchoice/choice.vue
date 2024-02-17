@@ -9,6 +9,7 @@
     </div>
     <div class="scrollable-content">
       <div class="stem" >
+        <passData></passData>
         <!-- 题目：{{ questionStem }} -->
         {{ questionDescription }}
       </div>
@@ -44,14 +45,15 @@
       <button class="button" @click="showNotUnderstand">不会</button>
       <button class="button" @click="showAnswer">确认</button>
       <button class="button" @click="skipQuestion">跳过</button>
-      <button class="button" @click="parseStem">测试</button>
+      <button class="button" @click="testttt">{{ ssss }}{{         useless  }}</button>
     </div>
   </div>
 </template>
 
 <script>
 import * as apis from '../../../api/api.js'
-
+import passData from '../../../components/passData.vue'
+// import mitt from 'mitt'
 export default {
   data() {
     return {
@@ -66,12 +68,20 @@ export default {
       questionAnswer:'答案',
       questionAnalysis:'解析',
       isShowAnswer:false,
-      receivedObject:'null'
+      receivedObject:'null',
+      ssss:"",
+      useless:false
     }
   },
   methods: {
     showAnswer(){
       this.isShowAnswer = !this.isShowAnswer
+    },
+    testttt(){
+        this.formItemMitt.on('event', data=>{
+        this.ssss = data
+      })
+      this.useless = true
     },
     showNotUnderstand() {
       // 处理点击不会按钮的逻辑
@@ -123,15 +133,19 @@ export default {
       } else {
         console.error('Matching failed')
       }
-    }
+    },
   },
   mounted() {
     chrome.storage.onChanged.addListener(this.updateContent)
-    this.ReceiveQuestion(34)// 测试用34
+    // this.ReceiveQuestion(34)// 测试用34
     // this.parseStem()
+    this.testttt()
   },
   beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent)
+  },
+  components:{
+    passData
   }
 }
 
