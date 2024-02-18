@@ -58,6 +58,32 @@ export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
         });
 }
 
+// 检测当前页面是否被标记过，如果是，返回对应的题目
+export const DetectCurrentPage = (url) => {
+    let headers = {
+
+    }
+    let data = {
+        url:url,
+    }
+    return messager.get(`detectPage`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error);
+        });
+}
+
+
+
+
+
+
+
+
+
 //发送：content.questionId，考虑到题目生成质量参差不齐，可能需要多次生成题目
 // 返回：字典，包含以下键值对
 // | type | 问题类型 | int |

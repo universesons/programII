@@ -9,9 +9,9 @@
     </div>
     <div class="scrollable-content">
       <div class="stem" >
-        <passData></passData>
         <!-- 题目：{{ questionStem }} -->
         {{ questionDescription }}
+        {{ contentId }}
       </div>
       <div class="answer" v-if="isShowAnswer">
         {{ questionAnswer }}
@@ -45,15 +45,13 @@
       <button class="button" @click="showNotUnderstand">不会</button>
       <button class="button" @click="showAnswer">确认</button>
       <button class="button" @click="skipQuestion">跳过</button>
-      <button class="button" @click="testttt">{{ ssss }}{{         useless  }}</button>
+      <button class="button" @click="testttt">{{ useless  }}</button>
     </div>
   </div>
 </template>
 
 <script>
 import * as apis from '../../../api/api.js'
-import passData from '../../../components/passData.vue'
-// import mitt from 'mitt'
 export default {
   data() {
     return {
@@ -70,18 +68,13 @@ export default {
       isShowAnswer:false,
       receivedObject:'null',
       ssss:"",
-      useless:false
+      useless:false,
+      contentId:-1,
     }
   },
   methods: {
     showAnswer(){
       this.isShowAnswer = !this.isShowAnswer
-    },
-    testttt(){
-        this.formItemMitt.on('event', data=>{
-        this.ssss = data
-      })
-      this.useless = true
     },
     showNotUnderstand() {
       // 处理点击不会按钮的逻辑
@@ -139,13 +132,13 @@ export default {
     chrome.storage.onChanged.addListener(this.updateContent)
     // this.ReceiveQuestion(34)// 测试用34
     // this.parseStem()
-    this.testttt()
+    // this.testttt()
+    let param = JSON.parse(localStorage.getItem('contentId')).contentId
+    this.contentId = param.id
+    this.ReceiveQuestion(this.contentId)
   },
   beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent)
-  },
-  components:{
-    passData
   }
 }
 

@@ -1,6 +1,5 @@
 <script>
 import { postUrlTextMessage,listQuestionInUrl,recordQuestion,getQuestion, postUrlVideoMessage } from '../../../api/api.js'
-import mitt from 'mitt'
 export default {
 data(){
   return{
@@ -12,7 +11,7 @@ data(){
     isEditable:true,//是否可编辑
     videoTime:0,//视频播放时间
     scrollPostion:0,//滚动条位置
-    qType:2,// 题目类型
+    qType:0,// 题目类型
     read_mode:true,//true为文本，false为视频
     startTime: {
       hour: '00',
@@ -65,19 +64,31 @@ methods: {
     alert("滚动距离" + scrollTop)
   },
   //生成选择题
-  generateChoiceQuestion(){
+  async generateChoiceQuestion(){
+    this.qType = 0
+    if (this.read_mode == true){
+      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+    }else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
     this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
   },
   //生成填空题
   generateGapFillingQuestion(){
+    this.qType = 1
     this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
   },
   //生成简答题
   generateShortAnswerQuestion(){
+    this.qType = 2
     this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
   },
   //生成编程题
   generateProgrammingQuestion(){
+    this.qType = 3
     this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
   },
   //弹出问题
@@ -140,6 +151,7 @@ methods: {
   //调整可编辑模式
   shiftEditStatus(){
     this.isEditable = !this.isEditable
+    this.getUrl()
   },
   // 发送暂停视频指令（未成功）
   pauseVideo() {
@@ -159,6 +171,9 @@ methods: {
   },
   testFunc222(){
     postUrlVideoMessage(this.currentUrl,30,50,0)
+  },
+  test333(){
+
   },
   //更新content
   updateInnerContent(event) {
@@ -196,13 +211,17 @@ mounted() {
       if (request.currentTime) {
           this.videoTime = request.currentTime;
       }
-  });
+  })
 
   chrome.runtime.onMessage.addListener((request,sender,sendRequest)=>{
     if(request.scrollPosition){
       this.scrollPostion=parseInt(request.scrollPosition)
     }
   })
+
+  // chrome.runtime.sendMessage({action:'getUrl'},(response)=>{
+  //   this.currentUrl = response.url
+  // })
 },
 beforeDestroy() {
   chrome.storage.onChanged.removeListener(this.updateContent)
@@ -274,9 +293,9 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="sendContent"><i class="bi bi-box-arrow-in-up"></i></button>
+          <button class="function-btn" @click="shiftReadMode"><i class="bi bi-box-arrow-in-up"></i></button>
         </div>
-        <div class="function-discription">send</div>
+        <div class="function-discription">shift</div>
       </div>
     </div>
     <div class="function-box">

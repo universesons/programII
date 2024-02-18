@@ -5,6 +5,10 @@ import traceback
 import requests
 import re
 import os
+from selenium import webdriver
+import time
+import json
+# from selenium import webdriver
 # from configs.config import SESSDATA
 SESSDATA = "aa7e48cb%2C1723569698%2C4f965%2A22CjAaHImARTS_gHW8xqpF4RSuR2H7y5aptwEgB9gnVzFGgk1BNqfRK2k8s6ADp8o4LoESVnRxUEJUNFhBME5rdncyU0E3UFBxdlQzQ2swdFdya3pBbzkwYVNpZ01jRHlkMU1qU0xPTHVJT1hhLXowUEhPUVpJQjZ2UDFwOHE5Mm5VWnkxakY3MFRRIIEC"
 import json
@@ -91,7 +95,14 @@ def extract_bv(url:str):
     bv_number = re.match(pattern,url)
     return bv_number.group(1) 
 
-# if __name__ == "__main__":
+def bilibili_cookie():
+    web = webdriver.Chrome()
+    web.get('https://www.bilibili.com')
+    dictcookies = web.get_cookies()  
+    jsoncookies = json.dumps(dictcookies) 
+    print(jsoncookies)
+    return jsoncookies
+if __name__ == "__main__":
     # url = asyncio.run(get_download_url(bv_number="BV15y421a78c",sessData=SESSDATA))
     # download_subtitle_file(url,"BV15y421a78c")
     # ans = get_all_subtitles("D:\\myFirstExtension\\EduExtension-HIT\\ExtBackend\\Messages\\reptail\\bilibili_subtitle_files\\BV1Jb411U7u2.json")
@@ -99,3 +110,5 @@ def extract_bv(url:str):
     # ans = extract_bv("https://www.bilibili.com/video/BV1XV411Q7Qv/?spm_id_from=333.1007.tianma.1-2-2.click")
     # print(ans)
     # print(extract_bv())
+    ans = bilibili_cookie()
+    
