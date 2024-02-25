@@ -130,9 +130,14 @@ def post_contents_video_glm(request):
         # 如果找到多个符合条件的实例，会抛出MultipleObjectsReturned异常
         print("Error!MultipleObjectsReturned")
         return
-
+    print("-"*100)
+    print(subtitle_path,start_time,end_time)
     query_sentence = get_subtitles_in_range(subtitle_path,start_time,end_time)
-
+    print("截取片段")
+    print(api_key)
+    print(file_name)
+    print(query_sentence)
+    print("+"*100)
     matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
     if qtype == 0:
         modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段

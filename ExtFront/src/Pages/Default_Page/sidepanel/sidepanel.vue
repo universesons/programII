@@ -294,20 +294,21 @@ beforeDestroy() {
     </div>
     <div v-if="read_mode == false" class="time-selector-box">
       <div class="time-selector">
-        <input type="number" id="time-box" min="0" max="23" :value="startTime.hour"> 
+        <!-- <input type="number" id="time-box" min="0" max="23" :value="startTime.hour" >  -->
+        <input type="number" id="time-box" min="0" max="23" v-model="startTime.hour" >
         <label for="start-hour">时</label>
-        <input type="number" id="time-box" min="0" max="59" :value="startTime.minute"> 
+        <input type="number" id="time-box" min="0" max="59" v-model="startTime.minute"> 
         <label for="start-minute">分</label>
-        <input type="number" id="time-box" min="0" max="59" :value="startTime.second">
+        <input type="number" id="time-box" min="0" max="59" v-model="startTime.second">
         <label for="start-second">秒</label>
 
     </div>
     <div class="time-selector">
-        <input type="number" id="time-box" min="0" max="23" :value="endTime.hour"> 
+        <input type="number" id="time-box" min="0" max="23" v-model="endTime.hour"> 
         <label for="end-hour">时</label>
-        <input type="number" id="time-box" min="0" max="59" :value="endTime.minute"> 
+        <input type="number" id="time-box" min="0" max="59" v-model="endTime.minute"> 
         <label for="end-minute">分</label>
-        <input type="number" id="time-box" min="0" max="59" :value="endTime.second">
+        <input type="number" id="time-box" min="0" max="59" v-model="endTime.second">
         <label for="end-second">秒</label>
       </div>
     </div>

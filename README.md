@@ -33,9 +33,11 @@
 >3. sidepanel页面时间选取展示
 >4. 历史记录页面完成
 >5. PreInstall页面完成
+>6. 前端加一个markdown显示器
+>7. 判题部分
 
 >后端部分
->1. 动态获取取bilibili网站的cookie
+>1. 动态获取取bilibili网站的cookie（或者在绕过SESSDATA的前提下获得字幕信息？）
 >2. views.py相关函数的完成
 >3. 爬虫相关
 >4. 任何流程的实现逻辑设计
