@@ -45,7 +45,7 @@
       <button class="button" @click="showNotUnderstand">不会</button>
       <button class="button" @click="showAnswer">确认</button>
       <button class="button" @click="skipQuestion">跳过</button>
-      <button class="button" @click="testttt">{{ useless  }}</button>
+      <!-- <button class="button" @click="testttt">{{ useless  }}</button> -->
     </div>
   </div>
 </template>
@@ -67,8 +67,6 @@ export default {
       questionAnalysis:'解析',
       isShowAnswer:false,
       receivedObject:'null',
-      ssss:"",
-      useless:false,
       contentId:-1,
     }
   },
@@ -104,6 +102,7 @@ export default {
         this.parseStem()
       })
     },
+    //正则表达式解析题干
     parseStem(){
       const stemRegex = /^(.*?)选项:/s;
       const optionsRegex = /选项:(.*)$/s;

@@ -34,10 +34,13 @@ import * as apis from '../../../api/api.js'
 export default{
   data(){
     return{
+      content:'',
       questionStem:'题干部分测试',
       questionAnswer:'答案',
       questionAnalysis:'解析',
-      isShowAnswer:false
+      isShowAnswer:false,
+      receivedObject:'null',
+
     }
   },
   methods:{
@@ -61,7 +64,13 @@ export default{
     },
   },
   mounted() {
-    this.ReceiveQuestion(36)// 测试用28
+    chrome.storage.onChanged.addListener(this.updateContent)
+    // this.ReceiveQuestion(34)// 测试用34
+    // this.parseStem()
+    // this.testttt()
+    let param = JSON.parse(localStorage.getItem('contentId')).contentId
+    this.contentId = param.id
+    this.ReceiveQuestion(this.contentId)
   },
 }
 </script>

@@ -102,7 +102,7 @@ def CountingAndVotes():
 
 def format_to_dict(modelResponse):
     input_str = json.loads(modelResponse[0].model_dump_json())['content']
-    pattern = r'题目:(.*?)答案:(.*?)解析:(.*)'
+    pattern = r'题目[:：](.*?)答案[:：](.*?)解析[:：](.*)'
     match = re.search(pattern, input_str, re.S)
 
     if match:

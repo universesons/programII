@@ -76,21 +76,60 @@ methods: {
     localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
     this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
   },
-  //生成填空题
-  generateGapFillingQuestion(){
+  // 生成填空题
+  async generateGapFillingQuestion(){
     this.qType = 1
+    if (this.read_mode == true){
+      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+    }else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
     this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
   },
   //生成简答题
-  generateShortAnswerQuestion(){
+  async generateShortAnswerQuestion(){
     this.qType = 2
+    if (this.read_mode == true){
+      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+    }else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
     this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
   },
   //生成编程题
-  generateProgrammingQuestion(){
+  async generateProgrammingQuestion(){
     this.qType = 3
+    if (this.read_mode == true){
+      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+    }else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
     this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
   },
+  //生成填空题
+  // generateGapFillingQuestion(){
+  //   this.qType = 1
+  //   this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
+  // },
+  //生成简答题
+  // generateShortAnswerQuestion(){
+  //   this.qType = 2
+  //   this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
+  // },
+  //生成编程题
+  // generateProgrammingQuestion(){
+  //   this.qType = 3
+  //   this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
+  // },
   //弹出问题
   popProblem(problemType){
     //需要题目种类
