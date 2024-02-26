@@ -523,6 +523,7 @@ beforeDestroy() {
   margin-right: -20px;
   text-align: center;
   color: #aaa;
+  overflow-wrap: break-word;
 }
 .logo {
   position: absolute;

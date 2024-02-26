@@ -15,6 +15,12 @@ export default {
       questionAnswer:'答案',
       questionAnalysis:'解析',
       selectedPage:'preview',
+      questionDescription:'题目描述',
+      options:{},
+      optionA:'显示错误',
+      optionB:'显示错误',
+      optionC:'显示错误',
+      optionD:'显示错误',
       test:0,
       scrollPositionList:[],//用于存储一系列滚动条位置
       PositionAndQuestion:{
@@ -97,6 +103,56 @@ export default {
         this.currentUrl = response.url
       })
     },
+    gotoPage(page_url){
+        window.location.href = page_url;
+    },
+    parseStem_choice(){
+      const stemRegex = /^(.*?)选项:/s;
+      const optionsRegex = /选项:(.*)$/s;
+      const stemMatch = this.questionStem.match(stemRegex)
+      const optionsMatch = this.questionStem.match(optionsRegex)
+      this.questionDescription = stemMatch
+      if(stemMatch && optionsMatch) {
+        this.questionDescription = stemMatch[1].trim()
+        const optionsArray = optionsMatch[1].trim().split(/(?=A:|B:|C:|D:)/)
+        this.options = optionsArray.reduce((acc, option) => {
+          const [key, value] = option.split(/:(.+)/)
+          acc[`option${key}`] = value.trim()
+          return acc
+        }, {})
+
+        this.optionA = this.options.optionA
+        this.optionB = this.options.optionB
+        this.optionC = this.options.optionC
+        this.optionD = this.options.optionD
+      } else {
+        console.error('Matching failed')
+      }
+    },
+    // 填空题模式解析，重点是要把__换成能填的input等
+    parseStem_Filling(){
+      const stemRegex = /^(.*?)选项:/s;
+      const optionsRegex = /选项:(.*)$/s;
+      const stemMatch = this.questionStem.match(stemRegex)
+      const optionsMatch = this.questionStem.match(optionsRegex)
+      this.questionDescription = stemMatch
+      if(stemMatch && optionsMatch) {
+        this.questionDescription = stemMatch[1].trim()
+        const optionsArray = optionsMatch[1].trim().split(/(?=A:|B:|C:|D:)/)
+        this.options = optionsArray.reduce((acc, option) => {
+          const [key, value] = option.split(/:(.+)/)
+          acc[`option${key}`] = value.trim()
+          return acc
+        }, {})
+
+        this.optionA = this.options.optionA
+        this.optionB = this.options.optionB
+        this.optionC = this.options.optionC
+        this.optionD = this.options.optionD
+      } else {
+        console.error('Matching failed')
+      }
+    },
   },
   mounted() {
     //监听滚动条
@@ -117,118 +173,241 @@ export default {
 </script>
 
 <template>
-  <div class="header">
-    {{ scrollPosition }}
-    {{ test }}
-    {{ scrollPositionList }}
-    {{ currentUrl }}
-    <br>qtype {{ questionType }}<br>
-    {{ questionStem }}
-    {{ questionAnswer }}
-    {{ questionAnalysis }}
-  </div>
-  <div class="body">
-    <div>
-      <button @click="read_mode = !read_mode">{{ read_mode }}</button>
-      <button @click="documentScrollPosition">
-        设置弹出
-      </button>
-      <button @click="generateQuestions">
-        生成题目
-      </button>
-      <button @click="confirm">
-        确认无误
-      </button>
-      <!-- <el-button type="primary">
-        Primary
-      </el-button> -->
-      {{ content }}
+  <div class="panel">
+    <div class="header">
+      <div class="return">
+          <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left-short"></i>
+          </button>
+      </div>
+      {{ scrollPosition }}
+      {{ test }}
+      {{ scrollPositionList }}
+      <!-- {{ questionAnalysis }}
+      {{ questionAnswer }}
+      {{ questionStem }} -->
+      <br>qtype {{ questionType }}<br>
     </div>
-  </div>
-  <div class="PreviewPage-box">
-    <button @click="selectPage(0)">Page 1</button>
-    <button @click="selectPage(1)">Page 2</button>
-    <button @click="selectPage(2)">Page 3</button>
-    <button @click="selectPage(3)">Page 4</button>
+    <div class="body">
+      <div>
+        <button @click="read_mode = !read_mode">{{ read_mode == true ? "文本":"视频" }}</button>
+        <button @click="documentScrollPosition">
+          设置弹出
+        </button>
+        <button @click="generateQuestions">
+          生成题目
+        </button>
+        <button @click="confirm">
+          确认无误
+        </button>
+        <!-- <el-button type="primary">
+          Primary
+        </el-button> -->
+        <div contenteditable="true">
+          {{ content }}
+        </div>
+      </div>
+    </div>
+    <div class="question-show-box">
+      <div class="question-button-box">
+        <button @click="selectPage(0)">选择</button>
+        <button @click="selectPage(1)">填空</button>
+        <button @click="selectPage(2)">简答</button>
+        <button @click="selectPage(3)">编程</button>
+      </div>
+      <div v-if="selectedPage === 'preview'" class="question-box">
+        preview
+      </div>
+      <div v-else-if="selectedPage === 'page0'" class="question-box">
+        <!-- page{{ questionType }} -->
+        <!-- <div class="scrollable-content"> -->
+        <div class="stem-choice" contenteditable="true" :text="questionStem" @input="questionStem = $event.target.innerText">
+          {{ questionStem }}
+        </div>
+        <!-- 选择题选项部分 -->
+        <div class="options">
+          <div class="option">
+            <input type="radio" id="optionA" name="option" value="A">
+            <label for="optionA">A. {{ optionA }}</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="optionB" name="option" value="B">
+            <label for="optionB">B. {{ optionB }}</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="optionC" name="option" value="C">
+            <label for="optionC">C. {{ optionC }}</label>
+          </div>
+          <div class="option">
+            <input type="radio" id="optionD" name="option" value="D">
+            <label for="optionD">D. {{ optionD }}</label>
+          </div>
+        </div>
+          <div class="answer-choice" contenteditable="true" :text="questionAnswer" @input="questionAnswer = $event.target.innerText">
+            {{ questionAnswer }}
+          </div>
+          <div class="analysis-choice" contenteditable="true" :text="questionAnalysis" @input="questionAnalysis = $event.target.innerText">
+            {{ questionAnalysis }}
+          </div>
+          <!-- <div id="num">1/10</div> -->
 
-    <div v-if="selectedPage === 'preview'">
-      preview
-    </div>
-    <div v-else-if="selectedPage === 'page0'">
-      page{{ questionType }}
-      <div class="scrollable-content">
-      <div class="stem" >
-        题目：{{ questionStem }}
+      
+      <!-- </div> -->
       </div>
-      <div class="answer" v-if="isShowAnswer">
-        {{ questionAnswer }}
-      </div>
-      <div class="analysis" v-if="isShowAnswer">
-        {{ questionAnalysis }}
-      </div>
-      <!-- 选择题选项部分 -->
-      <div class="options">
-        <div class="option">
-          <input type="radio" id="optionA" name="option" value="A">
-          <label for="optionA">A. {{ optionA }}</label>
+      <div v-else-if="selectedPage === 'page1'" class="question-box">
+        <!-- page{{ questionType }} -->
+        <!-- 填空 -->
+        <div class="stem" contenteditable="true" :text="questionStem" @input="questionStem = $event.target.innerText">
+          {{ questionStem }}
         </div>
-        <div class="option">
-          <input type="radio" id="optionB" name="option" value="B">
-          <label for="optionB">B. {{ optionB }}</label>
+        <div class="answer" contenteditable="true" :text="questionAnswer" @input="questionAnswer = $event.target.innerText">
+          {{ questionAnswer }}
         </div>
-        <div class="option">
-          <input type="radio" id="optionC" name="option" value="C">
-          <label for="optionC">C. {{ optionC }}</label>
+        <div class="analysis" contenteditable="true" :text="questionAnalysis" @input="questionAnalysis = $event.target.innerText">
+          {{ questionAnalysis }}
         </div>
-        <div class="option">
-          <input type="radio" id="optionD" name="option" value="D">
-          <label for="optionD">D. {{ optionD }}</label>
+      </div>
+      <div v-else-if="selectedPage === 'page2'" class="question-box">
+        <!-- page{{ questionType }} -->
+        <!-- 简答 -->
+        <div class="stem" contenteditable="true" :text="questionStem" @input="questionStem = $event.target.innerText">
+          {{ questionStem }}
         </div>
-        <div id="num">1/10</div>
+        <div class="answer" contenteditable="true" :text="questionAnswer" @input="questionAnswer = $event.target.innerText">
+          {{ questionAnswer }}
+        </div>
+        <div class="analysis" contenteditable="true" :text="questionAnalysis" @input="questionAnalysis = $event.target.innerText">
+          {{ questionAnalysis }}
+        </div>
       </div>
-     
-    </div>
-    </div>
-    <div v-else-if="selectedPage === 'page1'">
-      page{{ questionType }}
-      <!-- 填空 -->
-      <div class="stem" >
-        题目：{{ questionStem }}
-      </div>
-      <div class="answer" v-if="isShowAnswer">
-        {{ questionAnswer }}
-      </div>
-      <div class="analysis" v-if="isShowAnswer">
-        {{ questionAnalysis }}
-      </div>
-    </div>
-    <div v-else-if="selectedPage === 'page2'">
-      page{{ questionType }}
-      <!-- 简答 -->
-      <div class="stem" >
-        题目：{{ questionStem }}
-      </div>
-      <div class="answer" v-if="isShowAnswer">
-        {{ questionAnswer }}
-      </div>
-      <div class="analysis" v-if="isShowAnswer">
-        {{ questionAnalysis }}
+      <div v-else-if="selectedPage === 'page3'" class="question-box">
+        <!-- page{{ questionType }} -->
+        <!-- 仿真（编程） -->
+                <div class="stem" contenteditable="true" :text="questionStem" @input="questionStem = $event.target.innerText">
+          {{ questionStem }}
+        </div>
+        <div class="answer" contenteditable="true" :text="questionAnswer" @input="questionAnswer = $event.target.innerText">
+          {{ questionAnswer }}
+        </div>
+        <div class="analysis" contenteditable="true" :text="questionAnalysis" @input="questionAnalysis = $event.target.innerText">
+          {{ questionAnalysis }}
+        </div>
       </div>
     </div>
-    <div v-else-if="selectedPage === 'page3'">
-      page{{ questionType }}
-      <!-- 仿真（编程） -->
-      <div class="stem" >
-        题目：{{ questionStem }}
-      </div>
-      <div class="answer" v-if="isShowAnswer">
-        {{ questionAnswer }}
-      </div>
-      <div class="analysis" v-if="isShowAnswer">
-        {{ questionAnalysis }}
-      </div>
+    <div class="footer">
+      当前浏览页面:{{ currentUrl }}
     </div>
-  </div>
-  <div class="footer">
   </div>
 </template>
+
+<style scoped>
+.panel{
+  /* padding: 20px; */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 96vh;
+  /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
+  border: 1px solid;
+
+}
+.header{
+  /* margin: -20px; */
+  border: 1px solid;
+
+}
+.body{
+  border: 1px solid;
+
+}
+.question-show-box{
+  border: 1px solid;
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  /* margin: -20px; */
+}
+.question-button-box{
+  height: 10%;
+}
+.question-box{
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid;
+  overflow-y: auto;
+  padding-bottom: 0;
+  /* margin-bottom: 0; */
+}
+
+.stem{
+  flex: 1;
+  border: 1px solid;
+  overflow-y: auto;
+}
+
+.answer{
+  flex: 1;
+  border: 1px solid;
+  overflow-y: auto;
+}
+.analysis{
+  flex: 1;
+  border: 1px solid;
+  overflow-y: auto;
+}
+
+.stem-choice{
+  flex-basis: 20%;
+  border: 1px solid;
+  overflow-y: auto;
+}
+
+.options{
+  flex-basis: 30%;
+  border: 1px solid;
+  overflow-y: auto;
+}
+
+.answer-choice{
+  flex-basis: 23%;
+  border: 1px solid;
+  overflow-y: auto;
+}
+
+.analysis-choice{
+  flex-basis: 25%;
+  border: 1px solid;
+  overflow-y: auto;
+}
+.footer{
+  width: auto;
+  text-align: center;
+  color: #aaa;
+  /* bottom: 0; */
+  border: 1px solid;
+  background-position-y: fixed;
+  bottom: 0;
+  overflow-wrap: break-word;
+  /* margin: -20px; */
+}
+.return{
+    /* margin-top: 5px; */
+    /* margin-left: 5px; */
+    border: 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:25px;
+    height:25px;
+    font-size:30px;
+    color:#969ba3;
+    background-color:transparent;
+    cursor:pointer;
+    transition:all .3s;
+}
+.return:hover{
+  color:#000000;
+  transform:scale(1.2)
+}
+</style>

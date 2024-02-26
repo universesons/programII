@@ -9,6 +9,9 @@ urlpatterns = [
     path("detectPage",views.getQuestionList,name="isMarked_page"),    
     path("pregenerateProblems",views.preGenerate_text,name="Pregenerate"),    
     path("recordQuestion",views.recordQuestion_text,name="record_text"),    
+    path("qTest",views.q_Test,name="q_Test"),    #测试函数一
+    path("qpreInstallTest",views.q_pre_Test,name="q_pre_Test"),    #测试函数二
+
     # path("postText/<str:content>/<int:qtype>", views.ttt, name="receive_content"),recordQuestion
     path("postVideo/<str:url>/<str:start_time>/<str:end_time>/<int:qtype>", views.post_contents_video_glm, name="receive_video"),
     path("recordQuestion/<str:url>/<int:crrPos>/<int:qid>/<int:qtype>/<str:stem>/<str:answer>/<str:analysis>", 

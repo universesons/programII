@@ -140,6 +140,39 @@ export const recordQuestion = (url,position,readMode,qId,qType,qStem,qAnswer,qAn
 }
 
 
+// 调取题目，测试用
+export const qTest = (id) => {
+    let headers = {
+
+    }
+    let data = {
+        id:id,
+    }
+    return messager.get(`qTest`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
+export const qpreInstallTest = (id) => {
+    let headers = {
+
+    }
+    let data = {
+        id:id,
+    }
+    return messager.get(`qpreInstallTest`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
 
 
 

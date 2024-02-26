@@ -243,6 +243,20 @@ def recordQuestion_text(request):
 
     print("保存成功")
     return HttpResponse(json.dumps({'isSaved':True}))
+#测试函数一
+@csrf_exempt
+def q_Test(request):
+    data = json.loads(request.body)
+    id = data.get('id')
+
+    return HttpResponse(json.dumps({'isSaved':True}))
+#测试函数二
+def q_pre_Test(request):
+    data = json.loads(request.body)
+    id = data.get('id')
+
+    return HttpResponse(json.dumps({'isSaved':True}))
+
 
 # @csrf_exempt
 # def post_contents_file_glm(request,api_key,query_sentence,url,qtype):
