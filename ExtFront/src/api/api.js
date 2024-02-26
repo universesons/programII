@@ -14,8 +14,8 @@ import messager from './index'
 //             return response.data
 //         })
 //         .catch(error => {
-//             console.log(error);
-//         });
+//             console.log(error)
+//         })
 // }
 //文章阅读模式
 export const postUrlTextMessage = (url,content,qType) => {
@@ -33,8 +33,8 @@ export const postUrlTextMessage = (url,content,qType) => {
             return response.data
         })
         .catch(error => {
-            console.log(error);
-        });
+            console.log(error)
+        })
 }
 
 //b站视频模式
@@ -54,8 +54,8 @@ export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
             return response.data
         })
         .catch(error => {
-            console.log(error);
-        });
+            console.log(error)
+        })
 }
 
 // 检测当前页面是否被标记过，如果是，返回对应的题目
@@ -72,11 +72,72 @@ export const DetectCurrentPage = (url) => {
             return response.data
         })
         .catch(error => {
-            console.log(error);
-        });
+            console.log(error)
+        })
 }
 
+// 发送原内容先收到预生成题目
+export const PregenerateProblems = (url,content,qType) => {
+    let headers = {
+        
+    }
+    let data = {
+        url:url,
+        content:content,
+        qType:qType
+    }
+    return messager.post(`pregenerateProblems`,data,{headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
 
+// 接收总共预生成题目数量
+export const ProblemNums = (url) =>{
+    let headers = {
+
+    }
+    let data = {
+        url:url,
+    }
+    return messager.get(`ProblemNums`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
+
+// 把预生成题目，题目生成位置，url等信息存进去
+export const recordQuestion = (url,position,readMode,qId,qType,qStem,qAnswer,qAnalysis) => {
+    let headers = {
+
+    }
+    let data = {
+        url:url,
+        position:position,
+        readMode:readMode,
+        qId:qId,
+        qType:qType,
+        qStem:qStem,
+        qAnswer:qAnswer,
+        qAnalysis:qAnalysis
+    }
+    return messager.post(`recordQuestion`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
 
 
 
@@ -93,13 +154,13 @@ export const DetectCurrentPage = (url) => {
 export const getTextMessage = (id=-1) => {
     return messager.get(`getText/${id}`)
         .then(response => {
-            console.log(response.content);
-            // return JSON.parse(response.content);
+            console.log(response.content)
+            // return JSON.parse(response.content)
             return response.data
         })
         .catch(error => {
-            console.log(error);
-        });
+            console.log(error)
+        })
 }
 
 //get行为
@@ -115,13 +176,13 @@ export const getTextMessage = (id=-1) => {
 export const listQuestionInUrl = (url) => {
     return messager.get(`listQuestionInUrl/${url}`)
         .then(response => {
-            console.log(response.content);
-            return response.content;
+            console.log(response.content)
+            return response.content
         })
         .catch(error => {
-            console.log(error);
-        });
-};
+            console.log(error)
+        })
+}
 
 //似乎pageNumber.xxxx可以使用字符串拼接的方式？
 //post行为（记录题目）
@@ -134,17 +195,17 @@ export const listQuestionInUrl = (url) => {
 // | questionAnswer | 问题答案 | String |
 // | questionAnalysis | 问题解析 | String |
 //返回: 空响应
-export const recordQuestion = (url, position, number, type, stem, answer, analysis) => {
-    return messager.post(`recordQuestion/${url}/${position}/${number}/${type}/${stem}/${answer}/${analysis}`)
-        .then(response => {
-            console.log(response.content);
-            return response.content;
-        })
-        .catch(error => {
-            console.log(error);
-        });
-};
-//
+// export const recordQuestion = (url, position, number, type, stem, answer, analysis) => {
+//     return messager.post(`recordQuestion/${url}/${position}/${number}/${type}/${stem}/${answer}/${analysis}`)
+//         .then(response => {
+//             console.log(response.content)
+//             return response.content
+//         })
+//         .catch(error => {
+//             console.log(error)
+//         })
+// }
+// //
 
 
 //get行为（获取记录过的题目）
@@ -160,14 +221,14 @@ export const recordQuestion = (url, position, number, type, stem, answer, analys
 export const getQuestion = (url, position) => {
     return messager.get(`getQuestion/${url}/${position}`)
         .then(response => {
-            console.log(response.content);
-            // return response.content;
+            console.log(response.content)
+            // return response.content
             return response.data
         })
         .catch(error => {
-            console.log(error);
-        });
-};
+            console.log(error)
+        })
+}
 
 
 //post行为，用于将chat页面的用户信息发送至模型并且调取模型
@@ -182,8 +243,8 @@ export const postChatContent = (userContent) => {
             return response.data
         })
         .catch(error => {
-            console.log(error);
-        });
+            console.log(error)
+        })
 }
 
 //post行为，用于将chat页面的用户信息发送至模型并且调取模型
@@ -199,8 +260,8 @@ export const postVideoRange = (startTime,endTime,qType) => {
             return response.data
         })
         .catch(error => {
-            console.log(error);
-        });
+            console.log(error)
+        })
 }
 
 
@@ -209,7 +270,7 @@ export const postVideoRange = (startTime,endTime,qType) => {
 //     let headers = {
 //         'Content-Type': 'application/json',
 //         'Type': type  // 将type放入请求头
-//     };
+//     }
 //     let data = {
 //         url: url,  // 将url放入请求体
 //         position: position,
@@ -217,15 +278,15 @@ export const postVideoRange = (startTime,endTime,qType) => {
 //         stem: stem,
 //         answer: answer,
 //         analysis: analysis
-//     };
+//     }
 //     return messager.post('recordQuestion', data, {headers: headers})
 //         .then(response => {
-//             console.log(response.data);
-//             return response.data;
+//             console.log(response.data)
+//             return response.data
 //         })
 //         .catch(error => {
-//             console.log(error);
-//         });
-// };
+//             console.log(error)
+//         })
+// }
 
 

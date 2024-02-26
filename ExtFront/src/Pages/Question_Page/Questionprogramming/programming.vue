@@ -9,7 +9,8 @@
     </div>
     <div class="scrollable-content">
       <div class="stem" >
-        题目：{{ questionStem }}
+        {{ questionStem }}
+        <!-- <v-md-editor :value="questionStem" mode="preview"></v-md-editor> -->
       </div>
       <div class="answer" v-if="isShowAnswer">
         {{ questionAnswer }}
@@ -31,6 +32,7 @@
 </template>
 <script>
 import * as apis from '../../../api/api.js'
+
 export default{
   data(){
     return{

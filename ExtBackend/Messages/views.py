@@ -5,7 +5,7 @@ from django.http import HttpResponse
 from django.utils import timezone
 # from .LLM.SparkApi import input_text
 from django.views.decorators.csrf import csrf_exempt
-from .models import Question, Page
+from .models import Question, Page,PreInstallQuestion
 
 from .LLM.embeddings.query_chatglm import query_using_chatglm
 from .LLM.embeddings.vectorize_chatglm import vectorize_chatglm
@@ -78,6 +78,9 @@ def post_contents_page_glm(request):
         print(modelResponse)
     elif qtype == 3:
         modelResponse = GenerateProgrammingQuestion(matchedList[0])
+    else:
+        print("未选择题目类型!")
+        exit()
     
     result = format_to_dict(modelResponse=modelResponse)
     print(f"result:{result}")
@@ -148,6 +151,9 @@ def post_contents_video_glm(request):
         print(modelResponse)
     elif qtype == 3:
         modelResponse = GenerateProgrammingQuestion(matchedList[0])
+    else:
+        print("未选择题目类型!")
+        exit()
     
     result = format_to_dict(modelResponse=modelResponse)
     print(f"result:{result}")
@@ -158,6 +164,85 @@ def post_contents_video_glm(request):
 
         
     return HttpResponse(json.dumps({"id": receive_msg.id}))
+
+@csrf_exempt
+def preGenerate_text(request):
+    #文本信息预生成题目
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        url = data.get('url')
+        query_sentence = data.get('content')
+        qtype = data.get('qType')
+        file_name = del_symbols(url=url)
+        file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\raw_content\\{file_name}.txt")
+        index_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\vector_store\\{file_name}.index")
+    try:
+        #先查询
+        url_msg = Page.objects.get(url=url)
+        print(f"url_msg:{url_msg}")
+    except Page.DoesNotExist:
+        # 没找到那就先构建向量数据库
+        if(os.path.exists(file_path)):
+
+            print("已经下载过页面但因错误未构建索引和映射文件")
+        else:
+            print("开始下载...")
+            crawl_webpage(url=url,file_path=file_path)
+            print("下载成功")
+        if(os.path.exists(index_path)):
+            print("索引与映射文件构建完毕")
+        else:
+            vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
+            print("构建完毕")
+        # 创建新的Page对象并保存到数据库
+        url_msg = Page.objects.create(url=url)
+    except Page.MultipleObjectsReturned:
+        # 如果找到多个符合条件的实例，会抛出MultipleObjectsReturned异常
+        print("Error!MultipleObjectsReturned")
+        return
+
+    matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
+    print("匹配完毕")
+    if qtype == 0:
+        modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
+    elif qtype ==1:
+        modelResponse = GenerateGapFillingQuestion(matchedList[0])
+    elif qtype == 2:
+        modelResponse = GenerateAnswerQuestion(matchedList[0])
+        print(modelResponse)
+    elif qtype == 3:
+        modelResponse = GenerateProgrammingQuestion(matchedList[0])
+    else:
+        print("未选择题目类型!")
+        exit()
+    
+    result = format_to_dict(modelResponse=modelResponse)
+    print(f"result:{result}")
+
+    # receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
+    #                     analysis=result['analysis'])
+        
+    return HttpResponse(json.dumps({'stem':result['stem'],'analysis':result['stem'],'answer':result['answer']}))
+
+@csrf_exempt
+def recordQuestion_text(request):
+    #以文本形式生成的题目的保存而已
+    data = json.loads(request.body)
+    url = data.get('url')
+    position = data.get('position')
+    qId = data.get('qId')
+    position = data.get('position')
+    qtype = data.get('qType')
+    readMode = data.get('readMode')
+    qStem = data.get('qStem')
+    qAnswer = data.get('qAnswer')
+    qAnalysis = data.get('qAnalysis')
+
+    receive_msg = PreInstallQuestion(url=url,qid=qId,position=position,qtype=qtype,readMode=readMode,qstem=qStem,answer=qAnswer,analysis=qAnalysis)
+    receive_msg.save()
+
+    print("保存成功")
+    return HttpResponse(json.dumps({'isSaved':True}))
 
 # @csrf_exempt
 # def post_contents_file_glm(request,api_key,query_sentence,url,qtype):
@@ -184,7 +269,9 @@ def post_contents_video_glm(request):
 #         modelResponse = GenerateAnswerQuestion(matchedList[0])
 #         print(modelResponse)
 #     elif qtype == 3:
-#         modelResponse = GenerateProgrammingQuestion(matchedList[0])
+#         modelResponse = GenerateProgrammingQuestion(matchedList[0])else:
+# print("未选择题目类型!")
+# exit()
     
 #     result = format_to_dict(modelResponse=modelResponse)
 #     print(f"result:{result}")
@@ -280,6 +367,9 @@ def postChatContent(request,startTime,endTime,qType):
         print(modelResponse)
     elif qType == 3:
         modelResponse = GenerateProgrammingQuestion(matchedList[0])
+    else:
+        print("未选择题目类型!")
+        exit()
     
     result = format_to_dict(modelResponse=modelResponse)
     print(f"result:{result}")

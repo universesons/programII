@@ -115,21 +115,6 @@ methods: {
     localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
     this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
   },
-  //生成填空题
-  // generateGapFillingQuestion(){
-  //   this.qType = 1
-  //   this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
-  // },
-  //生成简答题
-  // generateShortAnswerQuestion(){
-  //   this.qType = 2
-  //   this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
-  // },
-  //生成编程题
-  // generateProgrammingQuestion(){
-  //   this.qType = 3
-  //   this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
-  // },
   //弹出问题
   popProblem(problemType){
     //需要题目种类
@@ -196,23 +181,6 @@ methods: {
   pauseVideo() {
     chrome.runtime.sendMessage({action: 'pauseVideo'})
     console.log("执行")
-  },
-  //发送数据
-  // sendContent(){
-  //   postTextMessage(this.content,this.qType).then(data => {
-  //     this.contentId = data.id
-  //   }).catch(error => {
-  //     console.error(error)
-  //   })
-  // },
-  testFunc(){
-    postUrlTextMessage(this.currentUrl,this.content,0)
-  },
-  testFunc222(){
-    postUrlVideoMessage(this.currentUrl,30,50,0)
-  },
-  test333(){
-
   },
   //更新content
   updateInnerContent(event) {
@@ -359,7 +327,7 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="testfunc333"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')"><i class="bi bi-link-45deg"></i></button>
         </div>
         <div class="function-discription">test</div>
       </div>
