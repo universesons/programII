@@ -222,7 +222,7 @@ def preGenerate_text(request):
     # receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
     #                     analysis=result['analysis'])
         
-    return HttpResponse(json.dumps({'stem':result['stem'],'analysis':result['stem'],'answer':result['answer']}))
+    return HttpResponse(json.dumps({'stem':result['stem'],'analysis':result['analysis'],'answer':result['answer']}))
 
 @csrf_exempt
 def recordQuestion_text(request):
@@ -252,51 +252,19 @@ def q_Test(request):
     return HttpResponse(json.dumps({'isSaved':True}))
 #测试函数二
 def q_pre_Test(request):
-    data = json.loads(request.body)
-    id = data.get('id')
-
-    return HttpResponse(json.dumps({'isSaved':True}))
-
-
-# @csrf_exempt
-# def post_contents_file_glm(request,api_key,query_sentence,url,qtype):
-#     '''这个函数为文件上传使用。关于不同文件解析器的调用，因为对工厂模式不熟，故而选择使用分支语句
-#         或者先仅仅支持pdf，以后再追加其他'''
-#     try:
-#         url_msg = Page().objects.get(url=url)
-#     except Page.DoesNotExist:
-#         # 没找到那就先构建向量数据库
-        
-#         file_name = del_symbols(url=url)
-#         vectorize_chatglm(api_key=api_key,seperator='',chunk_size=200,chunk_overlap=10,raw_content_name=file_name,base_name=file_name)
-#     except Page.MultipleObjectsReturned:
-#         # 如果找到多个符合条件的实例，会抛出MultipleObjectsReturned异常
-#         print("Error!MultipleObjectsReturned")
-#         return
-
-#     matchedList = query_using_chatglm(api_key=api_key,base_name=url,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
-#     if qtype == 0:
-#         modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
-#     elif qtype ==1:
-#         modelResponse = GenerateGapFillingQuestion(matchedList[0])
-#     elif qtype == 2:
-#         modelResponse = GenerateAnswerQuestion(matchedList[0])
-#         print(modelResponse)
-#     elif qtype == 3:
-#         modelResponse = GenerateProgrammingQuestion(matchedList[0])else:
-# print("未选择题目类型!")
-# exit()
-    
-#     result = format_to_dict(modelResponse=modelResponse)
-#     print(f"result:{result}")
-
-#     receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
-#                         analysis=result['analysis'])
-#     receive_msg.save()
-
-        
-#     return HttpResponse(json.dumps({"id": receive_msg.id}))
-
+    # print("+"*100)
+    # print(request)
+    # print(request.body)
+    # data = json.loads(request.body)
+    id = 1
+    # id = data.get('id')
+    question = get_object_or_404(PreInstallQuestion, pk=id)
+    return HttpResponse(json.dumps({
+                            "stem": question.qstem,
+                            "type": question.qtype,
+                            "answer": question.answer,
+                            "analysis": question.analysis
+                        }))
 
 @csrf_exempt
 def getNakedQuestion(request, question_id):
@@ -332,21 +300,38 @@ def getQuestion(request, url, crrPos):
         }))
     return HttpResponse(json.dumps({"get": False}))
 
+# #在预生成题目中选取
+# @csrf_exempt
+# def getQuestionList(request, url):
+#     data = json.loads(request.body)
+#     url = data.get('id')
+
+#     questions = PreInstallQuestion.objects.filter(url=url)
+#     page = Page.objects.filter(url=url)
+#     if questions:
+#         return HttpResponse(json.dumps([{
+#             "qid": question.qid,
+#             "qtype": question.qtype,
+#             "stem": question.qstem,
+#             "answer": question.answer,
+#             "analysis": question.analysis,
+#             "pageid": page[0].id,
+#             "position": question.position
+#         } for question in questions]))
+#     return HttpResponse(json.dumps([]))
+
+#在预生成题目中选取
 @csrf_exempt
-def getQuestionList(request, url):
-    questions = Question.objects.filter(url=url)
+def getQuestionList(request):
+    data = json.loads(request.body)
+    url = data.get('id')
+
     page = Page.objects.filter(url=url)
-    if questions:
-        return HttpResponse(json.dumps([{
-            "qid": question.qid,
-            "qtype": question.qtype,
-            "stem": question.qstem,
-            "answer": question.answer,
-            "analysis": question.analysis,
-            "pageid": page[0].id,
-            "position": question.position
-        } for question in questions]))
-    return HttpResponse(json.dumps([]))
+    
+    if page:
+        return HttpResponse(json.dumps({"qNum": page.qNum}))
+    else:
+        return HttpResponse(json.dumps({"qNum": -1}))
 
 @csrf_exempt
 def postChatContent(request, userContent):

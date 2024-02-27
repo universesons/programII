@@ -76,6 +76,13 @@ export default {
         this.questionStem = data.stem
         this.questionAnalysis = data.analysis
         this.questionAnswer = data.answer
+        if (questionType == 0) {
+          this.parseStem_choice()
+        }else if(this.questionType == 1){
+          this.questionStem = this.parseStem_Filling(this.questionStem)
+          // let container = document.getElementsByClassName('stem')
+          // container.innerHTML = this.questionStem
+        }
       }).catch(error => {
         console.error(error)
       })
@@ -111,6 +118,10 @@ export default {
       const optionsRegex = /选项:(.*)$/s;
       const stemMatch = this.questionStem.match(stemRegex)
       const optionsMatch = this.questionStem.match(optionsRegex)
+      console.log(1)
+      // console.log(stemMatch)
+      console.log(2)
+      // console.log(optionsMatch)
       this.questionDescription = stemMatch
       if(stemMatch && optionsMatch) {
         this.questionDescription = stemMatch[1].trim()
@@ -120,6 +131,7 @@ export default {
           acc[`option${key}`] = value.trim()
           return acc
         }, {})
+        // console.log(this.questionDescription)
 
         this.optionA = this.options.optionA
         this.optionB = this.options.optionB
@@ -130,29 +142,20 @@ export default {
       }
     },
     // 填空题模式解析，重点是要把__换成能填的input等
-    parseStem_Filling(){
-      const stemRegex = /^(.*?)选项:/s;
-      const optionsRegex = /选项:(.*)$/s;
-      const stemMatch = this.questionStem.match(stemRegex)
-      const optionsMatch = this.questionStem.match(optionsRegex)
-      this.questionDescription = stemMatch
-      if(stemMatch && optionsMatch) {
-        this.questionDescription = stemMatch[1].trim()
-        const optionsArray = optionsMatch[1].trim().split(/(?=A:|B:|C:|D:)/)
-        this.options = optionsArray.reduce((acc, option) => {
-          const [key, value] = option.split(/:(.+)/)
-          acc[`option${key}`] = value.trim()
-          return acc
-        }, {})
-
-        this.optionA = this.options.optionA
-        this.optionB = this.options.optionB
-        this.optionC = this.options.optionC
-        this.optionD = this.options.optionD
-      } else {
-        console.error('Matching failed')
-      }
+    // 风格极度混乱
+    parseStem_Filling(text){
+        return text.replace(/_/g, '<input type="text" />')
     },
+    testttt(){
+      apis.qpreInstallTest(1).then(data => {
+        this.questionStem = data.stem
+        this.questionAnalysis = data.analysis
+        this.questionAnswer = data.answer
+        this.questionStem = this.parseStem_Filling(this.questionStem)
+        // let container = document.getElementsByClassName('stem')
+        // container.innerHTML = this.questionStem
+      }).error()
+    }
   },
   mounted() {
     //监听滚动条
@@ -200,6 +203,9 @@ export default {
         <button @click="confirm">
           确认无误
         </button>
+        <button @click="testttt">
+          测试函数
+        </button>
         <!-- <el-button type="primary">
           Primary
         </el-button> -->
@@ -222,7 +228,7 @@ export default {
         <!-- page{{ questionType }} -->
         <!-- <div class="scrollable-content"> -->
         <div class="stem-choice" contenteditable="true" :text="questionStem" @input="questionStem = $event.target.innerText">
-          {{ questionStem }}
+          {{ questionDescription }}
         </div>
         <!-- 选择题选项部分 -->
         <div class="options">

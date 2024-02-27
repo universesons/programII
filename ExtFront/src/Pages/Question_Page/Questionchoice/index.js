@@ -7,7 +7,7 @@ import Choice from './choice.vue'
 // import githubTheme from '@kangc/v-md-editor/lib/theme/github.js'
 // import '@kangc/v-md-editor/lib/theme/style/github.css'
 
-VMdEditor.use(githubTheme)
+// VMdEditor.use(githubTheme)
 // createApp(Choice).mount('#Choice').use(VMdEditor)
 createApp(Choice).mount('#Choice')
 

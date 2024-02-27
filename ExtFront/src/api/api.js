@@ -58,7 +58,7 @@ export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
         })
 }
 
-// 检测当前页面是否被标记过，如果是，返回对应的题目
+// 检测当前页面是否被标记过，如果是，返回题目数量
 export const DetectCurrentPage = (url) => {
     let headers = {
 
@@ -157,6 +157,7 @@ export const qTest = (id) => {
             console.log(error)
         })
 }
+// 测试用函数
 export const qpreInstallTest = (id) => {
     let headers = {
 

@@ -65,55 +65,72 @@ methods: {
   },
   //生成选择题
   async generateChoiceQuestion(){
-    this.qType = 0
-    if (this.read_mode == true){
-      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-    }else if(this.read_mode == false){
-      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    if(this.currentUrl&&this.content){
+      this.qType = 0
+      if (this.read_mode == true){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+      }else if(this.read_mode == false){
+        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+      }
+      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
+      this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
     }
-    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-    this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
+    else{
+      this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
+    }
   },
   // 生成填空题
   async generateGapFillingQuestion(){
-    this.qType = 1
-    if (this.read_mode == true){
-      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-    }else if(this.read_mode == false){
-      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    if(this.currentUrl&&this.content){
+      this.qType = 1
+      if (this.read_mode == true){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+      }else if(this.read_mode == false){
+        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+      }
+      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
+      this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
+    }else{
+      this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
     }
-    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-    this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
   },
   //生成简答题
   async generateShortAnswerQuestion(){
-    this.qType = 2
-    if (this.read_mode == true){
-      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-    }else if(this.read_mode == false){
-      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    if(this.currentUrl&&this.content){
+      this.qType = 2
+      if (this.read_mode == true){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+      }else if(this.read_mode == false){
+        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+      }
+      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
+      this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
+    }else{
+      this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
     }
-    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-    this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
   },
   //生成编程题
   async generateProgrammingQuestion(){
-    this.qType = 3
-    if (this.read_mode == true){
-      this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-    }else if(this.read_mode == false){
-      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-      this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+    if(this.currentUrl&&this.content){
+      this.qType = 3
+      if (this.read_mode == true){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+      }else if(this.read_mode == false){
+        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+      }
+      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
+      this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
+    }else{
+      this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
     }
-    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-    this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
   },
   //弹出问题
   popProblem(problemType){

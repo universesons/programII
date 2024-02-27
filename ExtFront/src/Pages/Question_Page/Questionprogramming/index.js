@@ -7,6 +7,6 @@ import Programming from './programming.vue'
 // import githubTheme from '@kangc/v-md-editor/lib/theme/github.js'
 // import '@kangc/v-md-editor/lib/theme/style/github.css'
 
-VMdEditor.use(githubTheme)
+// VMdEditor.use(githubTheme)
 createApp(Programming).mount('#Programming')
 // createApp(Programming).mount('#Programming').use(VMdEditor)

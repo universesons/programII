@@ -37,7 +37,7 @@
 >4. 历史记录页面完成
 >5. PreInstall页面完成
 >6. 前端加一个markdown显示器(important)
->7. 判题部分
+>7. 判题部分若干
 
 >后端部分
 >1. 动态获取取bilibili网站的cookie（或者在绕过SESSDATA的前提下获得字幕信息？）
