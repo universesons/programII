@@ -1,5 +1,5 @@
 <script>
-import { postUrlTextMessage,listQuestionInUrl,recordQuestion,getQuestion, postUrlVideoMessage } from '../../../api/api.js'
+import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions} from '../../../api/api.js'
 export default {
 data(){
   return{
@@ -13,6 +13,8 @@ data(){
     scrollPostion:0,//滚动条位置
     qType:0,// 题目类型
     read_mode:true,//true为文本，false为视频
+    qNum:0,// 题目数量
+    qList:{},
     startTime: {
       hour: '00',
       minute: '00',
@@ -55,7 +57,19 @@ methods: {
   // },
   //是否是标记过的页面
   isMarkedPages(){
-    return true
+    isMarkedUrl(this.currentUrl).then(data=>{
+      this.qNum = data.qNum
+    }).catch(error=>{
+      console.error(error)
+    })
+  },
+  // 预生成题目的调用(根据url)
+  getPreQuestionsByUrl(){
+    getPreInstallQuestions(this.currentUrl).then(data=>{
+      this.qList = data
+    }).catch(error=>{
+      console.error(error)
+    })
   },
   //这个貌似没用，因为监听页面滚动条是contentscript的功能，应该只是测试用的
   moniterLearningProgress(){
@@ -219,7 +233,8 @@ methods: {
   //计算时间为秒
   calculateToSeconds(h,m,s){
     return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
-  }
+  },
+
 },
 computed:{
   sideBarWidth(){
@@ -275,6 +290,7 @@ beforeDestroy() {
     </div>
     <div v-if="read_mode == true" class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
       {{ content }}
+      qList:{{ qList }}
       <!-- <div class="pasteImage-box" @paste="pasteImg" v-html="img"></div> -->
     </div>
     <div v-if="read_mode == false" class="time-selector-box">
@@ -338,15 +354,15 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="receiveData(1)"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="getPreQuestionsByUrl"><i class="bi bi-link-45deg"></i></button>
         </div>
-        <div class="function-discription">url</div>
+        <div class="function-discription">qList</div>
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="isMarkedPages"><i class="bi bi-link-45deg"></i></button>
         </div>
-        <div class="function-discription">test</div>
+        <div class="function-discription">{{ qNum }}</div>
       </div>
     </div>
 

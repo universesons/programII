@@ -58,24 +58,6 @@ export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
         })
 }
 
-// 检测当前页面是否被标记过，如果是，返回题目数量
-export const DetectCurrentPage = (url) => {
-    let headers = {
-
-    }
-    let data = {
-        url:url,
-    }
-    return messager.get(`detectPage`,data,{headers:headers})
-        .then(response => {
-            console.log(response)
-            return response.data
-        })
-        .catch(error => {
-            console.log(error)
-        })
-}
-
 // 发送原内容先收到预生成题目
 export const PregenerateProblems = (url,content,qType) => {
     let headers = {
@@ -87,24 +69,6 @@ export const PregenerateProblems = (url,content,qType) => {
         qType:qType
     }
     return messager.post(`pregenerateProblems`,data,{headers: headers})
-        .then(response => {
-            console.log(response)
-            return response.data
-        })
-        .catch(error => {
-            console.log(error)
-        })
-}
-
-// 接收总共预生成题目数量
-export const ProblemNums = (url) =>{
-    let headers = {
-
-    }
-    let data = {
-        url:url,
-    }
-    return messager.get(`ProblemNums`,data,{headers:headers})
         .then(response => {
             console.log(response)
             return response.data
@@ -175,6 +139,7 @@ export const qpreInstallTest = (id) => {
         })
 }
 
+// 小助手交谈函数
 export const chatWithModel = (content) => {
     let headers = {
 
@@ -192,7 +157,60 @@ export const chatWithModel = (content) => {
         })
 }
 
+// 检测当前页面的url是否被标记过，返回题目数量
+export const isMarkedUrl = (url) => {
+    let headers = {
 
+    }
+    let data = {
+        url:url,
+    }
+    return messager.post(`detectPage`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
+
+// 返回预生成题目
+export const getPreInstallQuestions = (url) => {
+    let headers = {
+
+    }
+    let data = {
+        url:url,
+    }
+    return messager.get(`getPreinstall`, { params: data, headers: headers })
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
+
+
+export const postUrl = (url,qNum) => {
+    let headers = {
+
+    }
+    let data = {
+        url:url,
+        qNum:qNum
+    }
+    return messager.post(`postUrl`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
 
 
 //发送：content.questionId，考虑到题目生成质量参差不齐，可能需要多次生成题目

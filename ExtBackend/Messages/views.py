@@ -287,39 +287,63 @@ def chat_with_model_glm4(request):
     # print(type(json.loads(response[0].model_dump_json())))
     return HttpResponse(json.dumps({'assistant':assistantResponse}))
 
+#保存url与与之对应的页面题目数量
 @csrf_exempt
-def getNakedQuestion(request, question_id):
-    question = get_object_or_404(Question, pk=question_id)
-    return HttpResponse(json.dumps({
-                            "stem": question.qstem,
-                            "type": question.qtype,
-                            "answer": question.answer,
-                            "analysis": question.analysis
-                        }))
+def record_Url_qNum(request):
+    print("*"*100)
+    print(request)
+    print(request.body)
+    data = json.loads(request.body)
+    print("+"*100)
+    url = data.get('url')
+    qNum = data.get('qNum')
 
-@csrf_exempt
-def recordQuestion(request, url, crrPos, qid, qtype, stem, answer, analysis):
-    _, created = Question.objects.get_or_create(url=url, position=crrPos, qid=qid, 
-                                                       qstem=stem, qtype=qtype, 
-                                                       answer=answer, analysis=analysis)
+    # receive_msg = Page(url=url,qNum=qNum)
+    # receive_msg.save()
+    # 获取或创建对象
+    obj, created = Page.objects.get_or_create(url=url, defaults={'qNum': qNum})
+
     if not created:
-        return HttpResponse(json.dumps({"create": False}))
-    Page.objects.get_or_create(url=url)
-    return HttpResponse()
+        # 如果对象已经存在，更新qid
+        obj.qNum = qNum
+        obj.save()
 
-@csrf_exempt
-def getQuestion(request, url, crrPos):
-    questions = Question.objects.filter(url=url, position=crrPos)
-    if questions:
-        return HttpResponse(json.dumps({
-            "get": True,
-            "qid": questions[0].qid,
-            "qtype": questions[0].qtype,
-            "stem": questions[0].qstem,
-            "answer": questions[0].answer,
-            "analysis": questions[0].analysis
-        }))
-    return HttpResponse(json.dumps({"get": False}))
+    obj.save()
+    return HttpResponse(json.dumps({'isSaved':True}))
+# # 在特定页面检索题目
+# @csrf_exempt
+# def Retrive_on_Specific_Url(request, question_id):
+#     question = get_object_or_404(Question, pk=question_id)
+#     return HttpResponse(json.dumps({
+#                             "stem": question.qstem,
+#                             "type": question.qtype,
+#                             "answer": question.answer,
+#                             "analysis": question.analysis
+#                         }))
+
+# @csrf_exempt
+# def recordQuestion(request, url, crrPos, qid, qtype, stem, answer, analysis):
+#     _, created = Question.objects.get_or_create(url=url, position=crrPos, qid=qid, 
+#                                                        qstem=stem, qtype=qtype, 
+#                                                        answer=answer, analysis=analysis)
+#     if not created:
+#         return HttpResponse(json.dumps({"create": False}))
+#     Page.objects.get_or_create(url=url)
+#     return HttpResponse()
+
+# @csrf_exempt
+# def getQuestion(request, url, crrPos):
+#     questions = Question.objects.filter(url=url, position=crrPos)
+#     if questions:
+#         return HttpResponse(json.dumps({
+#             "get": True,
+#             "qid": questions[0].qid,
+#             "qtype": questions[0].qtype,
+#             "stem": questions[0].qstem,
+#             "answer": questions[0].answer,
+#             "analysis": questions[0].analysis
+#         }))
+#     return HttpResponse(json.dumps({"get": False}))
 
 # #在预生成题目中选取
 # @csrf_exempt
@@ -341,62 +365,30 @@ def getQuestion(request, url, crrPos):
 #         } for question in questions]))
 #     return HttpResponse(json.dumps([]))
 
-#在预生成题目中选取
+# 检测当前标记的url中有多少题目，若没有则返回-1
 @csrf_exempt
-def getQuestionList(request):
+def is_Marked_url(request):
     data = json.loads(request.body)
-    url = data.get('id')
+    url = data.get('url')
 
-    page = Page.objects.filter(url=url)
-    
+    page = Page.objects.get(url=url)
+
     if page:
+        # qNum = page.qNum
         return HttpResponse(json.dumps({"qNum": page.qNum}))
     else:
         return HttpResponse(json.dumps({"qNum": -1}))
 
+# 根据url和位置获取题目，为了保证是依次往下的，传的时候可以把上次位置传进来，找比上次大的那个
+# 在这里使用最蠢的策略，一次把数据全返回前端
 @csrf_exempt
-def postChatContent(request, userContent):
-    matchedList=query_using_chatglm(userContent=userContent)
-    inputContent = ""
-    for sentence in matchedList:
-        if sentence == "null":
-            inputContent = "null"
-        else:
-            inputContent += sentence 
-    llm = chatglm(temperature = 0.7)
-    ChoiceQuestionTemplate = PromptTemplate(
-        input_variables=["inputContent","userContent"],
-        template="请根据如下提供的内容回答问题，若内容为null则请生成答案。提供的内容为:{modelContent};需要回答的问题是:{userContent}"
-    )
-    # output = ChoiceQuestionTemplate.format(inputContent,userContent)
-
-    return HttpResponse(json.dumps({"modelResponse":output}))
-
-'''这个函数的作用是接收前端的起始与终止字幕时间，然后匹配对应区间的字幕，利用对应区间的字幕去匹配原字幕文件的向量数据库，最后返回生成的题目'''
-@csrf_exempt
-def postChatContent(request,startTime,endTime,qType):
-    # 返回问题id
-
-    matchedList = query_using_chatglm(content)
-    if qType == 0:
-        modelResponse = GenerateChoiceQuestion(matchedList[0]) #先以0试试
-    elif qType ==1:
-        modelResponse = GenerateGapFillingQuestion(matchedList[0])
-    elif qType == 2:
-        modelResponse = GenerateAnswerQuestion(matchedList[0])
-        print(modelResponse)
-    elif qType == 3:
-        modelResponse = GenerateProgrammingQuestion(matchedList[0])
-    else:
-        print("未选择题目类型!")
-        exit()
+def get_Preinstall_Question(request):
     
-    result = format_to_dict(modelResponse=modelResponse)
-    print(f"result:{result}")
-    receive_msg = Question(qstem=result['stem'], qtype=qtype, answer=result['answer'], 
-                        analysis=result['analysis'])
-    receive_msg.save()
-    return HttpResponse(json.dumps({"id": receive_msg.id}))
+    url = request.GET.get('url')
+    questions = PreInstallQuestion.objects.filter(url=url).order_by('position')
+    questions_list = list(questions.values())
+    return HttpResponse(json.dumps({"questions":questions_list}))
+
 
 #计算文件的hash作为唯一标识符
 def calculate_file_hash(file_path):

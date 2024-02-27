@@ -21,14 +21,10 @@ export default {
       optionB:'显示错误',
       optionC:'显示错误',
       optionD:'显示错误',
-      test:0,
       scrollPositionList:[],//用于存储一系列滚动条位置
-      PositionAndQuestion:{
-        popPosition: -1,
-        Question:''
-      },
-      qNums:0,//题目数量
+      qNums:3,//题目数量
       read_mode:true,//1为文本，0为视频
+      pageId:0,//页面编号
     }
   },
   methods: {
@@ -40,7 +36,6 @@ export default {
     //不知道为什么成功不了那就暂时搁置
     openOverplay(){
       chrome.runtime.sendMessage({action:"openOverlay"})
-      this.test = 100
     },
     // 弹出chrome通知
     popNotification(){
@@ -88,7 +83,9 @@ export default {
       })
     },
     confirm(){
-      apis.recordQuestion(this.currentUrl,this.scrollPosition,this.read_mode,this.questionId,this.questionType,this.questionStem,this.questionAnswer,this.questionAnalysis)
+      // apis.recordQuestion(this.currentUrl,this.scrollPosition,this.read_mode,this.questionId,this.questionType,this.questionStem,this.questionAnswer,this.questionAnalysis)
+      // this.qNums+=1
+      apis.postUrl(this.currentUrl,this.qNums)
     },
     // 分页面选择
     selectPage(pageNumber) {
@@ -183,13 +180,15 @@ export default {
           <i class="bi bi-arrow-left-short"></i>
           </button>
       </div>
-      {{ scrollPosition }}
-      {{ test }}
       {{ scrollPositionList }}
       <!-- {{ questionAnalysis }}
       {{ questionAnswer }}
       {{ questionStem }} -->
       <br>qtype {{ questionType }}<br>
+      qNum:{{ qNums }}<br>
+      readMode:{{ read_mode }}<br>
+      position:{{ scrollPosition }}<br>
+
     </div>
     <div class="body">
       <div>
