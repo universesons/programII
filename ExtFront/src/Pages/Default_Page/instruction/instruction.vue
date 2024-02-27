@@ -31,6 +31,7 @@
     </div>
 </template> 
 <style scoped>
+
 .panel {
   background-color: transparent;
   display: flex;
@@ -126,7 +127,7 @@
     
 
 <script>
-// import * as utils from "../../../utils/utils.js"
+import { chatWithModel } from '../../../api/api'
 export default{
     data(){
         return{
@@ -136,18 +137,24 @@ export default{
     },
     methods:{
         createNewChatBox() {
-            this.messages.push({ content: this.userInput, type: 'user-message' });
-            this.userInput = '';
-            let botReply = '你好';  
-            this.messages.push({ content: botReply, type: 'bot-message' });
-            this.$nextTick(() => {
-            const container = document.querySelector('.contact-container');
-            container.scrollTop = container.scrollHeight;
-        })
+            let userInput = this.userInput;
+            this.messages.push({ content: userInput, type: 'user-message' })
+            this.userInput = ''
+            
+            chatWithModel(userInput).then(data =>{
+                let botReply = data.assistant
+                this.messages.push({ content: botReply, type: 'bot-message' })
+                this.$nextTick(() => {
+                    const container = document.querySelector('.contact-container')
+                    container.scrollTop = container.scrollHeight;
+                })
+            }).catch(error=>console.error(error))
         },
+
         gotoPage(page_url){
             window.location.href = page_url;
         },
+        
     }
 
 }

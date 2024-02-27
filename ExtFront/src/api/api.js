@@ -175,6 +175,22 @@ export const qpreInstallTest = (id) => {
         })
 }
 
+export const chatWithModel = (content) => {
+    let headers = {
+
+    }
+    let data = {
+        content:content,
+    }
+    return messager.post(`chatWithModel`,data,{headers:headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
 
 
 

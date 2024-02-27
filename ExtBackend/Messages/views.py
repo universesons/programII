@@ -20,6 +20,7 @@ from .LLM.LLM_ChatGLM import *
 from .reptail.scripts.bilibili_subtitle import get_subtitles_in_range,get_all_subtitles,extract_bv,download_subtitle_file,get_download_url
 from .reptail.scripts.download_page_text import crawl_webpage
 # from .LLM.configsimport 
+from .LLM.LLM_ChatGLM import Chat_with_GLM4_to_instruction
 import hashlib
 import asyncio
 
@@ -265,6 +266,26 @@ def q_pre_Test(request):
                             "answer": question.answer,
                             "analysis": question.analysis
                         }))
+#目前仅仅是单轮对话加项目简介功能，多轮对话没实现
+@csrf_exempt
+def chat_with_model_glm4(request):
+
+    print(request)
+    print(request.body)
+    # print("+"*100)
+    data = json.loads(request.body)
+    content = data.get('content')
+
+    matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name='readme',query_sentence=content,query_k=2,threshold=1.5) 
+    # print("+"*100)
+    # print(matchedList)
+    response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),matchedList[0])
+    assistantResponse = json.loads(response[0].model_dump_json())['content']
+    # response.json
+    # print("-"*100)
+    # print(json.loads(response[0].model_dump_json()))
+    # print(type(json.loads(response[0].model_dump_json())))
+    return HttpResponse(json.dumps({'assistant':assistantResponse}))
 
 @csrf_exempt
 def getNakedQuestion(request, question_id):

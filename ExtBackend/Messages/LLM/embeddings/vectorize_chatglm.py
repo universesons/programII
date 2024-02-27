@@ -101,5 +101,6 @@ def vectorize_chatglm(api_key,seperator,chunk_size,chunk_overlap,raw_content_nam
             pickle.dump(id_to_text, f)
         print("映射文件构建成功")
 
-if __name__ == "__main__":
-    print(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vectory_store\\sss.index"))
+# if __name__ == "__main__":
+    # print(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vectory_store\\sss.index"))
+    # vectorize_chatglm(os.getenv('ZHIPU_KEY'),'',200,10,'readme','readme')
