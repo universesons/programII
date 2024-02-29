@@ -22,7 +22,7 @@ export default {
       optionC:'显示错误',
       optionD:'显示错误',
       scrollPositionList:[],//用于存储一系列滚动条位置
-      qNums:3,//题目数量
+      qNums:0,//题目数量
       read_mode:true,//1为文本，0为视频
       pageId:0,//页面编号
     }
@@ -72,7 +72,8 @@ export default {
         this.questionAnalysis = data.analysis
         this.questionAnswer = data.answer
         if (questionType == 0) {
-          this.parseStem_choice()
+          this.questionStem = this.parseStem_choice(this.questionStem)
+          console.log("选择题格式化成功")
         }else if(this.questionType == 1){
           this.questionStem = this.parseStem_Filling(this.questionStem)
           // let container = document.getElementsByClassName('stem')
@@ -83,7 +84,7 @@ export default {
       })
     },
     confirm(){
-      // apis.recordQuestion(this.currentUrl,this.scrollPosition,this.read_mode,this.questionId,this.questionType,this.questionStem,this.questionAnswer,this.questionAnalysis)
+      apis.recordQuestion(this.currentUrl,this.scrollPosition,this.read_mode,this.questionId,this.questionType,this.questionStem,this.questionAnswer,this.questionAnalysis)
       // this.qNums+=1
       apis.postUrl(this.currentUrl,this.qNums)
     },
@@ -111,6 +112,7 @@ export default {
         window.location.href = page_url;
     },
     parseStem_choice(){
+      console.log("开始解析")
       const stemRegex = /^(.*?)选项:/s;
       const optionsRegex = /选项:(.*)$/s;
       const stemMatch = this.questionStem.match(stemRegex)
@@ -144,14 +146,18 @@ export default {
         return text.replace(/_/g, '<input type="text" />')
     },
     testttt(){
-      apis.qpreInstallTest(1).then(data => {
+      apis.qpreInstallTest(9).then(data => {
         this.questionStem = data.stem
         this.questionAnalysis = data.analysis
         this.questionAnswer = data.answer
-        this.questionStem = this.parseStem_Filling(this.questionStem)
+        this.questionStem = this.parseStem_choice(this.questionStem)
         // let container = document.getElementsByClassName('stem')
         // container.innerHTML = this.questionStem
-      }).error()
+        console.log(">????????????")
+
+      }).error(error=>{
+        console.error(error)
+      })
     }
   },
   mounted() {

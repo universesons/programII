@@ -112,7 +112,7 @@ export const qTest = (id) => {
     let data = {
         id:id,
     }
-    return messager.get(`qTest`,data,{headers:headers})
+    return messager.get(`qTest`,{ params: data, headers: headers })
         .then(response => {
             console.log(response)
             return response.data
@@ -129,7 +129,7 @@ export const qpreInstallTest = (id) => {
     let data = {
         id:id,
     }
-    return messager.get(`qpreInstallTest`,data,{headers:headers})
+    return messager.get(`qpreInstallTest`,{ params: data, headers: headers })
         .then(response => {
             console.log(response)
             return response.data
@@ -167,7 +167,7 @@ export const isMarkedUrl = (url) => {
     }
     return messager.post(`detectPage`,data,{headers:headers})
         .then(response => {
-            console.log(response)
+            // console.log(response)
             return response.data
         })
         .catch(error => {
@@ -185,7 +185,7 @@ export const getPreInstallQuestions = (url) => {
     }
     return messager.get(`getPreinstall`, { params: data, headers: headers })
         .then(response => {
-            console.log(response)
+            // console.log(response)
             return response.data
         })
         .catch(error => {

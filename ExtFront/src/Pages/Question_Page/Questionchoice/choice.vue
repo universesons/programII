@@ -46,7 +46,7 @@
       <button class="button" @click="showNotUnderstand">不会</button>
       <button class="button" @click="confirmQuestion">确认</button>
       <button class="button" @click="skipQuestion">跳过</button>
-      <!-- <button class="button" @click="testttt">{{ useless  }}</button> -->
+      <button class="button" @click="testttt">测试</button>
     </div>
   </div>
 </template>
@@ -159,6 +159,9 @@ export default {
         console.error('Matching failed')
       }
     },
+    testttt(){
+      apis.qTest(3)
+    }
   },
   mounted() {
     chrome.storage.onChanged.addListener(this.updateContent)
