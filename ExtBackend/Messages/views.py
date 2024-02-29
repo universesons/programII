@@ -247,17 +247,24 @@ def recordQuestion_text(request):
 #测试函数一
 @csrf_exempt
 def q_Test(request):
-    data = json.loads(request.body)
-    id = data.get('id')
+    id = request.GET.get('id')
+    # data = json.loads(request.body)
+    # id = data.get('id')
+    question = get_object_or_404(Question, pk=id)
 
-    return HttpResponse(json.dumps({'isSaved':True}))
+    return HttpResponse(json.dumps({
+                            "stem": question.qstem,
+                            "type": question.qtype,
+                            "answer": question.answer,
+                            "analysis": question.analysis
+                        }))
 #测试函数二
 def q_pre_Test(request):
     # print("+"*100)
     # print(request)
     # print(request.body)
     # data = json.loads(request.body)
-    id = 1
+    id = request.GET.get('id')
     # id = data.get('id')
     question = get_object_or_404(PreInstallQuestion, pk=id)
     return HttpResponse(json.dumps({
@@ -290,17 +297,10 @@ def chat_with_model_glm4(request):
 #保存url与与之对应的页面题目数量
 @csrf_exempt
 def record_Url_qNum(request):
-    print("*"*100)
-    print(request)
-    print(request.body)
     data = json.loads(request.body)
-    print("+"*100)
     url = data.get('url')
     qNum = data.get('qNum')
 
-    # receive_msg = Page(url=url,qNum=qNum)
-    # receive_msg.save()
-    # 获取或创建对象
     obj, created = Page.objects.get_or_create(url=url, defaults={'qNum': qNum})
 
     if not created:
@@ -309,6 +309,7 @@ def record_Url_qNum(request):
         obj.save()
 
     obj.save()
+    print("保存成功！")
     return HttpResponse(json.dumps({'isSaved':True}))
 # # 在特定页面检索题目
 # @csrf_exempt
@@ -388,6 +389,15 @@ def get_Preinstall_Question(request):
     questions = PreInstallQuestion.objects.filter(url=url).order_by('position')
     questions_list = list(questions.values())
     return HttpResponse(json.dumps({"questions":questions_list}))
+
+@csrf_exempt
+def getNakedQuestion(request,question_id):
+    print(question_id)
+    id = question_id
+    question = Question.objects.get(id=id)
+    return HttpResponse(json.dumps({"stem": question.qstem,
+                                    "answer":question.answer,
+                                    "analysis":question.analysis}))
 
 
 #计算文件的hash作为唯一标识符

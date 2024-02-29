@@ -3,7 +3,7 @@ from . import views
 
 app_name = "messages"
 urlpatterns = [
-    # path("getText/<int:question_id>", views.getNakedQuestion, name="result"),
+    path("getText/<int:question_id>", views.getNakedQuestion, name="result"),
     path("postText", views.post_contents_page_glm, name="receive_content"),
     path("postVideo",views.post_contents_video_glm,name="receive_video_subtitle"),
     path("postUrl", views.record_Url_qNum, name="record_Url_qNum"),
