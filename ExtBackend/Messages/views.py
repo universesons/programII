@@ -112,7 +112,6 @@ def post_contents_video_glm(request):
     if request.method == 'POST':
         data = json.loads(request.body)
         url = data.get('url')
-        # query_sentence = data.get('content')
         start_time = data.get('startTime')
         end_time = data.get('endTime')
         qtype = data.get('qType')
@@ -136,8 +135,6 @@ def post_contents_video_glm(request):
         subtitles = get_all_subtitles(subtitle_path)
         with open(file_path,"w",encoding='utf-8') as f:
             f.write(subtitles)
-            # print("字幕信息下载成功")
-            # print("视频信息提取成功！")
 
         vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
         # 创建新的Page对象并保存到数据库
@@ -231,9 +228,6 @@ def preGenerate_text(request):
     
     result = format_to_dict(modelResponse=modelResponse)
     print(f"result:{result}")
-
-    # receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
-    #                     analysis=result['analysis'])
         
     return HttpResponse(json.dumps({'stem':result['stem'],'analysis':result['analysis'],'answer':result['answer']}))
 
@@ -260,8 +254,6 @@ def recordQuestion_text(request):
 @csrf_exempt
 def q_Test(request):
     id = request.GET.get('id')
-    # data = json.loads(request.body)
-    # id = data.get('id')
     question = get_object_or_404(Question, pk=id)
 
     return HttpResponse(json.dumps({
@@ -272,12 +264,7 @@ def q_Test(request):
                         }))
 #测试函数二
 def q_pre_Test(request):
-    # print("+"*100)
-    # print(request)
-    # print(request.body)
-    # data = json.loads(request.body)
     id = request.GET.get('id')
-    # id = data.get('id')
     question = get_object_or_404(PreInstallQuestion, pk=id)
     return HttpResponse(json.dumps({
                             "stem": question.qstem,
@@ -291,19 +278,12 @@ def chat_with_model_glm4(request):
 
     print(request)
     print(request.body)
-    # print("+"*100)
     data = json.loads(request.body)
     content = data.get('content')
 
     matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name='readme',query_sentence=content,query_k=2,threshold=1.5) 
-    # print("+"*100)
-    # print(matchedList)
     response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),matchedList[0])
     assistantResponse = json.loads(response[0].model_dump_json())['content']
-    # response.json
-    # print("-"*100)
-    # print(json.loads(response[0].model_dump_json()))
-    # print(type(json.loads(response[0].model_dump_json())))
     return HttpResponse(json.dumps({'assistant':assistantResponse}))
 
 #保存url与与之对应的页面题目数量
@@ -323,60 +303,6 @@ def record_Url_qNum(request):
     obj.save()
     print("保存成功！")
     return HttpResponse(json.dumps({'isSaved':True}))
-# # 在特定页面检索题目
-# @csrf_exempt
-# def Retrive_on_Specific_Url(request, question_id):
-#     question = get_object_or_404(Question, pk=question_id)
-#     return HttpResponse(json.dumps({
-#                             "stem": question.qstem,
-#                             "type": question.qtype,
-#                             "answer": question.answer,
-#                             "analysis": question.analysis
-#                         }))
-
-# @csrf_exempt
-# def recordQuestion(request, url, crrPos, qid, qtype, stem, answer, analysis):
-#     _, created = Question.objects.get_or_create(url=url, position=crrPos, qid=qid, 
-#                                                        qstem=stem, qtype=qtype, 
-#                                                        answer=answer, analysis=analysis)
-#     if not created:
-#         return HttpResponse(json.dumps({"create": False}))
-#     Page.objects.get_or_create(url=url)
-#     return HttpResponse()
-
-# @csrf_exempt
-# def getQuestion(request, url, crrPos):
-#     questions = Question.objects.filter(url=url, position=crrPos)
-#     if questions:
-#         return HttpResponse(json.dumps({
-#             "get": True,
-#             "qid": questions[0].qid,
-#             "qtype": questions[0].qtype,
-#             "stem": questions[0].qstem,
-#             "answer": questions[0].answer,
-#             "analysis": questions[0].analysis
-#         }))
-#     return HttpResponse(json.dumps({"get": False}))
-
-# #在预生成题目中选取
-# @csrf_exempt
-# def getQuestionList(request, url):
-#     data = json.loads(request.body)
-#     url = data.get('id')
-
-#     questions = PreInstallQuestion.objects.filter(url=url)
-#     page = Page.objects.filter(url=url)
-#     if questions:
-#         return HttpResponse(json.dumps([{
-#             "qid": question.qid,
-#             "qtype": question.qtype,
-#             "stem": question.qstem,
-#             "answer": question.answer,
-#             "analysis": question.analysis,
-#             "pageid": page[0].id,
-#             "position": question.position
-#         } for question in questions]))
-#     return HttpResponse(json.dumps([]))
 
 # 检测当前标记的url中有多少题目，若没有则返回-1
 @csrf_exempt
@@ -411,6 +337,23 @@ def getNakedQuestion(request,question_id):
                                     "answer":question.answer,
                                     "analysis":question.analysis}))
 
+@csrf_exempt
+def getHistoryInPage(request):
+    data = json.loads(request.body)
+    page = data.get('page')
+    pageCap = data.get('pageCap')
+    res = []
+    questions = Question.objects.order_by('id')
+    for i in range(page*pageCap, page*pageCap+pageCap):
+        if i > len(questions):
+            break
+        res.append({
+            "id": questions[i].id,
+            "type": questions[i].qtype,
+            "stem": questions[i].qstem,
+        })
+
+    return HttpResponse(json.dumps(res))
 
 #计算文件的hash作为唯一标识符
 def calculate_file_hash(file_path):

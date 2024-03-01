@@ -13,5 +13,6 @@ urlpatterns = [
     path("qTest",views.q_Test,name="q_Test"),    #测试函数一
     path("qpreInstallTest",views.q_pre_Test,name="q_pre_Test"),    #测试函数二
     path("chatWithModel",views.chat_with_model_glm4,name="chat"),   
-    path("getPreinstall",views.get_Preinstall_Question,name="getPreinstall")
+    path("getPreinstall",views.get_Preinstall_Question,name="getPreinstall"),
+    path("getHistoryInPage",views.getHistoryInPage,name="getHistoryInPage")
 ]
