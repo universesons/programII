@@ -13,15 +13,5 @@ urlpatterns = [
     path("qTest",views.q_Test,name="q_Test"),    #测试函数一
     path("qpreInstallTest",views.q_pre_Test,name="q_pre_Test"),    #测试函数二
     path("chatWithModel",views.chat_with_model_glm4,name="chat"),   
-    path("getPreinstall",views.get_Preinstall_Question,name="getPreinstall"),       
-    # path("postText/<str:content>/<int:qtype>", views.ttt, name="receive_content"),recordQuestion
-    # path("postText/<str:content>/<int:qtype>", views.ttt, name="receive_content"),recordQuestion
-# 
-    # path("postText/<str:content>/<int:qtype>", views.ttt, name="receive_content"),recordQuestion
-    # path("postVideo/<str:url>/<str:start_time>/<str:end_time>/<int:qtype>", views.post_contents_video_glm, name="receive_video"),
-    # path("recordQuestion/<str:url>/<int:crrPos>/<int:qid>/<int:qtype>/<str:stem>/<str:answer>/<str:analysis>", 
-    #      views.recordQuestion, name="recordQuestion"),
-    # path("getQuestion/<str:url>/<int:crrPos>", views.getQuestion, name="getQuestion"),
-    # path("getQuestionList/<str:url>", views.getQuestionList, name="getQuestionList"),
-    # path("chatContent/<str:userContent>", views.postChatContent, name="postChatContent"),
+    path("getPreinstall",views.get_Preinstall_Question,name="getPreinstall")
 ]
