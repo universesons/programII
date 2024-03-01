@@ -79,7 +79,7 @@ def GenerateAnswerQuestion(chunk):
 def GenerateProgrammingQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     prompt_template = f'''            
-    '<指令>请根据选取片段的主要知识点，生成一道编程练习题，使用语言为C语言。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+    '<指令>请根据选取片段的主要知识点，生成一道编程练习题，使用语言为Python语言,限定Python版本为3.9。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
             '生成内容请使用中文，生成题目为代码补全类型题目，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"_"表示被挖空位置)：。 </指令>\n'
             <格式>:
             题目:xxx...

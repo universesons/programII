@@ -34,6 +34,7 @@ import asyncio
 查询语句也差不多，但是可以写成两个函数'''
 @csrf_exempt
 def post_contents_page_glm(request):
+    print("+"*100)
     if request.method == 'POST':
         data = json.loads(request.body)
         url = data.get('url')
@@ -47,10 +48,10 @@ def post_contents_page_glm(request):
         #先查询
         url_msg = Page.objects.get(url=url)
         print(f"url_msg:{url_msg}")
-    except Page.DoesNotExist:
+
+    except Page.DoesNotExist:        
         # 没找到那就先构建向量数据库
         if(os.path.exists(file_path)):
-
             print("已经下载过页面但因错误未构建索引和映射文件")
         else:
             print("开始下载...")
@@ -67,7 +68,18 @@ def post_contents_page_glm(request):
         # 如果找到多个符合条件的实例，会抛出MultipleObjectsReturned异常
         print("Error!MultipleObjectsReturned")
         return
+    #如果页面已经记录过但是页面并没有下载过(这里风格转变为if-else形式，交给后期优化的同学)
+    if(not os.path.exists(file_path)):
+        print("页面已经记录过但是页面并未下载，即将开始下载...")
+        crawl_webpage(url=url,file_path=file_path)
+        print("下载成功")
 
+        if(os.path.exists(index_path)):
+            print("索引与映射文件构建完毕")
+        else:
+            vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
+            print("构建完毕")
+        # 创建新的Page对象并保存到数据库
     matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
     print("匹配完毕")
     if qtype == 0:
@@ -116,7 +128,7 @@ def post_contents_video_glm(request):
         # 没找到那就先构建向量数据库,提取字幕信息写为raw_content
         print("视频数据缺失,即将开始构建...")
 
-        SESSDATA = "e31b5758%2C1724410493%2C1a374%2A22CjDcN-z3GwCc3mWMHWWktIM94ZgMh4oh09brxYcc8BA7h1NoUYtn4bqKWuoFG2RMcJMSVmpsRkZvTFVwc3JsTTVlLWpYdWtVZldpb0RZT1JKZldkRWg2MldOV3NXRDluRXNtWUhOcVhHUlZYYlVMT2t5NGNOZnJhMnEyZXI1ODA3UGdqNkVxbnFnIIEC"
+        SESSDATA = "e1530166%2C1724810530%2C6ccd5%2A32CjDKEtUjty--pi-XAJ-peCvqeEX4qcjRLMGDS_B6OSLMkLHKmRIzMjK8zsoWH8-CXqcSVlFGWXl5QVZYLUt2eXUyRTF0MjBhMmhLQWNDOWpnVzRXWTZaYjhIeWtrMkM4dExwRXFUVEw5QW1DZWtkUGZZd2d5YXRnRUxwbEpleFIwTS1wQjRtZ0tBIIEC"
 
         subtitle_url = asyncio.run(get_download_url(bv_number=bv_number,sessData=SESSDATA))# 自动化获取SESSDATA
         download_subtitle_file(subtitle_url=subtitle_url,bv_number=bv_number)

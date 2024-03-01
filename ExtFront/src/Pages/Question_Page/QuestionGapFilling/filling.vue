@@ -7,7 +7,7 @@
         </button>
       </div>
     </div>
-    <!-- {{ questionStem }} -->
+    {{ questionStem }}
     <!-- {{ items }} -->
     <div class="stem" >
       <component v-for="(item, index) in items" :key="index" :is="item.component" :value="item.value" @input="updateValue(index, $event.target.value)" />
@@ -22,7 +22,7 @@
       <button class="button" @click="showAnswer">答案</button>
       <button class="button">复制</button>
       <button class="button">跳过</button>
-      <button class="button" @click="parseStem">测试</button>
+      <button class="button" @click="testttt">测试</button>
     </div>
   </div>
 </template>
@@ -66,12 +66,22 @@ export default {
         this.createItems()
       })
     },
+
     parseStem(){
       this.questionStem =this.questionStem.replace('_','<div>')
     },
     updateValue(index, value) {
       this.items[index].value = value
     },
+    testttt(){
+      apis.qTest(8).then(data=>{
+        this.receivedObject = data
+        this.questionStem = this.receivedObject.stem
+        this.questionAnswer = this.receivedObject.answer
+        this.questionAnalysis = this.receivedObject.analysis
+        console.log(111)
+      })
+    }
   },
   created(){
 
