@@ -290,3 +290,30 @@ export const postVideoRange = (startTime,endTime,qType) => {
             console.log(error)
         })
 }
+
+//post行为，用于获取指定历史记录页数和每页数量的历史记录
+//发送:object
+// | page | 页码 | int |
+// | pageCap | 页面容量 | int |
+//返回: 一个列表，包含多个字典，每个字典包含一条历史记录
+// | id | 问题编号 | int |
+// | type | 问题类型 | int |
+// | stem | 题干 | String |
+export const getHistory = (page, pageCap=4) => {
+    let headers = {
+        
+    }
+    let data = {
+        page:page,
+        pageCap:pageCap
+    }
+    return messager.post(`getHistoryInPage`,data,{headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
+
