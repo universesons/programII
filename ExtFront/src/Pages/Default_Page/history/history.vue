@@ -8,38 +8,112 @@
             </div>
         </div>
       <div class="body">
-        <div v-for="item in items" :key="item.id" class="box" @click="handleClick(item)">
-            <img :src="item.image" alt="item image" class="item-image"/>
+        <!-- {{ objects }} -->
+        <!-- {{ items }} -->
+        <div v-for="item in items" :key="item.id" class="box" @click="handleClick(item.qType,item.id)">
+            <!-- <img :src="item.image" alt="item image" class="item-image"/> -->
+            <div>{{ item.id }}</div>
+            <div>type:{{ qtype[item.qType] }}</div>
             <h2 class="item-title">{{ item.title }}</h2>
             <a :href="item.link" class="item-link">{{ item.link }}</a>
         </div>
       </div>
       <div class="footer">
+        <button @click="lastPage">上一页</button>
         <button @click="nextPage">下一页</button>
       </div>
     </div>
 </template>
 <script>
+import * as apis from '../../../api/api.js'
+
 export default{
     data(){
         return{
             items : [  
-                { id: 1, title: 'Item 1' },
-                { id: 2, title: 'Item 2' },
-                { id: 3, title: 'Item 3' },
-                { id: 4, title: 'Item 4' },
+                { id: 1, qType: -1,title: 'Item 1' },
+                { id: 2, qType: -1,title: 'Item 2' },
+                { id: 3, qType: -1,title: 'Item 3' },
+                { id: 4, qType: -1,title: 'Item 4' },
             ],
-            // coefficient:0,//翻页乘以系数
+            objects:{},
+            pageNum:0,
+            qtype: {
+                0: '选择',
+                1: '填空',
+                2: '简答',
+                3: '编程',
+                '': '无',
+            }
         }
     },
     methods:{
         nextPage(){//好好想想怎么解决
-            
+            this.pageNum++
+        },
+        lastPage(){
+            if(this.pageNum>0){
+                this.pageNum--
+            }
         },
         gotoPage(page_url){
             window.location.href = page_url
         },
+        showHistory(page, pageCap = 4) {
+            apis.getHistory(page, pageCap)
+                .then(data => {
+                this.objects = data
+                let length = data.length
+                if(length>0){
+                    for(let i = 0;i<length;i++){
+                        this.items[i]['id'] = this.objects[i]['id']
+                        this.items[i]['qType'] = this.objects[i]['type']
+                        this.items[i]['title'] = this.objects[i]['stem']
+                    }
+                    for(let i = pageCap;i>length;i--){
+                        this.items[i-1] = {}
+                    }
+                }
+                else{
+                    this.pageNum-=1
+                }
+            })
+                .catch(error => {
+                console.error(error)
+            })
+        },
+        handleClick(qtype,id){
+            localStorage.setItem('contentId', JSON.stringify({"contentId":{"id":id}}))
+            // console.log()
+            // console.log(111)
+            switch(qtype){
+                case(0):
+                this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
+                break
+                case(1):
+                this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
+                break
+                case(2):
+                this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
+                break
+                case(3):
+                this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
+                break
+                default:
+                console.log("错误")
+                break
+          }
+        }
+        
     },
+    watch:{
+        pageNum(newValue,oldValue){
+            this.showHistory(newValue,4)
+        }
+    },
+    mounted(){
+        this.showHistory(this.pageNum)
+    }
 }
 </script>
 <style scoped>
@@ -102,4 +176,12 @@ export default{
     width: 100%;
     height: 6vh;
 }
+
+.item-title {
+  /* width: 200px;  */
+  overflow: hidden; 
+  white-space: nowrap; 
+  text-overflow: ellipsis;
+}
+
 </style>

@@ -344,15 +344,16 @@ def getHistoryInPage(request):
     pageCap = data.get('pageCap')
     res = []
     questions = Question.objects.order_by('id')
+    length = len(questions)
+    
     for i in range(page*pageCap, page*pageCap+pageCap):
-        if i > len(questions):
+        if i >= length:
             break
         res.append({
             "id": questions[i].id,
             "type": questions[i].qtype,
             "stem": questions[i].qstem,
         })
-
     return HttpResponse(json.dumps(res))
 
 #计算文件的hash作为唯一标识符

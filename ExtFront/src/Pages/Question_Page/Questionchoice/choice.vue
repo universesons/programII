@@ -179,7 +179,7 @@ export default {
       }
     },
     testttt(){
-      apis.qTest(3)
+      apis.qTest(4)
     }
   },
   mounted() {
@@ -188,6 +188,7 @@ export default {
     // this.parseStem()
     // this.testttt()
     let param = JSON.parse(localStorage.getItem('contentId')).contentId
+    console.log(param)
     this.contentId = param.id
     this.ReceiveQuestion(this.contentId)
   },
