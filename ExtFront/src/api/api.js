@@ -1,22 +1,5 @@
 import messager from './index'
-//
 
-
-
-
-//发送:用户选取内容content,题目类型qTyoe
-//返回：一个object，包含发送内容对应id和状态码（不用判断是否重复）
-//注意，用户选取的内容经过模型处理后生成的题目要保存在同一张表里，也就是说，post是增删改操作，get是查操作
-// export const postTextMessage = (content,qType) => {
-//     return messager.post(`postText/${content}/${qType}`)
-//         .then(response => {
-//             console.log(response)
-//             return response.data
-//         })
-//         .catch(error => {
-//             console.log(error)
-//         })
-// }
 //文章阅读模式
 export const postUrlTextMessage = (url,content,qType) => {
     let headers = {
@@ -252,30 +235,6 @@ export const listQuestionInUrl = (url) => {
         })
 }
 
-//似乎pageNumber.xxxx可以使用字符串拼接的方式？
-//post行为（记录题目）
-//发送:一个object，包含
-// | url | 网页 | String |
-// | position | 页面的标记位置 | int |
-// | number | 问题编号 | int |
-// | questionType | 问题类型 | int |
-// | questionStem | 题干 | String |
-// | questionAnswer | 问题答案 | String |
-// | questionAnalysis | 问题解析 | String |
-//返回: 空响应
-// export const recordQuestion = (url, position, number, type, stem, answer, analysis) => {
-//     return messager.post(`recordQuestion/${url}/${position}/${number}/${type}/${stem}/${answer}/${analysis}`)
-//         .then(response => {
-//             console.log(response.content)
-//             return response.content
-//         })
-//         .catch(error => {
-//             console.log(error)
-//         })
-// }
-// //
-
-
 //get行为（获取记录过的题目）
 //发送:pageNumber.currentPosition
 // | url | 网页 | String |
@@ -331,30 +290,3 @@ export const postVideoRange = (startTime,endTime,qType) => {
             console.log(error)
         })
 }
-
-
-
-// export const recordQuestion = (url, position, number, type, stem, answer, analysis) => {
-//     let headers = {
-//         'Content-Type': 'application/json',
-//         'Type': type  // 将type放入请求头
-//     }
-//     let data = {
-//         url: url,  // 将url放入请求体
-//         position: position,
-//         number: number,
-//         stem: stem,
-//         answer: answer,
-//         analysis: analysis
-//     }
-//     return messager.post('recordQuestion', data, {headers: headers})
-//         .then(response => {
-//             console.log(response.data)
-//             return response.data
-//         })
-//         .catch(error => {
-//             console.log(error)
-//         })
-// }
-
-
