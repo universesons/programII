@@ -10,25 +10,37 @@
     <!-- {{ questionStem }} -->
     <!-- {{ items }} -->
     <div class="stem" >
-      <component v-for="(item, index) in items" :key="index" :is="item.component" :value="item.value" @input="updateValue(index, $event.target.value)" />
+      <!-- <component v-for="(item, index) in items" :key="index" :is="item.component" :value="item.value" @input="updateValue(index, $event.target.value)" /> -->
+      <div v-html="markdown.render(questionStem)"></div>
     </div>
     <div class="answer" v-if="isShowAnswer">
-      {{ questionAnswer }}
+      <div v-html="markdown.render(questionAnswer)"></div>
     </div>
     <div class="analysis" v-if="isShowAnswer">
-      {{ questionAnalysis }}
+      <div v-html="markdown.render(questionAnalysis)"></div>
     </div>
     <div class="button-container">
       <button class="button" @click="showAnswer">答案</button>
       <button class="button">复制</button>
       <button class="button">跳过</button>
-      <button class="button" @click="parseStem">测试</button>
+      <button class="button" @click="testttt">测试</button>
     </div>
   </div>
 </template>
 
 <script>
 import * as apis from '../../../api/api.js'
+
+import MarkdownIt from "markdown-it"
+import MarkdownItAbbr from "markdown-it-abbr"
+import MarkdownItAnchor from "markdown-it-anchor"
+import MarkdownItFootnote from "markdown-it-footnote"
+import MarkdownItHighlightjs from "markdown-it-highlightjs"
+import MarkdownItSub from "markdown-it-sub"
+import MarkdownItSup from "markdown-it-sup"
+import MarkdownItTasklists from "markdown-it-task-lists"
+import MarkdownItTOC from "markdown-it-toc-done-right"
+
 export default {
   data() {    
     return {
@@ -39,6 +51,15 @@ export default {
       isShowAnswer:false,
       receivedObject:'null',
       items:[],
+      markdown: new MarkdownIt()  
+                    .use(MarkdownItAbbr)
+                    .use(MarkdownItAnchor)
+                    .use(MarkdownItFootnote)
+                    .use(MarkdownItHighlightjs)
+                    .use(MarkdownItSub)
+                    .use(MarkdownItSup)
+                    .use(MarkdownItTasklists)
+                    .use(MarkdownItTOC) 
     };
   },
   methods: {
@@ -66,12 +87,22 @@ export default {
         this.createItems()
       })
     },
+
     parseStem(){
       this.questionStem =this.questionStem.replace('_','<div>')
     },
     updateValue(index, value) {
       this.items[index].value = value
     },
+    testttt(){
+      apis.qTest(10).then(data=>{
+        this.receivedObject = data
+        this.questionStem = this.receivedObject.stem
+        this.questionAnswer = this.receivedObject.answer
+        this.questionAnalysis = this.receivedObject.analysis
+        console.log(111)
+      })
+    }
   },
   created(){
 

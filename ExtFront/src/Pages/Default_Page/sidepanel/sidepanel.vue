@@ -95,72 +95,83 @@ methods: {
   },
   //生成选择题
   async generateChoiceQuestion(){
-    if(this.currentUrl&&this.content){
-      this.qType = 0
-      if (this.read_mode == true){
+    this.qType = 0
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
         this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-      }else if(this.read_mode == false){
-        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
       }
-      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-      this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
     }
-    else{
-      this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
-    }
+    localStorage.setItem('contentId', JSON.stringify({"contentId": this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
   },
   // 生成填空题
   async generateGapFillingQuestion(){
-    if(this.currentUrl&&this.content){
-      this.qType = 1
-      if (this.read_mode == true){
+    this.qType = 1
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
         this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-      }else if(this.read_mode == false){
-        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
       }
-      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-      this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
-    }else{
-      this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
     }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
   },
   //生成简答题
   async generateShortAnswerQuestion(){
-    if(this.currentUrl&&this.content){
-      this.qType = 2
-      if (this.read_mode == true){
+    this.qType = 2
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
         this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-      }else if(this.read_mode == false){
-        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
       }
-      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-      this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
-    }else{
-      this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
     }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
   },
   //生成编程题
   async generateProgrammingQuestion(){
-    if(this.currentUrl&&this.content){
-      this.qType = 3
-      if (this.read_mode == true){
+    this.qType = 3
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
         this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
-      }else if(this.read_mode == false){
-        this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
-        this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
-        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
       }
-      localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}));
-      this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
-    }else{
-      this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
     }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
   },
   //写死循环会把插件干崩溃，用侦听器吧
   async popProblem(){
@@ -284,7 +295,7 @@ mounted() {
       if(this.qNum>0){
         if(this.scrollPostion == this.positionList_scroll[this.qId]){
           console.log("测的是",this.qId,this.positionList_scroll[this.qId])
-          this.popNotification("我测")
+          this.popNotification("测试")
           //跳转之后导致页面被销毁，需要保证组件存活
           switch(this.qTypeList[this.qId]){
             case(0):

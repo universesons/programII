@@ -9,14 +9,13 @@
     </div>
     <div class="scrollable-content">
       <div class="stem" >
-        {{ questionStem }}
-        <!-- <v-md-editor :value="questionStem" mode="preview"></v-md-editor> -->
+        <div contenteditable="true" v-html="markdown.render(questionStem)"></div>
       </div>
       <div class="answer" v-if="isShowAnswer">
-        {{ questionAnswer }}
+        <div v-html="markdown.render(questionAnswer)"></div>
       </div>
       <div class="analysis" v-if="isShowAnswer">
-        {{ questionAnalysis }}
+        <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
     <div>
       <img src="../../../assets/HIT.png" id="logo">
@@ -24,7 +23,7 @@
     </div>
     <div class="button-container">
       <button class="button" @click="showAnswer">答案</button>
-      <button class="button">复制</button>
+      <button class="button" @click="testttt">测试</button>
       <button class="button">跳过</button>
       <button class="button" @click="CreateNewPage('../../../../HTML/subHTML/CompilerPage.html')">新建</button>
     </div>
@@ -32,6 +31,16 @@
 </template>
 <script>
 import * as apis from '../../../api/api.js'
+
+import MarkdownIt from "markdown-it"
+import MarkdownItAbbr from "markdown-it-abbr"
+import MarkdownItAnchor from "markdown-it-anchor"
+import MarkdownItFootnote from "markdown-it-footnote"
+import MarkdownItHighlightjs from "markdown-it-highlightjs"
+import MarkdownItSub from "markdown-it-sub"
+import MarkdownItSup from "markdown-it-sup"
+import MarkdownItTasklists from "markdown-it-task-lists"
+import MarkdownItTOC from "markdown-it-toc-done-right"
 
 export default{
   data(){
@@ -42,7 +51,15 @@ export default{
       questionAnalysis:'解析',
       isShowAnswer:false,
       receivedObject:'null',
-
+      markdown: new MarkdownIt()  
+                    .use(MarkdownItAbbr)
+                    .use(MarkdownItAnchor)
+                    .use(MarkdownItFootnote)
+                    .use(MarkdownItHighlightjs)
+                    .use(MarkdownItSub)
+                    .use(MarkdownItSup)
+                    .use(MarkdownItTasklists)
+                    .use(MarkdownItTOC) 
     }
   },
   methods:{
@@ -64,6 +81,15 @@ export default{
         this.questionAnalysis = this.receivedObject.analysis
       })
     },
+    testttt(){
+      apis.qTest(10).then(data=>{
+        this.receivedObject = data
+        this.questionStem = this.receivedObject.stem
+        this.questionAnswer = this.receivedObject.answer
+        this.questionAnalysis = this.receivedObject.analysis
+        console.log(111)
+      })
+    }
   },
   mounted() {
     chrome.storage.onChanged.addListener(this.updateContent)
@@ -78,9 +104,10 @@ export default{
 </script>
 <style>
 .container {
-  position: relative;
-  height: 100vh; /* 设置容器高度为视窗高度 */
-  padding-bottom: 100px; /* 为按钮容器留出空间 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 89vh;
 }
 .header{
   height: 25px;
@@ -93,18 +120,24 @@ export default{
   /* overflow-y: auto;  */
   height: auto; 
   border: 1px solid ;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 .answer{
   padding: 20px;
   box-sizing: border-box;
   background-color: #fff;
   border: 1px solid ;
+  overflow-wrap: break-word;
+
 }
 .analysis{
   padding: 20px;
   box-sizing: border-box;
   background-color: #fff;
   border: 1px solid ;
+  overflow-wrap: break-word;
+
 }
 .return{
     margin-top: 5px;

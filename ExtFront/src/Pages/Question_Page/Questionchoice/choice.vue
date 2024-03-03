@@ -11,14 +11,13 @@
       <!-- {{ selectedOption }} -->
       <div class="stem" >
         <!-- 题目：{{ questionStem }} -->
-        {{ questionDescription }}
-        <!-- {{ contentId }} -->
+        <div v-html="markdown.render(questionDescription)"></div>
       </div>
       <div class="answer" v-if="isShowAnswer">
-        {{ questionAnswer }}
+        <div v-html="markdown.render(questionAnswer)"></div>
       </div>
       <div class="analysis" v-if="isShowAnswer">
-        {{ questionAnalysis }}
+        <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
       <!-- 选择题选项部分 -->
       <div class="options">
@@ -53,6 +52,17 @@
 
 <script>
 import * as apis from '../../../api/api.js'
+
+import MarkdownIt from "markdown-it"
+import MarkdownItAbbr from "markdown-it-abbr"
+import MarkdownItAnchor from "markdown-it-anchor"
+import MarkdownItFootnote from "markdown-it-footnote"
+import MarkdownItHighlightjs from "markdown-it-highlightjs"
+import MarkdownItSub from "markdown-it-sub"
+import MarkdownItSup from "markdown-it-sup"
+import MarkdownItTasklists from "markdown-it-task-lists"
+import MarkdownItTOC from "markdown-it-toc-done-right"
+
 export default {
   data() {
     return {
@@ -71,6 +81,15 @@ export default {
       contentId:-1,
       selectedOption:'',
       isConfirmed: false,// 是否点击过确认按钮
+      markdown: new MarkdownIt()  
+                    .use(MarkdownItAbbr)
+                    .use(MarkdownItAnchor)
+                    .use(MarkdownItFootnote)
+                    .use(MarkdownItHighlightjs)
+                    .use(MarkdownItSub)
+                    .use(MarkdownItSup)
+                    .use(MarkdownItTasklists)
+                    .use(MarkdownItTOC) 
     }
   },
   methods: {
@@ -160,7 +179,7 @@ export default {
       }
     },
     testttt(){
-      apis.qTest(3)
+      apis.qTest(4)
     }
   },
   mounted() {
@@ -169,6 +188,7 @@ export default {
     // this.parseStem()
     // this.testttt()
     let param = JSON.parse(localStorage.getItem('contentId')).contentId
+    console.log(param)
     this.contentId = param.id
     this.ReceiveQuestion(this.contentId)
   },

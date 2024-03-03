@@ -34,6 +34,7 @@ import asyncio
 查询语句也差不多，但是可以写成两个函数'''
 @csrf_exempt
 def post_contents_page_glm(request):
+    print("+"*100)
     if request.method == 'POST':
         data = json.loads(request.body)
         url = data.get('url')
@@ -47,10 +48,10 @@ def post_contents_page_glm(request):
         #先查询
         url_msg = Page.objects.get(url=url)
         print(f"url_msg:{url_msg}")
-    except Page.DoesNotExist:
+
+    except Page.DoesNotExist:        
         # 没找到那就先构建向量数据库
         if(os.path.exists(file_path)):
-
             print("已经下载过页面但因错误未构建索引和映射文件")
         else:
             print("开始下载...")
@@ -67,7 +68,18 @@ def post_contents_page_glm(request):
         # 如果找到多个符合条件的实例，会抛出MultipleObjectsReturned异常
         print("Error!MultipleObjectsReturned")
         return
+    #如果页面已经记录过但是页面并没有下载过(这里风格转变为if-else形式，交给后期优化的同学)
+    if(not os.path.exists(file_path)):
+        print("页面已经记录过但是页面并未下载，即将开始下载...")
+        crawl_webpage(url=url,file_path=file_path)
+        print("下载成功")
 
+        if(os.path.exists(index_path)):
+            print("索引与映射文件构建完毕")
+        else:
+            vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
+            print("构建完毕")
+        # 创建新的Page对象并保存到数据库
     matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
     print("匹配完毕")
     if qtype == 0:
@@ -100,7 +112,6 @@ def post_contents_video_glm(request):
     if request.method == 'POST':
         data = json.loads(request.body)
         url = data.get('url')
-        # query_sentence = data.get('content')
         start_time = data.get('startTime')
         end_time = data.get('endTime')
         qtype = data.get('qType')
@@ -116,7 +127,7 @@ def post_contents_video_glm(request):
         # 没找到那就先构建向量数据库,提取字幕信息写为raw_content
         print("视频数据缺失,即将开始构建...")
 
-        SESSDATA = "e31b5758%2C1724410493%2C1a374%2A22CjDcN-z3GwCc3mWMHWWktIM94ZgMh4oh09brxYcc8BA7h1NoUYtn4bqKWuoFG2RMcJMSVmpsRkZvTFVwc3JsTTVlLWpYdWtVZldpb0RZT1JKZldkRWg2MldOV3NXRDluRXNtWUhOcVhHUlZYYlVMT2t5NGNOZnJhMnEyZXI1ODA3UGdqNkVxbnFnIIEC"
+        SESSDATA = "e1530166%2C1724810530%2C6ccd5%2A32CjDKEtUjty--pi-XAJ-peCvqeEX4qcjRLMGDS_B6OSLMkLHKmRIzMjK8zsoWH8-CXqcSVlFGWXl5QVZYLUt2eXUyRTF0MjBhMmhLQWNDOWpnVzRXWTZaYjhIeWtrMkM4dExwRXFUVEw5QW1DZWtkUGZZd2d5YXRnRUxwbEpleFIwTS1wQjRtZ0tBIIEC"
 
         subtitle_url = asyncio.run(get_download_url(bv_number=bv_number,sessData=SESSDATA))# 自动化获取SESSDATA
         download_subtitle_file(subtitle_url=subtitle_url,bv_number=bv_number)
@@ -124,8 +135,6 @@ def post_contents_video_glm(request):
         subtitles = get_all_subtitles(subtitle_path)
         with open(file_path,"w",encoding='utf-8') as f:
             f.write(subtitles)
-            # print("字幕信息下载成功")
-            # print("视频信息提取成功！")
 
         vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
         # 创建新的Page对象并保存到数据库
@@ -219,9 +228,6 @@ def preGenerate_text(request):
     
     result = format_to_dict(modelResponse=modelResponse)
     print(f"result:{result}")
-
-    # receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
-    #                     analysis=result['analysis'])
         
     return HttpResponse(json.dumps({'stem':result['stem'],'analysis':result['analysis'],'answer':result['answer']}))
 
@@ -248,8 +254,6 @@ def recordQuestion_text(request):
 @csrf_exempt
 def q_Test(request):
     id = request.GET.get('id')
-    # data = json.loads(request.body)
-    # id = data.get('id')
     question = get_object_or_404(Question, pk=id)
 
     return HttpResponse(json.dumps({
@@ -260,12 +264,7 @@ def q_Test(request):
                         }))
 #测试函数二
 def q_pre_Test(request):
-    # print("+"*100)
-    # print(request)
-    # print(request.body)
-    # data = json.loads(request.body)
     id = request.GET.get('id')
-    # id = data.get('id')
     question = get_object_or_404(PreInstallQuestion, pk=id)
     return HttpResponse(json.dumps({
                             "stem": question.qstem,
@@ -279,19 +278,12 @@ def chat_with_model_glm4(request):
 
     print(request)
     print(request.body)
-    # print("+"*100)
     data = json.loads(request.body)
     content = data.get('content')
 
     matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name='readme',query_sentence=content,query_k=2,threshold=1.5) 
-    # print("+"*100)
-    # print(matchedList)
     response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),matchedList[0])
     assistantResponse = json.loads(response[0].model_dump_json())['content']
-    # response.json
-    # print("-"*100)
-    # print(json.loads(response[0].model_dump_json()))
-    # print(type(json.loads(response[0].model_dump_json())))
     return HttpResponse(json.dumps({'assistant':assistantResponse}))
 
 #保存url与与之对应的页面题目数量
@@ -311,60 +303,6 @@ def record_Url_qNum(request):
     obj.save()
     print("保存成功！")
     return HttpResponse(json.dumps({'isSaved':True}))
-# # 在特定页面检索题目
-# @csrf_exempt
-# def Retrive_on_Specific_Url(request, question_id):
-#     question = get_object_or_404(Question, pk=question_id)
-#     return HttpResponse(json.dumps({
-#                             "stem": question.qstem,
-#                             "type": question.qtype,
-#                             "answer": question.answer,
-#                             "analysis": question.analysis
-#                         }))
-
-# @csrf_exempt
-# def recordQuestion(request, url, crrPos, qid, qtype, stem, answer, analysis):
-#     _, created = Question.objects.get_or_create(url=url, position=crrPos, qid=qid, 
-#                                                        qstem=stem, qtype=qtype, 
-#                                                        answer=answer, analysis=analysis)
-#     if not created:
-#         return HttpResponse(json.dumps({"create": False}))
-#     Page.objects.get_or_create(url=url)
-#     return HttpResponse()
-
-# @csrf_exempt
-# def getQuestion(request, url, crrPos):
-#     questions = Question.objects.filter(url=url, position=crrPos)
-#     if questions:
-#         return HttpResponse(json.dumps({
-#             "get": True,
-#             "qid": questions[0].qid,
-#             "qtype": questions[0].qtype,
-#             "stem": questions[0].qstem,
-#             "answer": questions[0].answer,
-#             "analysis": questions[0].analysis
-#         }))
-#     return HttpResponse(json.dumps({"get": False}))
-
-# #在预生成题目中选取
-# @csrf_exempt
-# def getQuestionList(request, url):
-#     data = json.loads(request.body)
-#     url = data.get('id')
-
-#     questions = PreInstallQuestion.objects.filter(url=url)
-#     page = Page.objects.filter(url=url)
-#     if questions:
-#         return HttpResponse(json.dumps([{
-#             "qid": question.qid,
-#             "qtype": question.qtype,
-#             "stem": question.qstem,
-#             "answer": question.answer,
-#             "analysis": question.analysis,
-#             "pageid": page[0].id,
-#             "position": question.position
-#         } for question in questions]))
-#     return HttpResponse(json.dumps([]))
 
 # 检测当前标记的url中有多少题目，若没有则返回-1
 @csrf_exempt
@@ -399,6 +337,24 @@ def getNakedQuestion(request,question_id):
                                     "answer":question.answer,
                                     "analysis":question.analysis}))
 
+@csrf_exempt
+def getHistoryInPage(request):
+    data = json.loads(request.body)
+    page = data.get('page')
+    pageCap = data.get('pageCap')
+    res = []
+    questions = Question.objects.order_by('id')
+    length = len(questions)
+    
+    for i in range(page*pageCap, page*pageCap+pageCap):
+        if i >= length:
+            break
+        res.append({
+            "id": questions[i].id,
+            "type": questions[i].qtype,
+            "stem": questions[i].qstem,
+        })
+    return HttpResponse(json.dumps(res))
 
 #计算文件的hash作为唯一标识符
 def calculate_file_hash(file_path):
