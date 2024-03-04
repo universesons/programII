@@ -1,6 +1,7 @@
 <script>
   import Button1 from "../../components/button1.vue";
   import codeLog from "../../components/codeLog.vue";
+  import codeEditor from "../../components/codeEditor.vue";
   export default {
     data(){
       return{
@@ -9,6 +10,7 @@
     components:{
       'button-1':Button1,
       'code-log':codeLog,
+      'code-editor':codeEditor
     }
   }
 </script>
@@ -28,9 +30,10 @@
           <button class="tab">C++</button>
           <!-- More tabs... -->
         </div>
-        <textarea class="code-editor">
+        <!-- <textarea class="code-editor">
           // 代码编辑器
-        </textarea>
+        </textarea> -->
+        <code-editor></code-editor>
         <div class="log">
           <code-log></code-log>
           </div>
