@@ -1,8 +1,14 @@
 <script>
   import Button1 from "../../components/button1.vue";
+  import codeLog from "../../components/codeLog.vue";
   export default {
+    data(){
+      return{
+      }
+    },
     components:{
-      'button-1':Button1
+      'button-1':Button1,
+      'code-log':codeLog,
     }
   }
 </script>
@@ -25,10 +31,14 @@
         <textarea class="code-editor">
           // 代码编辑器
         </textarea>
+        <div class="log">
+          <code-log></code-log>
+          </div>
         <div class="editor-footer">
           <button-1 class="run-btn">运行代码</button-1>
           <!-- <el-button type="primary" icon="el-icon-edit"></el-button> -->
           <button class="submit-btn">提交</button>
+
         </div>
       </div>
     </div>
@@ -93,6 +103,10 @@ body, html {
   .editor-footer {
     display: flex;
     justify-content: space-between;
+  }
+  .log{
+    display: flex;
+
   }
   </style>
   
