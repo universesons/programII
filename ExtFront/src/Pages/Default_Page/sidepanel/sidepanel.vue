@@ -1,6 +1,5 @@
 <script>
-import { postUrlTextMessage,listQuestionInUrl,recordQuestion,getQuestion, postUrlVideoMessage } from '../../../api/api.js'
-import * as utils from './utils.js'
+import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions} from '../../../api/api.js'
 export default {
 data(){
   return{
@@ -12,7 +11,28 @@ data(){
     isEditable:true,//是否可编辑
     videoTime:0,//视频播放时间
     scrollPostion:0,//滚动条位置
-    qType:2,// 题目类型
+    qType:0,// 题目类型
+    read_mode:true,//true为文本，false为视频
+    qNum:0,// 题目数量
+    qList:{},
+    positionList_scroll:[],//滚动条位置列表
+    qStemList:[],
+    qAnsList:[],
+    qAnalysisList:[],
+    qTypeList:[],
+    startTime: {
+      hour: '00',
+      minute: '00',
+      second: '00',
+      to_second:0
+    },
+    endTime: {
+      hour: '00',
+      minute: '00',
+      second: '00',
+      to_second:0
+    },
+    qId:0,
   }
 },
 methods: {
@@ -43,63 +63,150 @@ methods: {
   // },
   //是否是标记过的页面
   isMarkedPages(){
-    return true
+    isMarkedUrl(this.currentUrl).then(data=>{
+      this.qNum = data.qNum
+    }).catch(error=>{
+      console.error(error)
+    })
   },
-  //这个貌似没用，因为监听页面滚动条是contentscript的功能，应该只是测试用的
+  isMarkedPages_async(){
+    return isMarkedUrl(this.currentUrl).then(data=>{
+      this.qNum = data.qNum
+    }).catch(error=>{
+      console.error(error)
+    })
+  },
+  // 预生成题目的调用(根据url)(同步版本)
+  getPreQuestionsByUrl(){
+    getPreInstallQuestions(this.currentUrl).then(data=>{
+      this.qList = data
+    }).catch(error=>{
+      console.error(error)
+    })
+  },
+    // 预生成题目的调用(根据url)(异步版本)
+  getPreQuestionsByUrl_async(){
+    // 带then的本身已经是异步函数,不用加async,但要加返回值
+    return getPreInstallQuestions(this.currentUrl).then(data=>{
+      this.qList = data
+    }).catch(error=>{
+      console.error(error)
+    })
+  },
+  //生成选择题
+  async generateChoiceQuestion(){
+    this.qType = 0
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }
+    localStorage.setItem('contentId', JSON.stringify({"contentId": this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
+  },
+  // 生成填空题
+  async generateGapFillingQuestion(){
+    this.qType = 1
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
+  },
+  //生成简答题
+  async generateShortAnswerQuestion(){
+    this.qType = 2
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
+  },
+  //生成编程题
+  async generateProgrammingQuestion(){
+    this.qType = 3
+    if(this.read_mode == true){
+      if(this.currentUrl&&this.content){
+        this.contentId = await postUrlTextMessage(this.currentUrl,this.content,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }    
+    else if(this.read_mode == false){
+      this.startTime.to_second = this.calculateToSeconds(this.startTime.hour,this.startTime.minute,this.startTime.second)
+      this.endTime.to_second = this.calculateToSeconds(this.endTime.hour,this.endTime.minute,this.endTime.second)
+      if((this.endTime.to_second>=this.startTime.to_second)&&this.currentUrl){
+        this.contentId = await postUrlVideoMessage(this.currentUrl,this.startTime.to_second,this.endTime.to_second,this.qType)
+        localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+      }
+    }
+    localStorage.setItem('contentId', JSON.stringify({contentId: this.contentId}))
+    this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
+  },
+  //写死循环会把插件干崩溃，用侦听器吧
+  async popProblem(){
+    await this.getUrl_async()
+    console.log("url:",this.currentUrl)
+    await this.isMarkedPages_async()
+    console.log("mark:",this.qNum)
+    await this.getPreQuestionsByUrl_async()
+    console.log("question:",this.qList)
+    let i = 0
+    for(i = 0;i<this.qNum;i++){
+      this.positionList_scroll.push(this.qList["questions"][i]["position"])
+      this.qTypeList.push(this.qList["questions"][i]["qtype"])
+      this.qStemList.push(this.qList["questions"][i]["qstem"])
+      this.qAnsList.push(this.qList["questions"][i]["answer"])
+      this.qAnalysisList.push(this.qList["questions"][i]["analysis"])
+    }
+  },
+    //这个貌似没用，因为监听页面滚动条是contentscript的功能，应该只是测试用的
   moniterLearningProgress(){
     let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
     // console.log("滚动距离" + scrollTop)
     alert("滚动距离" + scrollTop)
   },
-  //生成选择题
-  generateChoiceQuestion(){
-    this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
-  },
-  //生成填空题
-  generateGapFillingQuestion(){
-    this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
-  },
-  //生成简答题
-  generateShortAnswerQuestion(){
-    this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
-  },
-  //生成编程题
-  generateProgrammingQuestion(){
-    this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
-  },
-  //弹出问题
-  popProblem(problemType){
-    //需要题目种类
-    //确认后
-    switch(problemType){
-      case 1://选择
-      this.generateChoiceQuestion()
-        break
-      case 2://填空
-      this.generateGapFillingQuestion()
-        break
-      case 3://简答
-      this.generateShortAnswerQuestion()
-        break
-      case 4://编程
-      this.generateProgrammingQuestion()
-        break
-      default:
-        console.error(error)
-        break
-    }
-  },
   //弹出chrome自带的通知
-  popNotification(){
+  popNotification(notice){
     // 弹出通知
       if (!("Notification" in window)) {
       alert("当前浏览器不支持桌面通知")
     } else if (Notification.permission === "granted") {
-      const notification = new Notification("测试通知")
+      const notification = new Notification(notice)
     } else if (Notification.permission !== "denied") {
       Notification.requestPermission().then((permission) => {
         if (permission === "granted") {
-          const notification = new Notification("测试通知")
+          const notification = new Notification(notice)
         }
       })
     }
@@ -120,6 +227,14 @@ methods: {
       this.currentUrl = response.url
     })
   },
+  getUrl_async(){
+      return new Promise((resolve, reject) => {
+      chrome.runtime.sendMessage({action:'getUrl'},(response)=>{
+        this.currentUrl = response.url
+        resolve()
+      })
+    })
+  },
   // 调整侧边栏是否展开
   shiftSidebarStatus(){
     this.isSidebarOpen = !this.isSidebarOpen
@@ -127,25 +242,12 @@ methods: {
   //调整可编辑模式
   shiftEditStatus(){
     this.isEditable = !this.isEditable
+    this.getUrl()
   },
   // 发送暂停视频指令（未成功）
   pauseVideo() {
     chrome.runtime.sendMessage({action: 'pauseVideo'})
     console.log("执行")
-  },
-  //发送数据
-  // sendContent(){
-  //   postTextMessage(this.content,this.qType).then(data => {
-  //     this.contentId = data.id
-  //   }).catch(error => {
-  //     console.error(error)
-  //   })
-  // },
-  testFunc(){
-    postUrlTextMessage(this.currentUrl,this.content,0)
-  },
-  testFunc222(){
-    postUrlVideoMessage(this.currentUrl,30,50,0)
   },
   //更新content
   updateInnerContent(event) {
@@ -159,7 +261,17 @@ methods: {
     }).catch(error=>{
       console.log("upload file failed")
     })
-  }
+  },
+  //转换显示模式（视频还是文本）
+  shiftReadMode(){
+    this.read_mode = !this.read_mode
+  },
+  //计算时间为秒
+  calculateToSeconds(h,m,s){
+    return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
+  },
+
+
 },
 computed:{
   sideBarWidth(){
@@ -175,18 +287,56 @@ mounted() {
       if (request.currentTime) {
           this.videoTime = request.currentTime;
       }
-  });
+  })
 
   chrome.runtime.onMessage.addListener((request,sender,sendRequest)=>{
     if(request.scrollPosition){
       this.scrollPostion=parseInt(request.scrollPosition)
+      if(this.qNum>0){
+        if(this.scrollPostion == this.positionList_scroll[this.qId]){
+          console.log("测的是",this.qId,this.positionList_scroll[this.qId])
+          this.popNotification("测试")
+          //跳转之后导致页面被销毁，需要保证组件存活
+          switch(this.qTypeList[this.qId]){
+            case(0):
+            this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
+              break
+            case(1):
+            this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
+              break
+            case(2):
+            this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
+              break
+            case(3):
+            this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
+              break
+            default:
+              console.log("错误")
+              break
+          }
+          this.qId++
+        }
+      }
     }
   })
+
+  chrome.runtime.sendMessage({action:'getUrl'},(response)=>{
+    this.currentUrl = response.url
+    console.log("url:",this.currentUrl)
+  })
+
 },
 beforeDestroy() {
-  chrome.storage.onChanged.removeListener(this.updateContent)
-},
+    chrome.storage.onChanged.removeListener(this.updateContent)
+  },
+updated(){
+    chrome.runtime.sendMessage({action:'getUrl'},(response)=>{
+      this.currentUrl = response.url
+      console.log("url:",this.currentUrl)
+    })
+  }
 }
+
 
 </script>
 
@@ -204,15 +354,36 @@ beforeDestroy() {
             <a href="#">test</a>
           </div>
       <h1 class="title">{{ receivedData }}</h1>
-      {{ content }}
       <h2>{{ contentId }}</h2>
+      test :{{ qId }}
     </div>
     <div>
       <input type="file" @change="uploadFile">
     </div>
-    <div class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
+    <div v-if="read_mode == true" class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
       {{ content }}
+      <!-- qList:{{  }} -->
       <!-- <div class="pasteImage-box" @paste="pasteImg" v-html="img"></div> -->
+    </div>
+    <div v-if="read_mode == false" class="time-selector-box">
+      <div class="time-selector">
+        <!-- <input type="number" id="time-box" min="0" max="23" :value="startTime.hour" >  -->
+        <input type="number" id="time-box" min="0" max="23" v-model="startTime.hour" >
+        <label for="start-hour">时</label>
+        <input type="number" id="time-box" min="0" max="59" v-model="startTime.minute"> 
+        <label for="start-minute">分</label>
+        <input type="number" id="time-box" min="0" max="59" v-model="startTime.second">
+        <label for="start-second">秒</label>
+
+    </div>
+    <div class="time-selector">
+        <input type="number" id="time-box" min="0" max="23" v-model="endTime.hour"> 
+        <label for="end-hour">时</label>
+        <input type="number" id="time-box" min="0" max="59" v-model="endTime.minute"> 
+        <label for="end-minute">分</label>
+        <input type="number" id="time-box" min="0" max="59" v-model="endTime.second">
+        <label for="end-second">秒</label>
+      </div>
     </div>
     <div class="function-box">
       <div class="combination">
@@ -235,9 +406,9 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="sendContent"><i class="bi bi-box-arrow-in-up"></i></button>
+          <button class="function-btn" @click="shiftReadMode"><i class="bi bi-box-arrow-in-up"></i></button>
         </div>
-        <div class="function-discription">send</div>
+        <div class="function-discription">shift</div>
       </div>
     </div>
     <div class="function-box">
@@ -255,15 +426,15 @@ beforeDestroy() {
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="receiveData(1)"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="popProblem"><i class="bi bi-link-45deg"></i></button>
         </div>
-        <div class="function-discription">url</div>
+        <div class="function-discription">qList</div>
       </div>
       <div class="combination">
         <div class="function-btn-box">
-          <button class="function-btn" @click="testFunc222()"><i class="bi bi-link-45deg"></i></button>
+          <button class="function-btn" @click="isMarkedPages"><i class="bi bi-link-45deg"></i></button>
         </div>
-        <div class="function-discription">test</div>
+        <div class="function-discription">{{ qNum }}</div>
       </div>
     </div>
 
@@ -457,6 +628,7 @@ beforeDestroy() {
   margin-right: -20px;
   text-align: center;
   color: #aaa;
+  overflow-wrap: break-word;
 }
 .logo {
   position: absolute;
@@ -464,5 +636,32 @@ beforeDestroy() {
   right: 10px;
   width: 50px; 
 }
+.time-selector-box{
+  height: 35%;
+  display: flex;
+  flex-direction:column;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.time-selector {
+  height: 40%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.time-selector input[type="number"] {
+  font-size: 40px;
+  text-align: center;
+}
+.time-selector label {
+}
+#time-box{
+  height: 80%;
+  width: 20%;
+  border-radius: 10px;
+  background-color: transparent;
 
+}
 </style>

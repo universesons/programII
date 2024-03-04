@@ -1,6 +1,5 @@
 import { createApp } from 'vue'
 import SidePanel from './sidepanel.vue'
-
 createApp(SidePanel).mount('#app')
 
 

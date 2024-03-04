@@ -15,9 +15,11 @@ db.sqlite3
 #忽略密钥
 ExtBackend/Messages/LLM/configs/key_config.py
 
-#忽略向量数据库
+#忽略向量数据库,保留.keep文件
 ExtBackend/Messages/LLM/knowledge_base/raw_content/*
 ExtBackend/Messages/LLM/knowledge_base/vector_store/*
+!ExtBackend/Messages/LLM/knowledge_base/raw_content/.keep
+!ExtBackend/Messages/LLM/knowledge_base/vector_store/.keep
 
 ExtBackend/Messages/LLM/configs/prompt_config.txt
 

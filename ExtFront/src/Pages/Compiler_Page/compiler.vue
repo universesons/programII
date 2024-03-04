@@ -1,5 +1,10 @@
 <script>
-
+  import Button1 from "../../components/button1.vue";
+  export default {
+    components:{
+      'button-1':Button1
+    }
+  }
 </script>
 <template>
     <div class="container">
@@ -21,7 +26,8 @@
           // 代码编辑器
         </textarea>
         <div class="editor-footer">
-          <button class="run-btn">运行代码</button>
+          <button-1 class="run-btn">运行代码</button-1>
+          <!-- <el-button type="primary" icon="el-icon-edit"></el-button> -->
           <button class="submit-btn">提交</button>
         </div>
       </div>

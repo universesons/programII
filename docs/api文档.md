@@ -106,4 +106,4 @@
 | questionAnalysis | 问题解析 | String | null | 是    |
 
 ---
->questionType：1.选择 2.填空 3.简答 4.编程
+>questionType：0.选择 1.填空 2.简答 3.编程

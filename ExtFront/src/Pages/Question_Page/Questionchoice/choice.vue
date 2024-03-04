@@ -8,49 +8,60 @@
       </div>
     </div>
     <div class="scrollable-content">
+      <!-- {{ selectedOption }} -->
       <div class="stem" >
         <!-- 题目：{{ questionStem }} -->
-        {{ questionDescription }}
+        <div v-html="markdown.render(questionDescription)"></div>
       </div>
       <div class="answer" v-if="isShowAnswer">
-        {{ questionAnswer }}
+        <div v-html="markdown.render(questionAnswer)"></div>
       </div>
       <div class="analysis" v-if="isShowAnswer">
-        {{ questionAnalysis }}
+        <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
       <!-- 选择题选项部分 -->
       <div class="options">
         <div class="option">
-          <input type="radio" id="optionA" name="option" value="A">
-          <label for="optionA">A. {{ optionA }}</label>
+          <input type="radio" id="optionA" name="option" value="A" v-model="selectedOption">
+          <label for="optionA" :class="optionAClass">A. {{ optionA }}</label>
         </div>
         <div class="option">
-          <input type="radio" id="optionB" name="option" value="B">
-          <label for="optionB">B. {{ optionB }}</label>
+          <input type="radio" id="optionB" name="option" value="B" v-model="selectedOption">
+          <label for="optionB" :class="optionBClass">B. {{ optionB }}</label>
         </div>
         <div class="option">
-          <input type="radio" id="optionC" name="option" value="C">
-          <label for="optionC">C. {{ optionC }}</label>
+          <input type="radio" id="optionC" name="option" value="C" v-model="selectedOption">
+          <label for="optionC" :class="optionCClass">C. {{ optionC }}</label>
         </div>
         <div class="option">
-          <input type="radio" id="optionD" name="option" value="D">
-          <label for="optionD">D. {{ optionD }}</label>
+          <input type="radio" id="optionD" name="option" value="D" v-model="selectedOption">
+          <label for="optionD" :class="optionDClass">D. {{ optionD }}</label>
         </div>
-        <div id="num">1/10</div>
+        <!-- <div id="num">1/10</div> -->
       </div>
      
     </div>
     <div class="button-container">
       <button class="button" @click="showNotUnderstand">不会</button>
-      <button class="button" @click="showAnswer">确认</button>
+      <button class="button" @click="confirmQuestion">确认</button>
       <button class="button" @click="skipQuestion">跳过</button>
-      <button class="button" @click="parseStem">测试</button>
+      <button class="button" @click="testttt">测试</button>
     </div>
   </div>
 </template>
 
 <script>
 import * as apis from '../../../api/api.js'
+
+import MarkdownIt from "markdown-it"
+import MarkdownItAbbr from "markdown-it-abbr"
+import MarkdownItAnchor from "markdown-it-anchor"
+import MarkdownItFootnote from "markdown-it-footnote"
+import MarkdownItHighlightjs from "markdown-it-highlightjs"
+import MarkdownItSub from "markdown-it-sub"
+import MarkdownItSup from "markdown-it-sup"
+import MarkdownItTasklists from "markdown-it-task-lists"
+import MarkdownItTOC from "markdown-it-toc-done-right"
 
 export default {
   data() {
@@ -66,18 +77,60 @@ export default {
       questionAnswer:'答案',
       questionAnalysis:'解析',
       isShowAnswer:false,
-      receivedObject:'null'
+      receivedObject:'null',
+      contentId:-1,
+      selectedOption:'',
+      isConfirmed: false,// 是否点击过确认按钮
+      markdown: new MarkdownIt()  
+                    .use(MarkdownItAbbr)
+                    .use(MarkdownItAnchor)
+                    .use(MarkdownItFootnote)
+                    .use(MarkdownItHighlightjs)
+                    .use(MarkdownItSub)
+                    .use(MarkdownItSup)
+                    .use(MarkdownItTasklists)
+                    .use(MarkdownItTOC) 
     }
   },
   methods: {
     showAnswer(){
       this.isShowAnswer = !this.isShowAnswer
     },
-    showNotUnderstand() {
-      // 处理点击不会按钮的逻辑
+    //确认
+    //变色效果不会写
+  confirmQuestion() {
+    // 清除所有选项的颜色
+      this.optionAClass = ''
+      this.optionBClass = ''
+      this.optionCClass = ''
+      this.optionDClass = ''
+
+      // 根据选择的选项和正确答案来设置颜色
+      if (this.selectedOption == this.questionAnswer) {
+        this['option' + this.selectedOption + 'Class'] = 'correct'
+      } else {
+        this['option' + this.selectedOption + 'Class'] = 'incorrect'
+        this['option' + this.questionAnswer + 'Class'] = 'correct'
+      }
+
+      // 确认按钮已被点击
+      this.isConfirmed = true
+
+      // 使用 nextTick 来等待 DOM 更新
+      this.$nextTick(() => {
+        // 这里的代码会在 DOM 更新后立即执行
+        this.optionAClass = this.optionAClass
+        this.optionBClass = this.optionBClass
+        this.optionCClass = this.optionCClass
+        this.optionDClass = this.optionDClass
+      })
+      this.showAnswer()
     },
+    //不会
+    showNotUnderstand() {
+    },
+    //跳过
     skipQuestion() {
-      // 处理点击跳过按钮的逻辑
     },
     //更新显示内容函数
     updateContent(changes, namespace) {
@@ -101,6 +154,7 @@ export default {
         this.parseStem()
       })
     },
+    //正则表达式解析题干
     parseStem(){
       const stemRegex = /^(.*?)选项:/s;
       const optionsRegex = /选项:(.*)$/s;
@@ -123,16 +177,55 @@ export default {
       } else {
         console.error('Matching failed')
       }
+    },
+    testttt(){
+      apis.qTest(4)
     }
   },
   mounted() {
     chrome.storage.onChanged.addListener(this.updateContent)
-    this.ReceiveQuestion(34)// 测试用34
+    // this.ReceiveQuestion(34)// 测试用34
     // this.parseStem()
+    // this.testttt()
+    let param = JSON.parse(localStorage.getItem('contentId')).contentId
+    console.log(param)
+    this.contentId = param.id
+    this.ReceiveQuestion(this.contentId)
   },
   beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent)
-  }
+  },
+  // computed: {
+  //   optionAClass: function() {
+  //       if (this.selectedOption === 'A') {
+  //           return this.questionAnswer === 'A' ? 'correct' : 'incorrect'
+  //       } else if (this.questionAnswer === 'A') {
+  //           return 'correct'
+  //       }
+  //   },
+  //   optionBClass: function() {
+  //       if (this.selectedOption === 'B') {
+  //           return this.questionAnswer === 'B' ? 'correct' : 'incorrect'
+  //       } else if (this.questionAnswer === 'B') {
+  //           return 'correct'
+  //       }
+  //   },    
+  //   optionCClass: function() {
+  //       if (this.selectedOption === 'C') {
+  //           return this.questionAnswer === 'C' ? 'correct' : 'incorrect'
+  //       } else if (this.questionAnswer === 'C') {
+  //           return 'correct'
+  //       }
+  //   },    
+  //   optionDClass: function() {
+  //       if (this.selectedOption === 'D') {
+  //           return this.questionAnswer === 'D' ? 'correct' : 'incorrect'
+  //       } else if (this.questionAnswer === 'D') {
+  //           return 'correct'
+  //       }
+  //   },
+  // },
+
 }
 
 </script>
@@ -269,8 +362,25 @@ label {
   box-shadow: 0 0 10px rgba(0,0,0,0.2);
 }
 
-input[type="radio"]:checked + label {
+input[type="radio"]:checked + label:not(.correct):not(.incorrect) {
   background-color: #3498db;
   color: #fff;
 }
+
+input[type="radio"]:checked + label.correct {
+  background-color: rgb(27, 224, 27) !important; 
+  color: #fff !important; 
+}
+
+input[type="radio"]:checked + label.incorrect {
+  background-color: #f00 !important; 
+  color: #fff !important; 
+}
+
+input[type="radio"]:not(:checked) + label {
+  background-color: #fff !important; 
+  color: #000 !important; 
+}
+
+
 </style>

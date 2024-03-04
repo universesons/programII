@@ -29,6 +29,19 @@ def Chat_with_GLM4(api_key:str, user_input:str, previous_messages=None):
 
     return assistant_message, messages
 
+#instruction页面所使用的对话机器人
+def Chat_with_GLM4_to_instruction(api_key:str,chunk=None):
+    # client = ZhipuAI(api_key=api_key)  
+    # messages = previous_messages if previous_messages else []
+    # messages.append({"role": "user", "content": user_input})
+
+    prompt_template = f'''            
+    '<指令>请根据如下片段回答相关问题,若如下片段不为空，则将原片段内容总结即可，不需要回答原片段的内容。在介绍身份时，你的身份是项目小助手,而不是小智或智谱清言除此之外，若如下片段为空，你需要自行推理或解决问题，而不是回答原片段为空后拒绝解决</指令>\n'
+    <片段>{chunk}</片段>'''
+    modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
+
+    return modelResponse
+
 def GenerateChoiceQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     prompt_template = f'''            
@@ -66,11 +79,11 @@ def GenerateAnswerQuestion(chunk):
 def GenerateProgrammingQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     prompt_template = f'''            
-    '<指令>请根据选取片段的主要知识点，生成一道编程练习题，使用语言为C语言。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
-            '生成内容请使用中文，生成题目为代码补全类型题目，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"_"表示被挖空位置)：。 </指令>\n'
+    '<指令>请根据选取片段的主要知识点，生成一道编程练习题，使用语言为Python语言,限定Python版本为3.9。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+            '生成内容请使用中文，生成题目为代码补全类型题目，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"<input>"表示被挖空位置)：。 </指令>\n'
             <格式>:
             题目:xxx...
-            代码:xxx_xxx...
+            代码:xxx<input>xxx...
             答案:第一处:xxx\n第二处:xxx\n...
             解析:xxx...
             </格式>
@@ -102,7 +115,7 @@ def CountingAndVotes():
 
 def format_to_dict(modelResponse):
     input_str = json.loads(modelResponse[0].model_dump_json())['content']
-    pattern = r'题目:(.*?)答案:(.*?)解析:(.*)'
+    pattern = r'题目[:：](.*?)答案[:：](.*?)解析[:：](.*)'
     match = re.search(pattern, input_str, re.S)
 
     if match:

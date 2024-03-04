@@ -72,3 +72,9 @@ def query_using_spacy_en(base_name,query_sentence,query_k,threshold):
             query_res.append(id_to_text[i])
     
     return query_res
+
+# def ccc():
+nlp = spacy.load('zh_core_web_md')
+print(nlp)
+print("+"*100)
+

@@ -1,7 +1,14 @@
+import sys
+import os
+current_path = os.path.dirname(os.path.abspath(__file__))
+root_path = os.path.join(current_path, '..', '..', '..', '..')
+sys.path.append(root_path)
+
+
 from typing import List
 from langchain.document_loaders.unstructured import UnstructuredFileLoader
 # from document_loaders.ocr import get_ocr
-from ExtBackend.Messages.LLM.document_loaders.ocr import get_ocr
+from .ocr import get_ocr
 
 
 class RapidOCRLoader(UnstructuredFileLoader):
