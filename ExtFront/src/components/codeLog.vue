@@ -41,7 +41,7 @@ export default{
   
 <style scoped>
 .panel{
-    border: 1px solid;
+    /* border: 1px solid; */
     width: 100%;
     height: 200px;
     display: flex;
@@ -49,20 +49,25 @@ export default{
     border-radius: 2px;
 }
 .btn-box{
-    margin: 5px;
+    margin: 0px;
+    height: 40px;
 }
 .buttons{
     border: none;
-    background-color: transparent;
+    width: fit-content;
+    height: 100%;
+    background-color: rgb(red, rgb(201, 203, 201), blue);
+    transition: box-shadow 0.3s ease;
 }
 .buttons:hover{
     color: rgb(6, 53, 206);
 }
 .buttons:active{
 }
-.buttons:focus{
-    border-bottom: 1px solid;
-}
+.buttons:focus {  
+    outline: none; /* Remove default outline */  
+    box-shadow: 0 0 0 2px rgba(81, 104, 120, 0.5); /* Blue shadow for focus */  
+}  
 .log-content{
     background-color: aliceblue;
     font-family: 'Courier New', monospace;

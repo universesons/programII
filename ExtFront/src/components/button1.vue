@@ -1,6 +1,15 @@
 <script setup>
 
 import { ref } from 'vue';
+const props = defineProps({
+    iconClass:{
+        type:String
+    },
+    buttontext:{
+        type:String,
+        required:true
+    }
+});
     const btnStyle = ref({
         backgroundColor:'rgb(220,220,220)'
     });
@@ -13,7 +22,7 @@ import { ref } from 'vue';
 
 </script>
 <template>
-    <button @mouseover="handleMouseOver" @mouseleave="handleMouseLeave" :style="btnStyle"><i class="bi bi-caret-right-fill"></i>运行</button>
+    <button @mouseover="handleMouseOver" @mouseleave="handleMouseLeave" :style="btnStyle"><i :class="iconClass" style="margin-right: 5px;"></i>{{buttontext}}</button>
 </template>
 
 <style scoped>
@@ -23,8 +32,10 @@ button {
   border: none;  
   cursor: pointer;  
   border-radius: 5%;
+  transition: background-color 0.3s ease;
 }  
 .bi{
     font-size: larger;
+    margin-left: -5px;
 }
 </style>

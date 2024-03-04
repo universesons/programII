@@ -2,6 +2,7 @@
   import Button1 from "../../components/button1.vue";
   import codeLog from "../../components/codeLog.vue";
   import codeEditor from "../../components/codeEditor.vue";
+  import menu from "../../components/codemenu.vue";
   export default {
     data(){
       return{
@@ -10,7 +11,8 @@
     components:{
       'button-1':Button1,
       'code-log':codeLog,
-      'code-editor':codeEditor
+      'code-editor':codeEditor,
+      'codemenu':menu
     }
   }
 </script>
@@ -27,7 +29,7 @@
       </div>
       <div class="editor-section">
         <div class="language-tabs">
-          <button class="tab">C++</button>
+          <codemenu />
           <!-- More tabs... -->
         </div>
         <!-- <textarea class="code-editor">
@@ -36,11 +38,10 @@
         <code-editor></code-editor>
         <div class="log">
           <code-log></code-log>
-          </div>
+        </div>
         <div class="editor-footer">
-          <button-1 class="run-btn">运行代码</button-1>
-          <!-- <el-button type="primary" icon="el-icon-edit"></el-button> -->
-          <button class="submit-btn">提交</button>
+          <button-1 iconClass="bi bi-caret-right-fill" buttontext="运行"/>         
+          <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
 
         </div>
       </div>

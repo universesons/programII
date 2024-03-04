@@ -4,8 +4,9 @@
     :options="cmOptions"
     border
     placeholder="test placeholder"
-    :height="400"
+    :height="350"
     @change="change"
+    style="z-index: 1;"
   />
 </template>
 
@@ -16,28 +17,30 @@ import Codemirror from "codemirror-editor-vue3";
 import "codemirror/addon/display/placeholder.js";
 
 // language
-import "codemirror/mode/javascript/javascript.js";
+import "codemirror/mode/clike/clike.js";
 // placeholder
 import "codemirror/addon/display/placeholder.js";
 // theme
-import "codemirror/theme/dracula.css";
+import "codemirror/theme/base16-light.css";
 
 import { ref } from "vue";
 export default {
   components: { Codemirror },
   setup() {
     const code = ref(`
-var i = 0;
-for (; i < 9; i++) {
-  console.log(i);
-  // more statements
+    // hello_world.cpp  
+#include <iostream> // 包含输入输出流头文件  
+  
+int main() { // 定义主函数  
+    std::cout << "Hello, World!" << std::endl; // 输出 "Hello, World!" 到控制台  
+    return 0; // 返回 0 表示程序正常结束  
 }`);
 
     return {
       code,
       cmOptions: {
-        mode: "text/javascript", // Language mode
-        theme: "dracula", // Theme
+        mode: "text/x-c++src", // Language mode
+        theme: "base16-light", // Theme
       },
     };
   },
