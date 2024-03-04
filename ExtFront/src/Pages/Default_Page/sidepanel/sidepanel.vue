@@ -33,6 +33,7 @@ data(){
       to_second:0
     },
     qId:0,
+    nextPosition:-10000
   }
 },
 methods: {
@@ -61,7 +62,7 @@ methods: {
   //     })
   //     .catch(error=>console.error(error))
   // },
-  //是否是标记过的页面
+  //是否是标记过的页面，返回标记过的题目数量
   isMarkedPages(){
     isMarkedUrl(this.currentUrl).then(data=>{
       this.qNum = data.qNum
@@ -179,21 +180,23 @@ methods: {
     console.log("url:",this.currentUrl)
     await this.isMarkedPages_async()
     console.log("mark:",this.qNum)
-    await this.getPreQuestionsByUrl_async()
-    console.log("question:",this.qList)
-    let i = 0
-    for(i = 0;i<this.qNum;i++){
-      this.positionList_scroll.push(this.qList["questions"][i]["position"])
-      this.qTypeList.push(this.qList["questions"][i]["qtype"])
-      this.qStemList.push(this.qList["questions"][i]["qstem"])
-      this.qAnsList.push(this.qList["questions"][i]["answer"])
-      this.qAnalysisList.push(this.qList["questions"][i]["analysis"])
+    if (this.qNum>0){
+      await this.getPreQuestionsByUrl_async()
+      console.log("qList:",this.qList)
+      let positionList = []
+      // 如果qNum不对的话会导致数组越界
+      for(let i = 0;i < this.qNum;i++)
+      {
+        positionList.push(this.qList["questions"][i]['position'])
+      }
+      localStorage.setItem('qLists', JSON.stringify({'qLists': positionList}))
+      this.nextPosition = positionList[0]
+      console.log("nextPosition:",this.nextPosition)
     }
   },
     //这个貌似没用，因为监听页面滚动条是contentscript的功能，应该只是测试用的
   moniterLearningProgress(){
     let scrollTop = document.documentElement.scrollTop || document.body.scrollTop
-    // console.log("滚动距离" + scrollTop)
     alert("滚动距离" + scrollTop)
   },
   //弹出chrome自带的通知
@@ -270,8 +273,6 @@ methods: {
   calculateToSeconds(h,m,s){
     return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
   },
-
-
 },
 computed:{
   sideBarWidth(){
@@ -288,34 +289,16 @@ mounted() {
           this.videoTime = request.currentTime;
       }
   })
-
+  this.popProblem()
   chrome.runtime.onMessage.addListener((request,sender,sendRequest)=>{
     if(request.scrollPosition){
       this.scrollPostion=parseInt(request.scrollPosition)
-      if(this.qNum>0){
-        if(this.scrollPostion == this.positionList_scroll[this.qId]){
-          console.log("测的是",this.qId,this.positionList_scroll[this.qId])
-          this.popNotification("测试")
-          //跳转之后导致页面被销毁，需要保证组件存活
-          switch(this.qTypeList[this.qId]){
-            case(0):
-            this.gotoPage('../../../../HTML/subHTML/QuestionChoice.html')
-              break
-            case(1):
-            this.gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')
-              break
-            case(2):
-            this.gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')
-              break
-            case(3):
-            this.gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')
-              break
-            default:
-              console.log("错误")
-              break
-          }
-          this.qId++
-        }
+      if(this.scrollPosition === this.nextPosition){
+        console.log("??????")
+        this.popNotification()
+        let positionList = localStorage.getItem('qLists')
+        localStorage.removeItem('qLists')
+        console.log(positionList)
       }
     }
   })
@@ -326,6 +309,17 @@ mounted() {
   })
 
 },
+// watch:{
+//   scrollPosition(){
+//     if(this.scrollPosition === this.nextPosition){
+//       console.log("??????")
+//       this.popNotification()
+//       let positionList = localStorage.getItem('qLists')
+//       localStorage.removeItem('qLists')
+//       console.log(positionList)
+//     }
+//   }
+// },
 beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent)
   },
@@ -336,7 +330,6 @@ updated(){
     })
   }
 }
-
 
 </script>
 
