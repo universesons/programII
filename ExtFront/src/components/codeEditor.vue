@@ -16,7 +16,7 @@ import Codemirror from "codemirror-editor-vue3";
 import "codemirror/addon/display/placeholder.js";
 
 // language
-import "codemirror/mode/javascript/javascript.js";
+import "codemirror/mode/python/python.js"; // Import Python mode
 // placeholder
 import "codemirror/addon/display/placeholder.js";
 // theme
@@ -27,19 +27,33 @@ export default {
   components: { Codemirror },
   setup() {
     const code = ref(`
-var i = 0;
-for (; i < 9; i++) {
-  console.log(i);
-  // more statements
-}`);
+# 请在如下部分完成你的python代码
+for i in range(9):
+  print(i)
+  
+`);
 
     return {
       code,
       cmOptions: {
-        mode: "text/javascript", // Language mode
+        mode: "python", // Change mode to Python
         theme: "dracula", // Theme
       },
     };
   },
 };
 </script>
+
+<style scoped>
+:deep(.CodeMirror) {
+  font-size: larger;
+}
+
+:deep(.CodeMirror-linenumber) {
+  color: #888;
+}
+:deep(.CodeMirror .CodeMirror-scroll) {
+  background-color: #ffffff;
+}
+
+</style>
