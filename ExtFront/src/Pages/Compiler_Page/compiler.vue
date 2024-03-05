@@ -1,4 +1,5 @@
 <script>
+  import * as apis from '../../api/api.js'
   import Button1 from "../../components/button1.vue";
   import codeLog from "../../components/codeLog.vue";
   import codeEditor from "../../components/codeEditor.vue";
@@ -6,6 +7,11 @@
   export default {
     data(){
       return{
+        qId:-1,
+        receivedObject:{},
+        questionStem:'',
+        questionAnswer:'',
+        questionAnalysis:'',
       }
     },
     components:{
@@ -13,6 +19,23 @@
       'code-log':codeLog,
       'code-editor':codeEditor,
       'codemenu':menu
+    },
+    methods:{
+      ReceiveQuestion(QuestionId){
+        apis.getTextMessage(QuestionId).then(data=>{
+          this.receivedObject = data
+          this.questionStem = this.receivedObject.stem
+          this.questionAnswer = this.receivedObject.answer
+          this.questionAnalysis = this.receivedObject.analysis
+        })
+    },
+    },
+    mounted(){
+      let param = JSON.parse(localStorage.getItem('contentId')).contentId
+      this.qId = param['id']
+      if(this.qId != -1){
+        this.ReceiveQuestion(this.qId)
+      }
     }
   }
 </script>
@@ -22,6 +45,7 @@
         <h1 class="problem-title">问题标题</h1>
         <div class="problem-description">
           <div>问题描述</div>
+          <div>{{ questionStem }}</div>
           <div>示例</div>
         </div>
         <div class="problem-footer">

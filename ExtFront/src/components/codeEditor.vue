@@ -18,6 +18,7 @@ import "codemirror/addon/display/placeholder.js";
 
 // language
 import "codemirror/mode/clike/clike.js";
+import "codemirror/mode/python/python.js"; // Import Python mode
 // placeholder
 import "codemirror/addon/display/placeholder.js";
 // theme
@@ -36,6 +37,7 @@ int main() { // 定义主函数
     return 0; // 返回 0 表示程序正常结束  
 }`);
 
+
     return {
       code,
       cmOptions: {
@@ -46,3 +48,17 @@ int main() { // 定义主函数
   },
 };
 </script>
+
+<style scoped>
+:deep(.CodeMirror) {
+  font-size: larger;
+}
+
+:deep(.CodeMirror-linenumber) {
+  color: #888;
+}
+:deep(.CodeMirror .CodeMirror-scroll) {
+  background-color: #ffffff;
+}
+
+</style>
