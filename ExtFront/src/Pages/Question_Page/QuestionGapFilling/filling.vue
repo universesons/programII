@@ -1,33 +1,3 @@
-<template>
-  <div class="container">
-    <div class="header">
-      <div class="return">
-        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
-          <i class="bi bi-arrow-left"></i>
-        </button>
-      </div>
-    </div>
-    <!-- {{ questionStem }} -->
-    <!-- {{ items }} -->
-    <div class="stem" >
-      <!-- <component v-for="(item, index) in items" :key="index" :is="item.component" :value="item.value" @input="updateValue(index, $event.target.value)" /> -->
-      <div v-html="markdown.render(questionStem)"></div>
-    </div>
-    <div class="answer" v-if="isShowAnswer">
-      <div v-html="markdown.render(questionAnswer)"></div>
-    </div>
-    <div class="analysis" v-if="isShowAnswer">
-      <div v-html="markdown.render(questionAnalysis)"></div>
-    </div>
-    <div class="button-container">
-      <button class="button" @click="showAnswer">答案</button>
-      <button class="button">复制</button>
-      <button class="button">跳过</button>
-      <button class="button" @click="testttt">测试</button>
-    </div>
-  </div>
-</template>
-
 <script>
 import * as apis from '../../../api/api.js'
 
@@ -115,11 +85,53 @@ export default {
   },
 };
 </script>
-
+<template>
+  <div class="container">
+    <div class="header">
+      <div class="return">
+        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left-short"></i>
+        </button>
+      </div>
+    </div>
+    <div class="stem-box" >
+      <div class="stem"></div>
+      
+    </div>
+    <div class="answer-box" v-if="isShowAnswer===true">
+      <div class="answer"></div>
+    </div>
+    <div class="analysis-box" v-if="isShowAnswer===true">
+      <div class="analysis"></div>
+    </div>
+    <div class="footer">
+      <div class="small-btn-box">
+        <button class="small-btn"></button>
+      </div>
+      <div class="small-btn-box">
+        <button class="small-btn" @click="showAnswer">查看答案</button>
+      </div>
+      <div class="big-btn-box">
+        <button class="big-btn"></button>
+      </div>
+    </div>
+  </div>
+</template>
 <style scoped>
+
+.container {
+  position: relative;
+  height: 97vh;
+  display: flex;
+  flex-direction: column;
+  /* padding-bottom: 100px;  */
+  border: 1px solid;
+}
+
 .header{
   height: 25px;
-
+  width: 100%;
+  /* border: 1px solid; */
 }
 .return{
     margin-top: 5px;
@@ -143,62 +155,82 @@ export default {
 .bi-arrow-left{
   font-size: 25px;
 }
-.stem {
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  /* overflow-y: auto;  */
-  height: auto; 
-  border: 1px solid ;
+.stem-box{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* border: 1px solid; */
+  width: 100%;
+  height: 50%;
+  flex: 1;
+}
+.stem{
+  border: 1px solid;
+  margin-left: auto;
+  margin-right: auto;
+  width: 90%;
+  height: 95%;
+  border-radius: 20px;
+}
+
+.answer-box{
+  /* border: 1px solid; */
+  width: 100%;
+  height: 10%;
+  
 }
 .answer{
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  border: 1px solid ;
+  margin-bottom: 5px;
+  border: 1px solid;
+  width: 90%;
+  height: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
+}
+.analysis-box{
+  /* border: 1px solid; */
+  width: 100%;
+  height: 20%;
 }
 .analysis{
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  border: 1px solid ;
+  margin-bottom: 5px;
+  border: 1px solid;
+  width: 90%;
+  height: 97%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
 }
-.centered {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  font-size: 30px;
-}
-.button-container {
-  position: fixed;
-  bottom: 0; 
-  width: 100%; 
+.footer{
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #f2f2f2; 
+  border-top: 1px solid;
+  width: 100%;
+  height: 10%;
 }
-
-.button {
-  padding: 10px 20px;
-  background-color: #3498db;
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  text-align: center; 
-  text-decoration: none; 
-  font-size: 16px; 
-  line-height: 1; 
-  letter-spacing: 2px; 
-  border-radius: 5px; 
-  transition: all 0.3s ease-in-out; 
+.small-btn{
+  height: 100%;
+  width: 100%;
 }
-
-.button:hover {
-  transform: scale(1.05); 
-  background-color: #2c81bf;
+.small-btn-box{
+  height: 60%;
+  width: 20%;
+  border: 1px solid;
+  margin: 12px;
+  margin-left: 10px;
+}
+.big-btn{
+  height: 100%;
+  width: 100%;
+}
+.big-btn-box{
+  position: absolute;
+  margin: 12px;
+  height: 60%;
+  width: 40%;
+  border: 1px solid;
+  margin-left: 10px;
+  right: 0;
 }
 </style>

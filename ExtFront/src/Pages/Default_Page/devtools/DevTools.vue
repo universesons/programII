@@ -12,7 +12,7 @@ const link = ref('https://github.com/guocaoyi/create-chrome-ext')
   </main>
 </template>
 
-<style>
+<style scoped>
 :root {
   font-family:
     system-ui,

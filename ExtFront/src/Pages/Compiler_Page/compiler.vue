@@ -62,7 +62,6 @@
         <div class="editor-footer">
           <button-1 iconClass="bi bi-caret-right-fill" buttontext="运行"/>         
           <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
-
         </div>
         <code-editor></code-editor>
         <div class="log">

@@ -27,7 +27,7 @@ onMounted(() => {
   </main>
 </template>
 
-<style>
+<style scoped>
 :root {
   font-family:
     system-ui,

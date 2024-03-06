@@ -1,38 +1,4 @@
-<template>
-  <div id="app">
-    <div class="header">
-      <div class="return">
-        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
-          <i class="bi bi-arrow-left"></i>
-        </button>
-      </div>
-    </div>
-    <div id="main-content">
-      <div class="stem" >
-        <div v-html="markdown.render(questionStem)"></div>
-      </div>
-      <div class="answer" v-if="isShowAnswer">
-        <div v-html="markdown.render(questionAnswer)"></div>
-      </div>
-      <div class="analysis" v-if="isShowAnswer">
-        <div v-html="markdown.render(questionAnalysis)"></div>
-      </div>
-    </div>
-    <div id="reply-area">
-      <div id="reply-header">
-        <h2>&nbsp;回答</h2>
-        <div>
-          <button class="reply-button" @click="showAnswer">不会</button>
-          <button class="reply-button">跳过</button>
-          <button class="reply-button">提交</button>
-        </div>
-      </div>
-      <div id="reply-body">
-        <textarea v-model="reply" placeholder="请输入你的回答..."></textarea>
-      </div>
-    </div>
-  </div>
-</template>
+
 
 <script>
 import * as apis from '../../../api/api.js'
@@ -121,62 +87,55 @@ export default {
   },
 }
 </script>
+<template>
+  <div class="container">
+    <div class="header">
+      <div class="return">
+        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left-short"></i>
+        </button>
+      </div>
+    </div>
+    <div class="stem-box" >
+      <div class="stem"></div>
+    </div>
+    <div class="reply-box">
+      <div class="reply"></div>
+    </div>
+    <div class="answer-box" v-if="isShowAnswer===true">
+      <div class="answer"></div>
+    </div>
+    <div class="analysis-box" v-if="isShowAnswer===true">
+      <div class="analysis"></div>
+    </div>
+    <div class="footer">
+      <div class="small-btn-box">
+        <button class="small-btn"></button>
+      </div>
+      <div class="small-btn-box">
+        <button class="small-btn" @click="showAnswer">查看答案</button>
+      </div>
+      <div class="big-btn-box">
+        <button class="big-btn"></button>
+      </div>
+    </div>
+  </div>
+</template>
+<style scoped>
 
-<style>
-#app {
+.container {
+  position: relative;
+  height: 97vh;
   display: flex;
   flex-direction: column;
-  height: 100vh;
-}
-#main-content {
-  flex: 1;
-  overflow-y: auto;
-}
-#reply-area {
-  position: fixed;
-  bottom: 5px;
-  left: 0;
-  width: 100%;
-  height: 30%;
-  background-color: #f2f2f2;
-}
-#reply-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 5px;
-  border-bottom: 1px solid #ccc;
+  /* padding-bottom: 100px;  */
+  border: 1px solid;
 }
 
-#reply-body {
-  padding: 10px;
-  height: calc(100% - 50px);
-  display: flex;
-  flex-direction: column;
-}
 .header{
   height: 25px;
-
-}
-.stem {
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  /* overflow-y: auto;  */
-  height: auto; 
-  border: 1px solid ;
-}
-.answer{
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  border: 1px solid ;
-}
-.analysis{
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  border: 1px solid ;
+  width: 100%;
+  /* border: 1px solid; */
 }
 .return{
     margin-top: 5px;
@@ -200,17 +159,93 @@ export default {
 .bi-arrow-left{
   font-size: 25px;
 }
-textarea {
+.stem-box{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* border: 1px solid; */
   width: 100%;
+  height: 50%;
+  flex: 1;
+}
+.stem{
+  border: 1px solid;
+  margin-left: auto;
+  margin-right: auto;
+  width: 90%;
+  height: 95%;
+  border-radius: 20px;
+}
+.reply-box{
+  overflow-y: auto;
+  position: relative;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border: 1px solid;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
+  width: 90%;
+  flex: 1;
+}
+.answer-box{
+  /* border: 1px solid; */
+  width: 100%;
+  height: 10%;
+  
+}
+.answer{
+  margin-bottom: 5px;
+  border: 1px solid;
+  width: 90%;
   height: 90%;
-  bottom: 10px;
-  /* flex:1; */
-  padding: 10px;
-  font-size: 16px;
-  border: none;
-  border-radius: 5px;
-  resize: none;
-  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
+}
+.analysis-box{
+  /* border: 1px solid; */
+  width: 100%;
+  height: 20%;
+}
+.analysis{
+  margin-bottom: 5px;
+  border: 1px solid;
+  width: 90%;
+  height: 97%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
+}
+.footer{
+  position: relative;
+  display: flex;
+  border-top: 1px solid;
+  width: 100%;
+  height: 10%;
+}
+.small-btn{
+  height: 100%;
+  width: 100%;
+}
+.small-btn-box{
+  height: 60%;
+  width: 20%;
+  border: 1px solid;
+  margin: 12px;
+  margin-left: 10px;
+}
+.big-btn{
+  height: 100%;
+  width: 100%;
+}
+.big-btn-box{
+  position: absolute;
+  margin: 12px;
+  height: 60%;
+  width: 40%;
+  border: 1px solid;
+  margin-left: 10px;
+  right: 0;
 }
 </style>
-  
