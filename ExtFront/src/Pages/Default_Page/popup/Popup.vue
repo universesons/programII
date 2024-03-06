@@ -36,7 +36,7 @@ watch(count, (newCount) => {
   </main>
 </template>
 
-<style>
+<style scoped>
 :root {
   font-family:
     system-ui,

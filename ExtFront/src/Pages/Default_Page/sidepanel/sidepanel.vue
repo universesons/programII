@@ -33,7 +33,7 @@ data(){
       to_second:0
     },
     qId:0,
-    nextPosition:-10000
+    nextPosition:-10000,
   }
 },
 methods: {
@@ -334,327 +334,250 @@ updated(){
 </script>
 
 <template>
-  <div class="panel">
-    <div class="header">
-      <div class="side-btn-box">
-        <button class="side-btn" @click="shiftSidebarStatus"><i class="bi bi-list"></i></button> 
+  <div class="container">
+    <div class="panel">
+      <div class="display-region">
+        <div class="logo">
+        
+        </div>
       </div>
-          <div class="sidebar" :style="{width:sideBarWidth}">
-            <a href="javascript:void(0)" class="closebtn" @click="shiftSidebarStatus">×</a>
-            <a href="../../../../HTML/subHTML/InstructionPage.html">chat</a>
-            <a href="../../../../HTML/subHTML/HistoryPage.html">history</a>
-            <a href="../../../../HTML/subHTML/PreInstall.html">preInstall</a>
-            <a href="#">test</a>
+      <div class="function-region">
+        <div class="btn-box">
+          <div class="model-selection-btn-box"></div>
+          <div class="other-btn-box"><i class="bi bi-file-earmark-arrow-up"></i></div>
+          <div class="other-btn-box"></div>
+          <div class="other-btn-box"></div>
+          <div class="other-btn-box"><i class="bi bi-stopwatch"></i></div>
+          <div class="other-btn-box"><i class="bi bi-hourglass-split"></i></div>
+        </div>
+        <div class="input">
+          <div class="content-box" >
+            <input type="text" class="input-content" v-model="content" placeholder="请选取范围...">
           </div>
-      <h1 class="title">{{ receivedData }}</h1>
-      <h2>{{ contentId }}</h2>
-      test :{{ qId }}
-    </div>
-    <div>
-      <input type="file" @change="uploadFile">
-    </div>
-    <div v-if="read_mode == true" class="content-box" :contenteditable="isEditable" @input="updateInnerContent" >
-      {{ content }}
-      <!-- qList:{{  }} -->
-      <!-- <div class="pasteImage-box" @paste="pasteImg" v-html="img"></div> -->
-    </div>
-    <div v-if="read_mode == false" class="time-selector-box">
-      <div class="time-selector">
-        <!-- <input type="number" id="time-box" min="0" max="23" :value="startTime.hour" >  -->
-        <input type="number" id="time-box" min="0" max="23" v-model="startTime.hour" >
-        <label for="start-hour">时</label>
-        <input type="number" id="time-box" min="0" max="59" v-model="startTime.minute"> 
-        <label for="start-minute">分</label>
-        <input type="number" id="time-box" min="0" max="59" v-model="startTime.second">
-        <label for="start-second">秒</label>
+          <div class="input-inner-btn-box">
+            <button class="input-inner-button"><i class="bi bi-send"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="url-box">
 
-    </div>
-    <div class="time-selector">
-        <input type="number" id="time-box" min="0" max="23" v-model="endTime.hour"> 
-        <label for="end-hour">时</label>
-        <input type="number" id="time-box" min="0" max="59" v-model="endTime.minute"> 
-        <label for="end-minute">分</label>
-        <input type="number" id="time-box" min="0" max="59" v-model="endTime.second">
-        <label for="end-second">秒</label>
+        </div>
       </div>
     </div>
-    <div class="function-box">
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="getUrl"><i class="bi bi-link-45deg"></i></button>
-        </div>
-        <div class="function-discription">url</div>
+    <div class="sidebar">
+      <div class="big-btn-box" id="btn-1">
+        <button class="big-btn"><i class="bi bi-lightbulb-fill"></i></button>
       </div>
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="popNotification"><i class="bi bi-bell"></i></button>
-        </div>
-        <div class="function-discription">notify</div>
+      <div class="small-btn-box"><button class="small-btn">选择</button></div>
+      <div class="small-btn-box"><button class="small-btn">填空</button></div>
+      <div class="small-btn-box"><button class="small-btn">简答</button></div>
+      <div class="small-btn-box"><button class="small-btn">编程</button></div>
+      <div class="big-btn-box" >
+        <button class="big-btn"><i class="bi bi-chat-left-text"></i></button>
       </div>
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')"><i class="bi bi-box-arrow-in-right"></i></button>
-        </div>
-        <div class="function-discription">login</div>
+      <div class="big-btn-box" >
+        <button class="big-btn"></button>
       </div>
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="shiftReadMode"><i class="bi bi-box-arrow-in-up"></i></button>
-        </div>
-        <div class="function-discription">shift</div>
-      </div>
-    </div>
-    <div class="function-box">
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="pauseVideo"><i class="bi bi-clock"></i></button>
-        </div>
-        <div class="function-discription">{{videoTime}}</div>
-      </div>
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="getUrl"><i class="bi bi-hourglass-split"></i></button>
-        </div>
-        <div class="function-discription">{{ scrollPostion }}</div>
-      </div>
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="popProblem"><i class="bi bi-link-45deg"></i></button>
-        </div>
-        <div class="function-discription">qList</div>
-      </div>
-      <div class="combination">
-        <div class="function-btn-box">
-          <button class="function-btn" @click="isMarkedPages"><i class="bi bi-link-45deg"></i></button>
-        </div>
-        <div class="function-discription">{{ qNum }}</div>
-      </div>
-    </div>
+      <div class="frameless-btn-box" id="frameless-btn-1"><button class="frameless-btn"><i class="bi bi-clock"></i></button></div>
+      <div class="frameless-btn-box"><button class="frameless-btn"><i class="bi bi-door-open"></i></button></div>
+      <div class="frameless-btn-box"><button class="frameless-btn"><i class="bi bi-gear"></i></button></div>
 
-    <div class="affirm">
-      <button class="affirm-btn" @click="shiftEditStatus">
-        确认
-      </button>
-    </div>
-    <div class="footer">
-      <div class="btn-box">
-        <button class="box-btn" @click="generateChoiceQuestion">选择</button>
-        <button class="box-btn" @click="generateGapFillingQuestion">填空</button>
-        <button class="box-btn" @click="generateShortAnswerQuestion">简答</button>
-        <button class="box-btn" @click="generateProgrammingQuestion">编程</button>
-      </div>
-      <p>当前浏览页面：{{ currentUrl }}</p>
     </div>
   </div>
 </template>
 
 <style scoped>
-.panel {
-  padding: 20px;
-  background-color: #f5f5f5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 89vh;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  
-}
-
-.header{
-  display: flex; 
-  justify-content: flex-start; 
-  align-items: center; 
-  margin-left: -20px;
-  margin-top: -20px;
-  margin-right :-20px ;
-  /* border: 1px solid; */
-}
-.side-btn-box{
-  /* border: 1px solid; */
-  margin-top: -20px;
-  margin-left: 10px;
-}
-.side-btn{
-  background-color: transparent;
-  transition: color 0.3s ease;
-  border: none;
-  font-size: 20px;
-  color: gray;
-}
-.side-btn:hover{
-  cursor: pointer;
-  /* transform: scale(1.2); */
-  color: #f1f1f1;
-
-}
-.sidebar {
-  height: 100%;
-  width: 0;
-  position: fixed;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  background-color: #ffffff;
-  overflow-x: hidden;
-  transition: 0.5s;
-  padding-top: 60px;
-}
-
-.sidebar a {
-  padding: 8px 8px 8px 32px;
-  text-decoration: none;
-  font-size: 25px;
-  color: #818181;
-  display: block;
-  transition: 0.3s;
-}
-
-.sidebar a:hover {
-  color: #f1f1f1;
-}
-
-.sidebar .closebtn {
-  position: absolute;
-  top: 0;
-  right: 25px;
-  font-size: 36px;
-  margin-left: 50px;
-}
-
-
-.title {
-  text-align: center;
-  color: #333;
-  font-size: 1.5rem;
-  margin-bottom: 20px;
-  width: 60%;
-}
-
-
-.content-box {
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  padding-left: 10px;
-  padding-bottom: 200px;
-  padding-top: 10px;
-  padding-right: 10px;
-  margin-bottom: 20px;
-  background-color: #fff;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  overflow-y: auto;
-}
-.pasteImage-box{
-  border: 1px solid;
-}
-.function-btn-box{
-}
-.function-box{
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between; 
-  border-radius: 10px;
-  padding: 20px 20px 20px 20px;
-  margin-bottom: 20px;
-}
-.combination{
-  margin-top: -20px;
-  margin-bottom: -20px; 
-  height: auto;
-  padding: 0px 8px 0px 8px;
-  /* border: 1px solid rgb(154, 153, 153); */
-}
-.function-btn {
-  color: gray;
-  transition: transform 0.3s ease;
-}
-
-.function-btn:hover {
-  cursor: pointer;
-  transform: scale(1.5);
-  color: rgb(0, 17, 255);
-}
-
-.function-btn {
-  background-color: transparent;
-  border: none;
-}
-.function-discription {
-  text-align: center;
-  color: rgb(154, 153, 153);
-}
-
-.affirm{
-  border-radius: 10px;
-  padding: 0; 
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  margin-bottom :10px; ;
-}
-.affirm-btn{
-   margin: 0; 
-   width: 100%; 
-   height: 40px;
-   border-radius: 10px;
-   background-color: rgb(210, 211, 215);
-}
-
-.btn-box {  
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between; 
-  border-radius: 10px;
-  padding: 20px 20px 20px 20px;
-  margin-bottom: 0px;
-}
-.box-btn{
-  margin-top: -20px;
-   margin-bottom: -20px; 
-   width: 60px; 
-   height: 60px;
-   border-radius: 10px;
-}
-
-.footer{
+.container {
+  position: relative;   
+  height: 97vh;
   width: auto;
-  margin-bottom: -20px;
-  margin-top: 0px;
-  margin-left: -20px;
-  margin-right: -20px;
-  text-align: center;
-  color: #aaa;
-  overflow-wrap: break-word;
+  display: flex;  
+  flex-direction: row;
 }
-.logo {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 50px; 
-}
-.time-selector-box{
-  height: 35%;
-  display: flex;
-  flex-direction:column;
-  justify-content: space-between;
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-.time-selector {
-  height: 40%;
-  display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-.time-selector input[type="number"] {
-  font-size: 40px;
-  text-align: center;
-}
-.time-selector label {
-}
-#time-box{
-  height: 80%;
-  width: 20%;
-  border-radius: 10px;
-  background-color: transparent;
 
+.sidebar {
+  position: relative;
+  width: 45px;
+  height: 100%;
+  /* background-color: #e3e3e3; */
+  /* background-color: aqua; */
+  /* background-color: aliceblue; */
+  /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
+
+}
+.small-btn-box{
+  border: 1px solid;
+  height: 25px;
+  width: 40px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.small-btn{
+  height: 100%;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  font-size: 10px;
+  text-align: center;
+}
+.big-btn-box{
+  /* border: 1px solid; */
+  height: 60px;
+  margin: 5px;
+  transition: 0.3s ease; 
+  border: 1px dashed black;
+}
+.big-btn{
+  height: 100%;
+  width: 100%;
+  border: none;
+  transition: 0.3s ease; 
+  font-size: 20px;
+  background-color: transparent;
+}
+.big-btn:hover{
+  transform:scale(1.2);
+  color: blue;
+}
+.big-btn-box:active{
+  transform:scale(1.2)
+}
+.big-btn:active{
+  transform:scale(1.2)
+
+}
+.frameless-btn-box{
+  height: 50px;
+}
+#btn-1{
+  margin-top: 40px;
+}
+#frameless-btn-1{
+  margin-top: 80px;
+}
+.frameless-btn{
+  height: 100%;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  font-size: 25px;
+  transition: 0.3s ease;
+}
+.frameless-btn:hover{
+  transform:scale(1.2);
+}
+.panel {
+  position: relative;
+  height: 100%;
+  flex-grow: 1;  
+  /* border: 1px solid; */
+  /* background-color: beige; */
+}
+.display-region{
+  width: 100%;
+  height: 47%;
+  /* border: 1px solid; */
+}
+.function-region{
+  position: relative;
+  width: 100%;
+  height: 45%;
+  /* border: 1px solid; */
+
+}
+.footer {
+  position: relative;
+  width: 100%;
+  height: 6%;
+  /* background-color: aqua; */
+  /* padding: 10px; */
+}
+
+.logo{
+  height: 30px;
+  width: 30px;
+  border: 1px solid;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 20px;
+}
+.btn-box {
+  position: relative;
+  width: 100%;
+  height: 15%;
+  display: flex;
+  justify-content: flex-end; 
+}
+
+.model-selection-btn-box {
+  margin-left: 5px;
+  margin-top: 13px;
+  position: absolute;
+  left: 0;
+  background-color: azure;
+  height: 25px;
+  width: 70px;
+}
+
+.other-btn-box {
+  margin-top: 10px;
+  margin-right: 3px;
+  margin-left: 3px;
+  height: 30px;
+  width: 35px;
+  border: 1px solid;
+  order: 0;
+}
+
+
+
+.input{
+  position: relative;
+  width: 100%;
+  height: 85%;
+  border: 1px solid #666;
+  border-radius: 20px;
+
+}
+.content-box{
+  margin: auto;
+  width: 90%;
+  height: 85%;
+  /* background-color: black; */
+  /* border: 1px solid; */
+  border-radius: 20px;
+}
+.input-inner-btn-box{
+  height: 30px;
+  width: 55px;
+  float: right;
+  margin-top: 5px;
+  margin-right: 5px;
+  border: none;
+
+}
+.input-content{
+  height: 100%;
+  width: 100%;
+  border: none;
+
+}
+.input-inner-button{
+  height: 100%;
+  width: 100%;
+  border: none;
+  background-color: transparent;
+}
+.url-box{
+
+  margin-left: auto;
+  margin-right: auto;
+  /* margin-top: 20px; */
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 10px;
 }
 </style>

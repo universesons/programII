@@ -29,11 +29,11 @@ export default {
   components: { Codemirror },
   setup() {
     const code = ref(`
-    // hello_world.cpp  
+// hello_world.cpp  
 #include <iostream> // 包含输入输出流头文件  
   
 int main() { // 定义主函数  
-    std::cout << "Hello, World!" << std::endl; // 输出 "Hello, World!" 到控制台  
+    std::cout << "Hello, World!" << std::endl;
     return 0; // 返回 0 表示程序正常结束  
 }`);
 
