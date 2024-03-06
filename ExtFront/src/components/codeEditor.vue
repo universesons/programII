@@ -4,7 +4,7 @@
     :options="cmOptions"
     border
     placeholder="test placeholder"
-    :height="350"
+    :height="360"
     @change="change"
     style="z-index: 1;"
   />
@@ -35,7 +35,7 @@ export default {
 int main() { // 定义主函数  
     std::cout << "Hello, World!" << std::endl;
     return 0; // 返回 0 表示程序正常结束  
-}`);
+}//请您完成您的代码……`);
 
 
     return {

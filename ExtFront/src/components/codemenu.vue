@@ -24,10 +24,10 @@
   });
   
   const handleMouseOver=()=>{
-        btnStyle.value.backgroundColor='rgb(192,192,192)';
+        btnStyle.value.backgroundColor='rgb(210,210,210)';
     };
   const handleMouseLeave=()=>{
-        btnStyle.value.backgroundColor='rgb(220,220,220)';
+        btnStyle.value.backgroundColor='rgb(240,240,240)';
     };
 
   const toggleDropdown = () => {
@@ -42,7 +42,7 @@
     buttonText.value = 'python';
     dropdownText.value = 'C++';
   }
-    btnStyle.value.backgroundColor = 'lightgrey';
+    btnStyle.value.backgroundColor = 'rgb(240,240,240)';
     isOpen.value = false;
   };
   </script>
@@ -55,8 +55,8 @@
   font-size: 16px;  
   border: none;  
   cursor: pointer;  
-  border-radius: 5%;  
- 
+  border-radius: 10%;  
+  font-weight: 600;
   transition: background-color 0.3s ease; /* 平滑的背景色过渡 */  
 }   
 .dropdown-menu{
@@ -88,7 +88,7 @@
   border: none;  
   cursor: pointer;  
   border-radius: 5%;  
-  background-color: rgb(220,220,220);  
+  background-color: rgb(240,240,240);  
   transition: background-color 0.3s ease;
 }  
   

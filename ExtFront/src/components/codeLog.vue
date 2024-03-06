@@ -25,8 +25,8 @@ export default{
 <template>
 <div class="panel">
     <div class="btn-box">
-        <button class="buttons" @click="this.view = 'log'">输出日志</button>
-        <button class="buttons" @click="this.view = 'analysis'">日志分析</button>
+        <button class="buttons" @click="this.view = 'log'" style="font-weight: 530;"><i class="bi bi-calendar-check"></i>输出日志</button>
+        <button class="buttons" @click="this.view = 'analysis'" style="font-weight: 500;"><i class="bi bi-filetype-ai"></i>日志分析</button>
     </div>
     <div class="log-content">
         <div class="log" v-if="this.view ==='log'">
@@ -43,39 +43,55 @@ export default{
 .panel{
     /* border: 1px solid; */
     width: 100%;
-    height: 200px;
+    height: 350px;
     display: flex;
     flex-direction: column;
-    border-radius: 2px;
+    border-radius: 10px;
+    margin-top: 8px;
 }
 .btn-box{
     margin: 0px;
-    height: 40px;
+    height: 48px;
+    padding-bottom: 3px;
+    background-color: rgb(244, 250, 255);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); 
 }
 .buttons{
     border: none;
+    margin: 1px;
+    border-radius: 3px;
     width: fit-content;
     height: 100%;
-    background-color: rgb(red, rgb(201, 203, 201), blue);
+    background-color: rgb(245,245,245);
     transition: box-shadow 0.3s ease;
 }
 .buttons:hover{
     color: rgb(6, 53, 206);
+    transition: 0.2s ease;
 }
 .buttons:active{
 }
 .buttons:focus {  
     outline: none; /* Remove default outline */  
-    box-shadow: 0 0 0 2px rgba(81, 104, 120, 0.5); /* Blue shadow for focus */  
+    box-shadow: 0 0 0 1px rgba(81, 104, 120, 0.5); /* Blue shadow for focus */  
 }  
 .log-content{
-    background-color: aliceblue;
-    font-family: 'Courier New', monospace;
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); 
+    /* font-family: 'Courier New', monospace; */
+    /* margin-top: 3px; */
     padding: 10px;
     overflow-y: auto;
     height: 70%;
     bottom: 0;
     flex: 1;
+    border-radius: 5px;
+    font-size: 15px;
+}
+.bi{
+    margin-right: 4px;
+    font-size: 20px;
+    color:green;
 }
 </style>
   

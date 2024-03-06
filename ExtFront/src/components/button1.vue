@@ -11,13 +11,13 @@ const props = defineProps({
     }
 });
     const btnStyle = ref({
-        backgroundColor:'rgb(220,220,220)'
+        backgroundColor:'rgb(240,240,240)'
     });
     const handleMouseOver=()=>{
-        btnStyle.value.backgroundColor='rgb(192,192,192)';
+        btnStyle.value.backgroundColor='rgb(220,220,220)';
     };
     const handleMouseLeave=()=>{
-        btnStyle.value.backgroundColor='rgb(220,220,220)';
+        btnStyle.value.backgroundColor='rgb(240,240,240)';
     };
 
 </script>
@@ -31,11 +31,12 @@ button {
   font-size: 16px;  
   border: none;  
   cursor: pointer;  
-  border-radius: 5%;
+  border-radius: 5px;
   transition: background-color 0.3s ease;
 }  
 .bi{
     font-size: larger;
     margin-left: -5px;
+    color: #029a07;
 }
 </style>
