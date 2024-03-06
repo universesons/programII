@@ -59,15 +59,20 @@
         <!-- <textarea class="code-editor">
           // 代码编辑器
         </textarea> -->
-        <code-editor></code-editor>
-        <div class="log">
-          <code-log></code-log>
-        </div>
         <div class="editor-footer">
           <button-1 iconClass="bi bi-caret-right-fill" buttontext="运行"/>         
           <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
 
         </div>
+        <code-editor></code-editor>
+        <div class="log">
+          <code-log></code-log>
+        </div>
+        <!-- <div class="editor-footer">
+          <button-1 iconClass="bi bi-caret-right-fill" buttontext="运行"/>         
+          <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
+
+        </div> -->
       </div>
     </div>
   </template>
@@ -87,14 +92,21 @@ body, html {
   height: calc(100vh - 40px);
 }
 
-.problem-section, .editor-section {
-  width: 45%;
+.problem-section {
+  width: 46%;
   background-color: #fff;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
+.editor-section{
+  width: 46%;
+  background-color: #fdfdfd;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
 .problem-title, .language-tabs {
   font-size: 1.5rem;
   color: #333;
@@ -110,13 +122,14 @@ body, html {
 .problem-footer, .editor-footer {
   display: flex;
   justify-content: space-around;
-  margin-top: 20px;
+  margin-top: 10px;
+  background-color: rgb(250, 250,250);
 }
 
 .language-tabs {
   display: flex;
   justify-content: space-around;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
 .code-editor {
