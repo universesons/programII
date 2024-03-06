@@ -93,7 +93,7 @@ export default{
     </div>
     <div class="footer">
       <div class="small-btn-box">
-        <button class="small-btn"></button>
+        <button class="small-btn" @click="CreateNewPage('../../../../HTML/subHTML/CompilerPage.html')"></button>
       </div>
       <div class="small-btn-box">
         <button class="small-btn" @click="showAnswer">查看答案</button>

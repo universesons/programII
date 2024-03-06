@@ -53,7 +53,7 @@ export default{
     margin: 0px;
     height: 48px;
     padding-bottom: 3px;
-    background-color: rgb(244, 250, 255);
+    background-color: rgb(245, 245, 245);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); 
 }
 .buttons{
@@ -68,8 +68,6 @@ export default{
 .buttons:hover{
     color: rgb(6, 53, 206);
     transition: 0.2s ease;
-}
-.buttons:active{
 }
 .buttons:focus {  
     outline: none; /* Remove default outline */  
