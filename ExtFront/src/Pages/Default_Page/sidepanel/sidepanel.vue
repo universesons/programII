@@ -337,8 +337,8 @@ updated(){
   <div class="container">
     <div class="panel">
       <div class="display-region">
-        <div class="logo">
-        
+        <div class="logo-box">
+          <img class="logo" src="../../../assets/HIT.png" alt="">
         </div>
       </div>
       <div class="function-region">
@@ -365,14 +365,15 @@ updated(){
         </div>
       </div>
     </div>
+    <div class="placeholder-bar"></div>
     <div class="sidebar">
       <div class="big-btn-box" id="btn-1">
         <button class="big-btn"><i class="bi bi-lightbulb-fill"></i></button>
       </div>
-      <div class="small-btn-box"><button class="small-btn">选择</button></div>
-      <div class="small-btn-box"><button class="small-btn">填空</button></div>
-      <div class="small-btn-box"><button class="small-btn">简答</button></div>
-      <div class="small-btn-box"><button class="small-btn">编程</button></div>
+      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionChoice.html')">选择</button></div>
+      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')">填空</button></div>
+      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')">简答</button></div>
+      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')">编程</button></div>
       <div class="big-btn-box" >
         <button class="big-btn"><i class="bi bi-chat-left-text"></i></button>
       </div>
@@ -395,16 +396,21 @@ updated(){
   display: flex;  
   flex-direction: row;
 }
-
+.placeholder-bar{
+  width: 2px;
+  height: 100%;
+  /* border: 1px solid; */
+}
 .sidebar {
   position: relative;
   width: 45px;
   height: 100%;
   /* background-color: #e3e3e3; */
-  /* background-color: aqua; */
-  /* background-color: aliceblue; */
-  /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
 
+  /* background-color: aqua; */
+  background-color: aliceblue;
+  /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
+  /* border-left: 1px solid; */
 }
 .small-btn-box{
   border: 1px solid;
@@ -422,6 +428,7 @@ updated(){
   border: none;
   font-size: 10px;
   text-align: center;
+  /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
 }
 .big-btn-box{
   /* border: 1px solid; */
@@ -442,8 +449,12 @@ updated(){
   transform:scale(1.2);
   color: blue;
 }
+/* .big-btn-box:active{
+  transform:scale(1.2)
+} */
 .big-btn-box:active{
   transform:scale(1.2)
+
 }
 .big-btn:active{
   transform:scale(1.2)
@@ -496,13 +507,17 @@ updated(){
   /* padding: 10px; */
 }
 
-.logo{
-  height: 30px;
-  width: 30px;
-  border: 1px solid;
+.logo-box{
+  height: 80px;
+  width: 90px;
+  /* border: 1px solid; */
   margin-left: auto;
   margin-right: auto;
   margin-top: 20px;
+}
+.logo{
+  height: 100%;
+  width: 100%;
 }
 .btn-box {
   position: relative;

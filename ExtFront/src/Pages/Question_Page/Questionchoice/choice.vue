@@ -1,54 +1,4 @@
-<template>
-  <div class="container">
-    <div class="header">
-      <div class="return">
-        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
-          <i class="bi bi-arrow-left"></i>
-        </button>
-      </div>
-    </div>
-    <div class="scrollable-content">
-      <!-- {{ selectedOption }} -->
-      <div class="stem" >
-        <!-- 题目：{{ questionStem }} -->
-        <div v-html="markdown.render(questionDescription)"></div>
-      </div>
-      <div class="answer" v-if="isShowAnswer">
-        <div v-html="markdown.render(questionAnswer)"></div>
-      </div>
-      <div class="analysis" v-if="isShowAnswer">
-        <div v-html="markdown.render(questionAnalysis)"></div>
-      </div>
-      <!-- 选择题选项部分 -->
-      <div class="options">
-        <div class="option">
-          <input type="radio" id="optionA" name="option" value="A" v-model="selectedOption">
-          <label for="optionA" :class="optionAClass">A. {{ optionA }}</label>
-        </div>
-        <div class="option">
-          <input type="radio" id="optionB" name="option" value="B" v-model="selectedOption">
-          <label for="optionB" :class="optionBClass">B. {{ optionB }}</label>
-        </div>
-        <div class="option">
-          <input type="radio" id="optionC" name="option" value="C" v-model="selectedOption">
-          <label for="optionC" :class="optionCClass">C. {{ optionC }}</label>
-        </div>
-        <div class="option">
-          <input type="radio" id="optionD" name="option" value="D" v-model="selectedOption">
-          <label for="optionD" :class="optionDClass">D. {{ optionD }}</label>
-        </div>
-        <!-- <div id="num">1/10</div> -->
-      </div>
-     
-    </div>
-    <div class="button-container">
-      <button class="button" @click="showNotUnderstand">不会</button>
-      <button class="button" @click="confirmQuestion">确认</button>
-      <button class="button" @click="skipQuestion">跳过</button>
-      <button class="button" @click="testttt">测试</button>
-    </div>
-  </div>
-</template>
+
 
 <script>
 import * as apis from '../../../api/api.js'
@@ -195,71 +145,86 @@ export default {
   beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent)
   },
-  // computed: {
-  //   optionAClass: function() {
-  //       if (this.selectedOption === 'A') {
-  //           return this.questionAnswer === 'A' ? 'correct' : 'incorrect'
-  //       } else if (this.questionAnswer === 'A') {
-  //           return 'correct'
-  //       }
-  //   },
-  //   optionBClass: function() {
-  //       if (this.selectedOption === 'B') {
-  //           return this.questionAnswer === 'B' ? 'correct' : 'incorrect'
-  //       } else if (this.questionAnswer === 'B') {
-  //           return 'correct'
-  //       }
-  //   },    
-  //   optionCClass: function() {
-  //       if (this.selectedOption === 'C') {
-  //           return this.questionAnswer === 'C' ? 'correct' : 'incorrect'
-  //       } else if (this.questionAnswer === 'C') {
-  //           return 'correct'
-  //       }
-  //   },    
-  //   optionDClass: function() {
-  //       if (this.selectedOption === 'D') {
-  //           return this.questionAnswer === 'D' ? 'correct' : 'incorrect'
-  //       } else if (this.questionAnswer === 'D') {
-  //           return 'correct'
-  //       }
-  //   },
-  // },
 
 }
 
 </script>
+<template>
+  <div class="container">
+    <div class="header">
+      <div class="return">
+        <button class="return" @click="gotoPage('../../../../../sidepanel.html')">
+          <i class="bi bi-arrow-left-short"></i>
+        </button>
+      </div>
+    </div>
+    <div class="stem-box" >
+      <div class="stem"></div>
+      <div class="option-box">
+        <div class="option">
+          <div class="show-btn">A</div>
+          <div class="input-btn">
+            <input type="radio" id="optionA" name="option" value="A" v-model="selectedOption" >
+            <label for="optionA" :class="optionAClass">{{ optionA }}</label>
+          </div>
+        </div>
+        <div class="option">
+          <div class="show-btn">B</div>
+          <div class="input-btn">
+            <input type="radio" id="optionB" name="option" value="B" v-model="selectedOption" >
+            <label for="optionB" :class="optionBClass">{{ optionB }}</label>
+          </div>
+        </div>
+        <div class="option">
+          <div class="show-btn">C</div>
+          <div class="input-btn">
+            <input type="radio" id="optionC" name="option" value="C" v-model="selectedOption" >
+            <label for="optionC" :class="optionCClass">{{ optionC }}</label>
+          </div>
+        </div>
+        <div class="option">
+          <div class="show-btn">D</div>
+          <div class="input-btn">
+            <input type="radio" id="optionD" name="option" value="D" v-model="selectedOption" >
+            <label for="optionD" :class="optionDClass">{{ optionD }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="answer-box" v-if="isShowAnswer===true">
+      <div class="answer"></div>
+    </div>
+    <div class="analysis-box" v-if="isShowAnswer===true">
+      <div class="analysis"></div>
+    </div>
+    <div class="footer">
+      <div class="small-btn-box">
+        <button class="small-btn"></button>
+      </div>
+      <div class="small-btn-box">
+        <button class="small-btn" @click="showAnswer">查看答案</button>
+      </div>
+      <div class="big-btn-box">
+        <button class="big-btn"></button>
+      </div>
+    </div>
+  </div>
+</template>
 <style scoped>
 
 .container {
   position: relative;
-  height: 100vh;
-  padding-bottom: 100px; 
+  height: 97vh;
+  display: flex;
+  flex-direction: column;
+  /* padding-bottom: 100px;  */
+  border: 1px solid;
 }
 
-.stem {
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  /* overflow-y: auto;  */
-  height: auto; 
-  border: 1px solid ;
-}
-.answer{
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  border: 1px solid ;
-}
-.analysis{
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #fff;
-  border: 1px solid ;
-}
 .header{
   height: 25px;
-
+  width: 100%;
+  /* border: 1px solid; */
 }
 .return{
     margin-top: 5px;
@@ -283,104 +248,120 @@ export default {
 .bi-arrow-left{
   font-size: 25px;
 }
-.button-container {
-  left: 0;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
+.stem-box{
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #f2f2f2;
+  flex-direction: column;
+  /* border: 1px solid; */
+  width: 100%;
+  height: 50%;
+  flex: 1;
 }
-
-.button {
-  padding: 10px 20px;
-  background-color: #3498db;
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  text-align: center;
-  text-decoration: none;
-  font-size: 16px;
-  line-height: 1;
-  letter-spacing: 2px;
-  border-radius: 5px;
-  transition: all 0.3s ease-in-out;
+.stem{
+  border: 1px solid;
+  margin-left: auto;
+  margin-right: auto;
+  width: 90%;
+  height: 60%;
+  border-radius: 20px;
 }
-
-.button:hover {
-  transform: scale(1.05);
-  background-color: #2c81bf;
-}
-
-.scrollable-content {
-  height: calc(100% - 100px);
+.option-box{
   overflow-y: auto;
-  padding-bottom: 120px;
+  position: relative;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  border: 1px solid;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
+  width: 90%;
+  flex: 1;
+  /* background-color: #000000; */
 }
-
-.options {
-  position: fixed;
-  bottom: 55px;
-  left: 0;
-  right: 0;
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: #f2f2f2;
-  z-index: 1;
+.option{
+  height: 40px;
+  width: 90%;
+  border: 1px solid;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 8px;
+  border-radius: 10px;
 }
-
-#num{
-  font-size: larger;
-  text-align: center;
+.show-btn{
+  margin-left: 5px;
+  margin-bottom: -40px;
+  margin-right: 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid;
+  border-radius: 10px;
 }
-
-.option:hover {
-  transform: scale(1.05);
-  color:#2c81bf;
+.input-btn{
+ margin-left: 50px; 
 }
-
-.option {
-  margin-bottom: 10px;
-  
-}
-
 input[type="radio"] {
-  display: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+.answer-box{
+  /* border: 1px solid; */
+  width: 100%;
+  height: 10%;
   
 }
-
-label {
-  display: block;
-  padding: 10px;
-  border: 1px dashed;
-  border-color: rgb(1, 30, 62);
-  border-radius: 5px;
-  cursor: pointer;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+.answer{
+  margin-bottom: 5px;
+  border: 1px solid;
+  width: 90%;
+  height: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
 }
-
-input[type="radio"]:checked + label:not(.correct):not(.incorrect) {
-  background-color: #3498db;
-  color: #fff;
+.analysis-box{
+  /* border: 1px solid; */
+  width: 100%;
+  height: 20%;
 }
-
-input[type="radio"]:checked + label.correct {
-  background-color: rgb(27, 224, 27) !important; 
-  color: #fff !important; 
+.analysis{
+  margin-bottom: 5px;
+  border: 1px solid;
+  width: 90%;
+  height: 97%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 20px;
 }
-
-input[type="radio"]:checked + label.incorrect {
-  background-color: #f00 !important; 
-  color: #fff !important; 
+.footer{
+  position: relative;
+  display: flex;
+  border-top: 1px solid;
+  width: 100%;
+  height: 10%;
 }
-
-input[type="radio"]:not(:checked) + label {
-  background-color: #fff !important; 
-  color: #000 !important; 
+.small-btn{
+  height: 100%;
+  width: 100%;
 }
-
-
+.small-btn-box{
+  height: 60%;
+  width: 20%;
+  border: 1px solid;
+  margin: 12px;
+  margin-left: 10px;
+}
+.big-btn{
+  height: 100%;
+  width: 100%;
+}
+.big-btn-box{
+  position: absolute;
+  margin: 12px;
+  height: 60%;
+  width: 40%;
+  border: 1px solid;
+  margin-left: 10px;
+  right: 0;
+}
 </style>
