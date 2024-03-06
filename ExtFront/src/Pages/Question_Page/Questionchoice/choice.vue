@@ -252,7 +252,7 @@ export default {
   position: relative;
   display: flex;
   flex-direction: column;
-  /* border: 1px solid; */
+  border: 1px solid;
   width: 100%;
   height: 50%;
   flex: 1;

@@ -34,7 +34,7 @@ data(){
     },
     qId:0,
     nextPosition:-10000,
-    showMode:"chat",//页面内路由使用，分question,chat和preinstall
+    showMode:"question",//页面内路由使用，分question,chat和preinstall
   }
 },
 methods: {
@@ -274,6 +274,9 @@ methods: {
   calculateToSeconds(h,m,s){
     return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
   },
+  toggleBigBtnStyle(){
+    this.bigBtnStyle = !this.bigBtnStyle
+  }
 },
 computed:{
   sideBarWidth(){
@@ -360,16 +363,32 @@ updated(){
       </div>
       <div class="function-region">
         <div class="btn-box">
-          <div class="model-selection-btn-box"></div>
-          <div class="other-btn-box"><i class="bi bi-file-earmark-arrow-up"></i></div>
-          <div class="other-btn-box"></div>
-          <div class="other-btn-box"></div>
-          <div class="other-btn-box"><i class="bi bi-stopwatch"></i></div>
-          <div class="other-btn-box"><i class="bi bi-hourglass-split"></i></div>
+          
+          <div class="model-selection-btn-box"> 模型选择</div>
+          <div class="btn-combination" title="上传文件">
+            <div class="other-btn-box"><i class="bi bi-file-earmark-arrow-up"></i></div>
+            <!-- <div class="other-btn-description">上传</div> -->
+          </div>
+          <div class="btn-combination" title="切换模式">
+            <div class="other-btn-box"><i class="bi bi-shift"></i></div>
+            <!-- <div class="other-btn-description">切换</div> -->
+          </div>
+          <!-- <div class="btn-combination">
+            <div class="other-btn-box"><i class="bi bi-link-45deg"></i></div>
+            <div class="other-btn-description">链接</div>
+          </div>
+          <div class="btn-combination">
+            <div class="other-btn-box"><i class="bi bi-stopwatch"></i></div>
+            <div class="other-btn-description">{{ videoTime }}</div>
+          </div>
+          <div class="btn-combination">
+            <div class="other-btn-box"><i class="bi bi-hourglass-split"></i></div>
+            <div class="other-btn-description">{{ scrollPosition }}</div>
+          </div> -->
         </div>
         <div class="input">
           <div class="content-box" >
-            <input type="text" class="input-content" v-model="content" placeholder="请选取范围...">
+            <textarea class="input-content" v-model="content" placeholder="请选取范围..."></textarea>
           </div>
           <div class="input-inner-btn-box">
             <button class="input-inner-button"><i class="bi bi-send"></i></button>
@@ -384,22 +403,28 @@ updated(){
     </div>
     <div class="placeholder-bar"></div>
     <div class="sidebar">
-      <div class="big-btn-box" id="btn-1">
+      <!-- <div :class="'/images/' + bigBtnStyle"  id="btn-1">
         <button class="big-btn" @click="()=>{showMode='question'}"><i class="bi bi-lightbulb-fill"></i></button>
+      </div> -->
+      <div class="big-btn-box" id="btn-1" title="题目模式">
+        <input type="radio" id="radio1" name="showMode" value="question" class="big-btn" v-model="showMode">
+        <label for="radio1"><div class="big-btn-display"><i class="bi bi-lightbulb"></i></div></label>
       </div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionChoice.html')">选择</button></div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')">填空</button></div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')">简答</button></div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')">编程</button></div>
-      <div class="big-btn-box" >
-        <button class="big-btn" @click="()=>{showMode='chat'}"><i class="bi bi-chat-left-text"></i></button>
+      <div class="big-btn-box" title="对话模式">
+        <input type="radio" id="radio2" name="showMode" value="chat" class="big-btn" v-model="showMode">
+        <label for="radio2"><div class="big-btn-display"><i class="bi bi-chat-left-text"></i></div></label>
       </div>
-      <div class="big-btn-box" >
-        <button class="big-btn"></button>
+      <div class="big-btn-box" title="预设模式">
+        <input type="radio" id="radio3" name="showMode" value="preinstall" class="big-btn" v-model="showMode">
+        <label for="radio3"><div class="big-btn-display"><i class="bi bi-chat-left-text"></i></div></label>
       </div>
-      <div class="frameless-btn-box" id="frameless-btn-1"><button class="frameless-btn"><i class="bi bi-clock"></i></button></div>
-      <div class="frameless-btn-box"><button class="frameless-btn"><i class="bi bi-door-open"></i></button></div>
-      <div class="frameless-btn-box"><button class="frameless-btn"><i class="bi bi-gear"></i></button></div>
+      <div class="frameless-btn-box" id="frameless-btn-1" title="历史记录"><button class="frameless-btn" @click="gotoPage('../../../../HTML/subHTML/HistoryPage.html')"><i class="bi bi-clock"></i></button></div>
+      <div class="frameless-btn-box" title="登录"><button class="frameless-btn"><i class="bi bi-door-open"></i></button></div>
+      <div class="frameless-btn-box" title="设置"><button class="frameless-btn"><i class="bi bi-gear"></i></button></div>
 
     </div>
   </div>
@@ -408,7 +433,7 @@ updated(){
 <style scoped>
 .container {
   position: relative;   
-  height: 97vh;
+  height: 94vh;
   width: auto;
   display: flex;  
   flex-direction: row;
@@ -422,10 +447,11 @@ updated(){
   position: relative;
   width: 45px;
   height: 100%;
+  border-left: 2px dashed;
+  border-color: blueviolet;
   /* background-color: #e3e3e3; */
-
-  /* background-color: aqua; */
-  background-color: aliceblue;
+  /* background-color: rgb(223, 221, 221); */
+  /* border-radius: 15px; */
   /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
   /* border-left: 1px solid; */
 }
@@ -447,36 +473,49 @@ updated(){
   text-align: center;
   /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
 }
-.big-btn-box{
+.big-btn-box {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  height: 35px;
+  width: 35px;
   /* border: 1px solid; */
-  height: 60px;
-  margin: 5px;
-  transition: 0.3s ease; 
-  border: 1px dashed black;
 }
-.big-btn{
+.big-btn {
+  position: absolute;
   height: 100%;
   width: 100%;
-  border: none;
-  transition: 0.3s ease; 
-  font-size: 20px;
-  background-color: transparent;
+  opacity: 0; 
+  cursor: pointer; 
 }
-.big-btn:hover{
-  transform:scale(1.2);
-  color: blue;
+.big-btn-display {
+  height: 100%;
+  width: 100%;
+  /* border: 1px solid; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
 }
-/* .big-btn-box:active{
-  transform:scale(1.2)
-} */
-.big-btn-box:active{
-  transform:scale(1.2)
+.big-btn-box:hover .big-btn-display {
+  transform: scale(1.2);
+  transition: 0.3s ease;
+  cursor: pointer;
+}
 
+input[type="radio"]:checked + label .big-btn-display {
+  background-color: rgb(242, 242, 242);
+  /* box-shadow: -6px 6px 8px inset rgba(0, 0, 0, 0.2), 
+              6px -6px 8px inset rgba(255, 255, 255, 0.6); */
+  color: blueviolet;
+  transform: scale(1.2);
+  border-radius: 10px;
+  border: dashed 1px;
 }
-.big-btn:active{
-  transform:scale(1.2)
 
-}
+
 .frameless-btn-box{
   height: 50px;
 }
@@ -496,6 +535,7 @@ updated(){
 }
 .frameless-btn:hover{
   transform:scale(1.2);
+  cursor: pointer;
 }
 .panel {
   position: relative;
@@ -507,13 +547,13 @@ updated(){
 .display-region{
   width: 100%;
   height: 47%;
-  border: 1px solid;
+  /* border: 1px solid; */
 }
 .chat-display-region{
   position: relative;
   width: 100%;
   height: 47%;
-  border: 1px solid;
+  /* border: 1px solid; */
 }
 .contact-container{
   position: relative;
@@ -564,6 +604,7 @@ updated(){
   position: relative;
   width: 100%;
   height: 6%;
+  
   /* background-color: aqua; */
   /* padding: 10px; */
 }
@@ -586,6 +627,7 @@ updated(){
   height: 15%;
   display: flex;
   justify-content: flex-end; 
+  /* border: 1px solid; */
 }
 
 .model-selection-btn-box {
@@ -597,20 +639,33 @@ updated(){
   height: 25px;
   width: 70px;
 }
-
+.btn-combination{
+  /* border: 1px solid; */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
 .other-btn-box {
-  margin-top: 10px;
   margin-right: 3px;
   margin-left: 3px;
   height: 30px;
   width: 35px;
-  border: 1px solid;
+  /* border: 1px solid; */
   order: 0;
+  text-align: center;
+  font-size: 25px;
+}
+.other-btn-description{
+  height: 30px;
+  width: 100%;
+  text-align: center;
+  /* border: 1px solid; */
 }
 
 
-
 .input{
+  background-color: rgb(236, 236, 236);
+
   position: relative;
   width: 100%;
   height: 85%;
@@ -619,6 +674,7 @@ updated(){
 
 }
 .content-box{
+  
   margin: auto;
   width: 90%;
   height: 85%;
@@ -636,16 +692,29 @@ updated(){
 
 }
 .input-content{
+  background-color: rgb(236, 236, 236);
+
+  margin-top: 2px;
   height: 100%;
   width: 100%;
   border: none;
-
+  resize: none; 
+  overflow: auto; /* 当内容超出元素的内容区时，会出现滚动条 */
+  white-space: pre-wrap; /* 保留空白符序列，但会正常地进行换行 */
+  word-wrap: break-word; /* 在单词内部进行换行 */
 }
+
 .input-inner-button{
   height: 100%;
   width: 100%;
   border: none;
   background-color: transparent;
+  transition: 0.3s ease;
+}
+.input-inner-button:hover{
+  transform: scale(1.5);
+  color: blueviolet;
+  cursor: pointer;
 }
 .url-box{
   margin-top: 15px;
@@ -655,5 +724,7 @@ updated(){
   padding: 12px;
   border: 1px solid;
   border-radius: 10px;
+  background-color: rgb(242, 242, 242);
+
 }
 </style>
