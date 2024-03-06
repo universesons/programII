@@ -34,6 +34,7 @@ data(){
     },
     qId:0,
     nextPosition:-10000,
+    showMode:"chat",//页面内路由使用，分question,chat和preinstall
   }
 },
 methods: {
@@ -336,10 +337,26 @@ updated(){
 <template>
   <div class="container">
     <div class="panel">
-      <div class="display-region">
+      <div class="display-region" v-if="showMode==='question'">
         <div class="logo-box">
           <img class="logo" src="../../../assets/HIT.png" alt="">
         </div>
+      </div>
+      <div class="chat-display-region" v-else-if="showMode==='chat'">
+        <div class="contact-container">
+            <div class="chat-container">
+              <div class="user-message">
+                  user-message
+              </div>
+              <div class="bot-message">
+                  bot-message
+              </div>
+                <div v-for="message in messages" :class="message.type">{{ message.content }}</div>
+            </div>
+        </div>
+      </div>
+      <div class="preInstall-display-region" v-else-if="showMode==='preInstall'">
+
       </div>
       <div class="function-region">
         <div class="btn-box">
@@ -368,14 +385,14 @@ updated(){
     <div class="placeholder-bar"></div>
     <div class="sidebar">
       <div class="big-btn-box" id="btn-1">
-        <button class="big-btn"><i class="bi bi-lightbulb-fill"></i></button>
+        <button class="big-btn" @click="()=>{showMode='question'}"><i class="bi bi-lightbulb-fill"></i></button>
       </div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionChoice.html')">选择</button></div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')">填空</button></div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')">简答</button></div>
       <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')">编程</button></div>
       <div class="big-btn-box" >
-        <button class="big-btn"><i class="bi bi-chat-left-text"></i></button>
+        <button class="big-btn" @click="()=>{showMode='chat'}"><i class="bi bi-chat-left-text"></i></button>
       </div>
       <div class="big-btn-box" >
         <button class="big-btn"></button>
@@ -490,7 +507,51 @@ updated(){
 .display-region{
   width: 100%;
   height: 47%;
+  border: 1px solid;
+}
+.chat-display-region{
+  position: relative;
+  width: 100%;
+  height: 47%;
+  border: 1px solid;
+}
+.contact-container{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* background-color: antiquewhite; */
+}
+.chat-container{
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  width: 95%;
+  height: 100%;
   /* border: 1px solid; */
+  overflow-y: auto;
+}
+.user-message{
+  height: auto;
+  width: 80%;
+  border: 1px solid;
+  margin: 10px;
+    font-size: 20px;
+    border-radius: 15px;
+    padding: 10px 20px;
+}
+.bot-message{
+  height: auto;
+  width: 80%;
+  border: 1px solid;
+  margin: 10px;
+  font-size: 20px;
+  border-radius: 15px;
+  padding: 10px 20px;
+}
+.preInstall-display-region{
+  width: 100%;
+  height: 47%;
+  border: 1px solid;
 }
 .function-region{
   position: relative;
@@ -587,7 +648,7 @@ updated(){
   background-color: transparent;
 }
 .url-box{
-
+  margin-top: 15px;
   margin-left: auto;
   margin-right: auto;
   /* margin-top: 20px; */
