@@ -271,6 +271,11 @@ export default {
   height: 60%;
   border-radius: 20px;
   overflow-y: auto;
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .option-box{
   overflow-y: auto;
@@ -326,7 +331,11 @@ input[type="radio"] {
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
-
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .analysis-box{
   /* border: 1px solid; */
@@ -342,6 +351,11 @@ input[type="radio"] {
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .footer{
   position: relative;

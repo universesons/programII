@@ -182,7 +182,11 @@ export default {
   height: 95%;
   border-radius: 20px;
   overflow-y: auto;
-
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .reply-box{
   overflow-y: auto;
@@ -211,7 +215,11 @@ export default {
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
-
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .analysis-box{
   /* border: 1px solid; */
@@ -227,7 +235,11 @@ export default {
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
-
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .footer{
   position: relative;
