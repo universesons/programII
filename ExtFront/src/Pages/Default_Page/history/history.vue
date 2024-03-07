@@ -12,14 +12,15 @@
         <!-- {{ items }} -->
         <div v-for="item in items" :key="item.id" class="box" @click="handleClick(item.qType,item.id)">
             <!-- <img :src="item.image" alt="item image" class="item-image"/> -->
-            <div>{{ item.id }}</div>
-            <div>type:{{ qtype[item.qType] }}</div>
+            <!-- <div>{{ item.id }}</div> -->
+            <div class="qType">{{ qtype[item.qType] }}</div>
             <h2 class="item-title">{{ item.title }}</h2>
             <a :href="item.link" class="item-link">{{ item.link }}</a>
         </div>
       </div>
       <div class="footer">
         <button @click="lastPage">上一页</button>
+        <input type="text" v-model="pageNum" @change="showHistory(page)">
         <button @click="nextPage">下一页</button>
       </div>
     </div>
@@ -35,6 +36,7 @@ export default{
                 { id: 2, qType: -1,title: 'Item 2' },
                 { id: 3, qType: -1,title: 'Item 3' },
                 { id: 4, qType: -1,title: 'Item 4' },
+                { id: 5, qType: -1,title: 'Item 5' },
             ],
             objects:{},
             pageNum:0,
@@ -59,7 +61,7 @@ export default{
         gotoPage(page_url){
             window.location.href = page_url
         },
-        showHistory(page, pageCap = 4) {
+        showHistory(page, pageCap = 5) {
             apis.getHistory(page, pageCap)
                 .then(data => {
                 this.objects = data
@@ -108,7 +110,7 @@ export default{
     },
     watch:{
         pageNum(newValue,oldValue){
-            this.showHistory(newValue,4)
+            this.showHistory(newValue,5)
         }
     },
     mounted(){
@@ -118,12 +120,14 @@ export default{
 </script>
 <style scoped>
 .panel{
-    border: 1px solid #66ccff;
+    border: 1px solid ;
     width: auto;
     height: 97vh;
+    background-color: white;
+    border-radius: 20px;
 }
 .header{
-  height: 25px;
+  height: 45px;
 
 }
 .return{
@@ -143,7 +147,9 @@ export default{
 }
 .return:hover{
     color:#000000;
-    transform:scale(1.2)
+    transform:scale(1.2);
+    cursor: pointer;
+
 }
 .bi-arrow-left-short{
   font-size: 25px;
@@ -151,10 +157,29 @@ export default{
 .body{
     border: 1px solid #0a0b0b;
 }
+.qType{
+    border: 1px solid;
+    margin: 10px;
+    width: 30px;
+    height: 18px;
+    border-radius: 5px;
+    padding: 1px;
+    text-align: center;
+}
 .box{
-    border: 1px solid #a91365;
+    /* border: 1px solid #a91365; */
     width: 100%;
-    height: 20vh;
+    height: 16vh;
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+    transition: 0.3s ease;
+    /* margin-top: 10px; */
+}
+.box:hover{
+    background-color: #d6d6d6;
+    transform: scale(1.05);
+    cursor: pointer;
+
 }
 .item-image {
  width: 100%;
@@ -164,6 +189,9 @@ export default{
 .item-title {
  font-size: 16px;
  margin: 10px 0;
+ margin-top: 10px;
+ font-size: large;
+ margin: 20px;
 }
 
 .item-link {
@@ -171,10 +199,22 @@ export default{
  color: blue;
  text-decoration: none;
 }
-.footer{
+/* .footer{
     border: 1px solid #09de62;
     width: 100%;
     height: 6vh;
+} */
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.footer > * {
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
 .item-title {

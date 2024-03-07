@@ -97,7 +97,9 @@ export default {
       </div>
     </div>
     <div class="stem-box" >
-      <div class="stem"></div>
+      <div class="stem">
+        
+      </div>
     </div>
     <div class="reply-box">
       <div class="reply"></div>

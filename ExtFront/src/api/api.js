@@ -299,7 +299,7 @@ export const postVideoRange = (startTime,endTime,qType) => {
 // | id | 问题编号 | int |
 // | type | 问题类型 | int |
 // | stem | 题干 | String |
-export const getHistory = (page, pageCap=4) => {
+export const getHistory = (page, pageCap=5) => {
     let headers = {
         
     }
