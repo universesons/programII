@@ -95,14 +95,23 @@ export default {
       </div>
     </div>
     <div class="stem-box" >
-      <div class="stem"></div>
+      <div class="stem">
+        <div v-html="markdown.render(questionStem)"></div>
+
+      </div>
       
     </div>
     <div class="answer-box" v-if="isShowAnswer===true">
-      <div class="answer"></div>
+      <div class="answer">
+        <div v-html="markdown.render(questionAnswer)"></div>
+
+      </div>
     </div>
     <div class="analysis-box" v-if="isShowAnswer===true">
-      <div class="analysis"></div>
+      <div class="analysis">
+        <div v-html="markdown.render(questionAnalysis)"></div>
+
+      </div>
     </div>
     <div class="footer">
       <div class="small-btn-box">
@@ -171,6 +180,8 @@ export default {
   width: 90%;
   height: 95%;
   border-radius: 20px;
+  overflow-y: auto;
+
 }
 
 .answer-box{
@@ -187,6 +198,8 @@ export default {
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
+  overflow-y: auto;
+
 }
 .analysis-box{
   /* border: 1px solid; */
@@ -201,6 +214,8 @@ export default {
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
+  overflow-y: auto;
+
 }
 .footer{
   position: relative;
