@@ -136,6 +136,7 @@ export default {
   flex-direction: column;
   /* padding-bottom: 100px;  */
   border: 1px solid;
+  background-color: aqua;
 }
 
 .header{

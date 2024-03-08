@@ -192,26 +192,26 @@ export default {
           </div>
         </div>
       </div>
-    </div>
-    <div class="answer-box" v-if="isShowAnswer===true">
-      <div class="answer">
-        <div v-html="markdown.render(questionAnswer)"></div>
+      <div class="answer-box" v-if="isShowAnswer===false">
+        <div class="answer">
+          <div v-html="markdown.render(questionAnswer)"></div>
+        </div>
       </div>
-    </div>
-    <div class="analysis-box" v-if="isShowAnswer===true">
-      <div class="analysis">
-        <div v-html="markdown.render(questionAnalysis)"></div>
+      <div class="analysis-box" v-if="isShowAnswer===false">
+        <div class="analysis">
+          <div v-html="markdown.render(questionAnalysis)"></div>
+        </div>
       </div>
     </div>
     <div class="footer">
       <div class="small-btn-box">
-        <button class="small-btn"></button>
+        <button class="small-btn"><i class="bi bi-skip-end-circle"></i><br>跳过</button>
       </div>
       <div class="small-btn-box">
-        <button class="small-btn" @click="showAnswer">查看答案</button>
+        <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
       </div>
       <div class="big-btn-box">
-        <button class="big-btn"></button>
+        <button class="big-btn"><i class="bi bi-check-all"></i><br>确认</button>
       </div>
     </div>
   </div>
@@ -261,51 +261,58 @@ export default {
   position: relative;
   display: flex;
   padding: 8px 0px;
-  
+  background-color: #feffff;
   flex-direction: column;
-  border: 1px solid;
+  /* border: 1px solid; */
   /* background-color: aqua; */
   width: 100%;
   height: 50%;
   flex: 1;
 }
 .stem{
-  border: 1px solid;
+  /* border: 1px solid; */
   margin-left: auto;
   margin-right: auto;
   width: 95%;
   height: 30%;
   border-radius: 20px;
   overflow-y: auto;
-  text-indent: 20px;
+  text-indent: 5px;
   font-size: 15px;
   font-family: SimSun;
-  padding-left: 10px;
+  padding-left: 5px;
   box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 .option-box{
   overflow-y: auto;
   position: relative;
   margin-top: 5px;
-  /* margin-bottom: 5px; */
+  margin-bottom: 5px; 
   /* border: 1px solid; */
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
-  width: 95%;
-  /* flex: 1; */
-  height: 50%;
-  /* background-color: #000000; */
+  width: 95%; 
+  flex: 1;
+  height: 35%;
+  background-color: #ffffff;
 }
 .option{
   height: 40px;
   width: 98%;
-  border: 1px solid;
+  /* border: 1px solid; */
   margin-left: auto;
   margin-right: auto;
   margin-top: 8px;
   border-radius: 10px;
+
   /* cursor: pointer; */
+}
+
+.option:hover{
+  background-color: rgba(0, 0, 0, 0.1); 
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
 }
 .show-btn{
   margin-left: 0px;
@@ -339,72 +346,100 @@ input[type="radio"] {
   /* border: 1px solid; */
   width: 100%;
   height: 10%;
-  
+  height: 55px;
 }
 .answer{
   margin-bottom: 5px;
-  border: 1px solid;
-  width: 90%;
+  /* border: 1px solid; */
+  width: 95%;
   height: 90%;
+  margin-top: 2px;
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
-  text-indent: 20px;
+  text-indent: 5px;
   font-size: 15px;
   font-family: SimSun;
-  padding-left: 10px;
+  padding-left: 5px;
   box-sizing: border-box;
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); */
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
 }
 .analysis-box{
   /* border: 1px solid; */
   width: 100%;
-  height: 20%;
+  height:25%;
 }
 .analysis{
   margin-bottom: 5px;
-  border: 1px solid;
-  width: 90%;
+  width: 95%;
   height: 97%;
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
-  text-indent: 20px;
+  text-indent: 5px;
   font-size: 15px;
   font-family: SimSun;
-  padding-left: 10px;
+  padding-left: 5px;
   box-sizing: border-box;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.15);
 }
 .footer{
   position: relative;
   display: flex;
-  border-top: 1px solid;
+  /* border-top: 1px solid; */
   width: 100%;
   height: 10%;
 }
 .small-btn{
+  border-radius: 15px;
+  border: none;
   height: 100%;
   width: 100%;
+  color: #717171;
+  background-color: #ffffff;
 }
 .small-btn-box{
   height: 60%;
   width: 20%;
-  border: 1px solid;
+  /* border: 1px solid; */
   margin: 12px;
   margin-left: 10px;
 }
 .big-btn{
   height: 100%;
   width: 100%;
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: larger;
+  border-radius: 50px / 100%;
+  background-image: linear-gradient(to right,rgb(115, 211, 255),rgb(28, 156, 236));
+  transition: background 0.3s ease;
 }
 .big-btn-box{
   position: absolute;
   margin: 12px;
   height: 60%;
   width: 40%;
-  border: 1px solid;
   margin-left: 10px;
   right: 0;
+}
+.bi{
+  font-size: 20px;
+}
+.small-btn:hover{
+  background-color: #dfdfdf;
+  cursor: pointer;
+  color: #000000;
+}
+.big-btn:hover{
+  cursor: pointer;
+  background-image: linear-gradient(to right, rgb(155, 231, 255), rgb(68, 186, 256));
+}
+.big-btn:active{
+  background-image: linear-gradient(to left,rgb(115, 211, 255),rgb(28, 156, 236));
 }
 </style>
