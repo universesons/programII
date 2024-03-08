@@ -223,9 +223,7 @@ export default {
   height: 97vh;
   display: flex;
   flex-direction: column;
-  /* padding-bottom: 100px;  */
   border: 1px solid;
-  /* background-color: aqua; */
   padding: 0%;
   margin: 0;
 }
@@ -233,7 +231,6 @@ export default {
 .header{
   height: 30px;
   width: 100%;
-  /* border: 1px solid; */
 }
 .return{
     margin-top: 4px;
@@ -263,8 +260,6 @@ export default {
   padding: 8px 0px;
   background-color: #feffff;
   flex-direction: column;
-  /* border: 1px solid; */
-  /* background-color: aqua; */
   width: 100%;
   height: 50%;
   flex: 1;
@@ -343,14 +338,12 @@ input[type="radio"] {
   appearance: none;
 }
 .answer-box{
-  /* border: 1px solid; */
   width: 100%;
   height: 10%;
   height: 55px;
 }
 .answer{
   margin-bottom: 5px;
-  /* border: 1px solid; */
   width: 95%;
   height: 90%;
   margin-top: 2px;
@@ -363,11 +356,9 @@ input[type="radio"] {
   font-family: SimSun;
   padding-left: 5px;
   box-sizing: border-box;
-  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); */
   box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
 }
 .analysis-box{
-  /* border: 1px solid; */
   width: 100%;
   height:25%;
 }
@@ -389,7 +380,6 @@ input[type="radio"] {
 .footer{
   position: relative;
   display: flex;
-  /* border-top: 1px solid; */
   width: 100%;
   height: 10%;
 }
@@ -404,7 +394,6 @@ input[type="radio"] {
 .small-btn-box{
   height: 60%;
   width: 20%;
-  /* border: 1px solid; */
   margin: 12px;
   margin-left: 10px;
 }
@@ -434,6 +423,7 @@ input[type="radio"] {
   background-color: #dfdfdf;
   cursor: pointer;
   color: #000000;
+  transition: 0.3s ease;
 }
 .big-btn:hover{
   cursor: pointer;

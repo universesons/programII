@@ -20,7 +20,7 @@
       </div>
       <div class="footer">
         <button @click="lastPage">上一页</button>
-        <input type="text" v-model="pageNum" @change="showHistory(page)">
+        <input type="text" v-model="pageNum" @change="showHistory(pageNum,5)" @input="updatePageNum($event)" @keyup.enter="handleEnterKey">
         <button @click="nextPage">下一页</button>
       </div>
     </div>
@@ -50,6 +50,15 @@ export default{
         }
     },
     methods:{
+        updatePageNum(event){
+            const value = event.target.value;
+            if (value === '' || !isNaN(value)) {
+                this.pageNum = value === '' ? 0 : parseInt(value);
+            }
+        },
+        handleEnterKey(){
+            this.showHistory(this.pageNum,5);
+        },
         nextPage(){//好好想想怎么解决
             this.pageNum++
         },
@@ -62,6 +71,7 @@ export default{
             window.location.href = page_url
         },
         showHistory(page, pageCap = 5) {
+            this.pageNum = page;
             apis.getHistory(page, pageCap)
                 .then(data => {
                 this.objects = data
