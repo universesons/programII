@@ -219,16 +219,19 @@ export default {
   flex-direction: column;
   /* padding-bottom: 100px;  */
   border: 1px solid;
+  /* background-color: aqua; */
+  padding: 0%;
+  margin: 0;
 }
 
 .header{
-  height: 25px;
+  height: 30px;
   width: 100%;
   /* border: 1px solid; */
 }
 .return{
-    margin-top: 5px;
-    margin-left: 5px;
+    margin-top: 4px;
+    margin-left: 4px;
     border: 0;
     display:flex;
     justify-content:center;
@@ -251,8 +254,11 @@ export default {
 .stem-box{
   position: relative;
   display: flex;
+  padding: 8px 0px;
+  
   flex-direction: column;
   border: 1px solid;
+  /* background-color: aqua; */
   width: 100%;
   height: 50%;
   flex: 1;
@@ -261,43 +267,56 @@ export default {
   border: 1px solid;
   margin-left: auto;
   margin-right: auto;
-  width: 90%;
-  height: 60%;
+  width: 95%;
+  height: 30%;
   border-radius: 20px;
 }
 .option-box{
   overflow-y: auto;
   position: relative;
   margin-top: 5px;
-  margin-bottom: 5px;
-  border: 1px solid;
+  /* margin-bottom: 5px; */
+  /* border: 1px solid; */
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
-  width: 90%;
-  flex: 1;
+  width: 95%;
+  /* flex: 1; */
+  height: 50%;
   /* background-color: #000000; */
 }
 .option{
   height: 40px;
-  width: 90%;
+  width: 98%;
   border: 1px solid;
   margin-left: auto;
   margin-right: auto;
   margin-top: 8px;
   border-radius: 10px;
+  /* cursor: pointer; */
 }
 .show-btn{
-  margin-left: 5px;
+  margin-left: 0px;
   margin-bottom: -40px;
   margin-right: 40px;
   width: 40px;
   height: 40px;
-  border: 1px solid;
+  /* border: 1px solid; */
   border-radius: 10px;
+  background-color: rgb(239, 239, 239);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  /* cursor: pointer; */
 }
 .input-btn{
- margin-left: 50px; 
+ margin-left: 40px; 
+ margin-top: 10px ;
+ display: flex;
+ align-items: center;
+ font-size: 15px;
+ cursor: pointer;
 }
 input[type="radio"] {
   -webkit-appearance: none;
