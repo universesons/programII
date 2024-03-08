@@ -159,7 +159,9 @@ export default {
       </div>
     </div>
     <div class="stem-box" >
-      <div class="stem"></div>
+      <div class="stem">
+        <div v-html="markdown.render(questionDescription)"></div>
+      </div>
       <div class="option-box">
         <div class="option">
           <div class="show-btn">A</div>
@@ -192,10 +194,14 @@ export default {
       </div>
     </div>
     <div class="answer-box" v-if="isShowAnswer===true">
-      <div class="answer"></div>
+      <div class="answer">
+        <div v-html="markdown.render(questionAnswer)"></div>
+      </div>
     </div>
     <div class="analysis-box" v-if="isShowAnswer===true">
-      <div class="analysis"></div>
+      <div class="analysis">
+        <div v-html="markdown.render(questionAnalysis)"></div>
+      </div>
     </div>
     <div class="footer">
       <div class="small-btn-box">
@@ -270,6 +276,12 @@ export default {
   width: 95%;
   height: 30%;
   border-radius: 20px;
+  overflow-y: auto;
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .option-box{
   overflow-y: auto;
@@ -337,6 +349,12 @@ input[type="radio"] {
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
+  overflow-y: auto;
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .analysis-box{
   /* border: 1px solid; */
@@ -351,6 +369,12 @@ input[type="radio"] {
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
+  overflow-y: auto;
+  text-indent: 20px;
+  font-size: 15px;
+  font-family: SimSun;
+  padding-left: 10px;
+  box-sizing: border-box;
 }
 .footer{
   position: relative;

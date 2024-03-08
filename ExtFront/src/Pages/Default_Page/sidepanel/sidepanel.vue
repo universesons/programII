@@ -363,8 +363,7 @@ updated(){
       </div>
       <div class="function-region">
         <div class="btn-box">
-          
-          <div class="model-selection-btn-box"> 模型选择</div>
+          <div class="model-selection-btn-box"><select name="model" id="model"><option>活字3</option><option>glm</option></select></div>
           <div class="btn-combination" title="上传文件">
             <div class="other-btn-box"><i class="bi bi-file-earmark-arrow-up"></i></div>
             <!-- <div class="other-btn-description">上传</div> -->
@@ -395,13 +394,12 @@ updated(){
           </div>
         </div>
       </div>
-      <div class="footer">
+      <!-- <div class="footer">
         <div class="url-box">
 
         </div>
-      </div>
+      </div> -->
     </div>
-    <div class="placeholder-bar"></div>
     <div class="sidebar">
       <!-- <div :class="'/images/' + bigBtnStyle"  id="btn-1">
         <button class="big-btn" @click="()=>{showMode='question'}"><i class="bi bi-lightbulb-fill"></i></button>
@@ -428,9 +426,20 @@ updated(){
 
     </div>
   </div>
+  <div class="real-footer">
+    <div class="url-box">    当前显示页面为 </div>
+  </div>
 </template>
 
 <style scoped>
+.real-footer{
+  width: 100%;
+  height: 30px;
+  /* border: 1px solid; */
+  /* background-color: aqua; */
+  /* margin-left: 12px; */
+  /* margin-top: 12px ; */
+}
 .container {
   position: relative;   
   height: 94vh;
@@ -447,7 +456,7 @@ updated(){
   position: relative;
   width: 45px;
   height: 100%;
-  border-left: 2px dashed;
+  /* border-left: 2px dashed; */
   border-color: blueviolet;
   /* background-color: #e3e3e3; */
   /* background-color: rgb(223, 221, 221); */
@@ -463,6 +472,7 @@ updated(){
   margin-bottom: 10px;
   margin-left: auto;
   margin-right: auto;
+  border-radius: 10px;
 }
 .small-btn{
   height: 100%;
@@ -471,7 +481,12 @@ updated(){
   border: none;
   font-size: 10px;
   text-align: center;
+  cursor: pointer; 
+  transition: 0.3s ease;
   /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
+}
+.small-btn:hover{
+  transform: scale(1.1);
 }
 .big-btn-box {
   position: relative;
@@ -481,6 +496,7 @@ updated(){
   margin-bottom: 10px;
   height: 35px;
   width: 35px;
+  border-radius: 10px;
   /* border: 1px solid; */
 }
 .big-btn {
@@ -506,10 +522,10 @@ updated(){
 }
 
 input[type="radio"]:checked + label .big-btn-display {
-  background-color: rgb(242, 242, 242);
+  background-color: rgb(255, 255, 255);
   /* box-shadow: -6px 6px 8px inset rgba(0, 0, 0, 0.2), 
               6px -6px 8px inset rgba(255, 255, 255, 0.6); */
-  color: blueviolet;
+  color: rgb(2, 71, 245);
   transform: scale(1.2);
   border-radius: 10px;
   border: dashed 1px;
@@ -527,11 +543,12 @@ input[type="radio"]:checked + label .big-btn-display {
 }
 .frameless-btn{
   height: 100%;
-  width: 100%;
+  width: 90%;
   background-color: transparent;
   border: none;
   font-size: 25px;
   transition: 0.3s ease;
+  /* border: 1px solid; */
 }
 .frameless-btn:hover{
   transform:scale(1.2);
@@ -541,6 +558,8 @@ input[type="radio"]:checked + label .big-btn-display {
   position: relative;
   height: 100%;
   flex-grow: 1;  
+  background-color: white;
+  border-radius: 20px;
   /* border: 1px solid; */
   /* background-color: beige; */
 }
@@ -665,11 +684,12 @@ input[type="radio"]:checked + label .big-btn-display {
 
 .input{
   background-color: rgb(236, 236, 236);
-
+  margin-left: auto;
+  margin-right: auto;
   position: relative;
-  width: 100%;
+  width: 90%;
   height: 85%;
-  border: 1px solid #666;
+  border: 1px solid #fdfdfd;
   border-radius: 20px;
 
 }
@@ -717,14 +737,17 @@ input[type="radio"]:checked + label .big-btn-display {
   cursor: pointer;
 }
 .url-box{
-  margin-top: 15px;
+  margin-top:10px;
+  /* margin-top: 15px; */
   margin-left: auto;
   margin-right: auto;
+  width: 90%;
+  height: 25px;
   /* margin-top: 20px; */
-  padding: 12px;
-  border: 1px solid;
-  border-radius: 10px;
-  background-color: rgb(242, 242, 242);
+  /* padding: 12px; */
+  /* border: 1px solid; */
+  border-radius: 5px;
+  background-color: rgb(255, 255, 255);
 
 }
 </style>
