@@ -8,7 +8,7 @@ import ssl
 import websocket
 import langchain
 import logging
-from ExtBackend.Messages.LLM.configs.key_config import SPARK_APPID, SPARK_API_KEY, SPARK_API_SECRET
+from ExtBackend.Messages.configs.config import SPARK_APPID, SPARK_API_KEY, SPARK_API_SECRET
 from urllib.parse import urlparse
 from datetime import datetime
 from time import mktime

@@ -130,7 +130,11 @@ export default {
     },
     testttt(){
       apis.qTest(4)
-    }
+    },
+      //让点击范围变大
+    selectOption(option) {
+        this.selectedOption = option;
+    },
   },
   mounted() {
     chrome.storage.onChanged.addListener(this.updateContent)
@@ -163,28 +167,28 @@ export default {
         <div v-html="markdown.render(questionDescription)"></div>
       </div>
       <div class="option-box">
-        <div class="option">
+        <div class="option" :class="{ 'selected': selectedOption === 'A' }"  @click="selectOption('A')" >
           <div class="show-btn">A</div>
           <div class="input-btn">
             <input type="radio" id="optionA" name="option" value="A" v-model="selectedOption" >
             <label for="optionA" :class="optionAClass">{{ optionA }}</label>
           </div>
         </div>
-        <div class="option">
+        <div class="option" @click="selectOption('B')">
           <div class="show-btn">B</div>
           <div class="input-btn">
             <input type="radio" id="optionB" name="option" value="B" v-model="selectedOption" >
             <label for="optionB" :class="optionBClass">{{ optionB }}</label>
           </div>
         </div>
-        <div class="option">
+        <div class="option" @click="selectOption('C')">
           <div class="show-btn">C</div>
           <div class="input-btn">
             <input type="radio" id="optionC" name="option" value="C" v-model="selectedOption" >
             <label for="optionC" :class="optionCClass">{{ optionC }}</label>
           </div>
         </div>
-        <div class="option">
+        <div class="option" @click="selectOption('D')">
           <div class="show-btn">D</div>
           <div class="input-btn">
             <input type="radio" id="optionD" name="option" value="D" v-model="selectedOption" >
@@ -223,7 +227,7 @@ export default {
   height: 97vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid;
+  /* border: 1px solid; */
   padding: 0%;
   margin: 0;
 }
@@ -301,10 +305,12 @@ export default {
   margin-right: auto;
   margin-top: 8px;
   border-radius: 10px;
-
-  /* cursor: pointer; */
+  cursor: pointer;
 }
-
+input[type="radio"]:checked +label{
+  color: blue;
+  font-size: larger;
+}
 .option:hover{
   background-color: rgba(0, 0, 0, 0.1); 
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
@@ -332,6 +338,7 @@ export default {
  align-items: center;
  font-size: 15px;
  cursor: pointer;
+ /* border: 1px solid; */
 }
 input[type="radio"] {
   -webkit-appearance: none;
