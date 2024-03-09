@@ -12,7 +12,7 @@ data(){
     videoTime:0,//视频播放时间
     scrollPostion:0,//滚动条位置
     qType:0,// 题目类型
-    qTypeTmp:'',
+    qTypeTmp:'0',//默认为选择
     read_mode:true,//true为文本，false为视频
     qNum:0,// 题目数量
     qList:{},
@@ -283,8 +283,28 @@ methods: {
       this.createNewChatBox()
     }
     else if(this.showMode === "question"){
-      if(this.currentUrl &&this.content &&this.qType && this.model === "glm"){
-
+      // 很大程度上是防呆设计
+      if((this.read_mode===true&&this.content)||(this.read_mode== false)){
+        console.log("???")
+        if(this.currentUrl && this.model === "glm"){
+          console.log("!!!")
+          if(this.qType === 0){
+            console.log("xxx")
+            this.generateChoiceQuestion()
+          }
+          else if(this.qType === 1){
+            this.generateGapFillingQuestion()
+          }
+          else if(this.qType === 2){
+            this.generateShortAnswerQuestion()
+          }
+          else if(this.qType === 3){
+            this.generateProgrammingQuestion()
+          }
+          else{
+            console.log("error")
+          }
+        }
       }
     }
   },
@@ -448,13 +468,13 @@ updated(){
         <label for="radio1"><div class="big-btn-display"><i class="bi bi-lightbulb"></i></div></label>
       </div>
       <div class="group2">
-        <input type="radio" id="group2-option1" name="group2" value="1" class="small-btn-box" v-model="qTypeTmp">
+        <input type="radio" id="group2-option1" name="group2" value="0" class="small-btn-box" v-model="qTypeTmp">
         <label for="group2-option1"><div class="small-btn">选择</div></label>
-        <input type="radio" id="group2-option2" name="group2" value="2" class="small-btn-box" v-model="qTypeTmp">
+        <input type="radio" id="group2-option2" name="group2" value="1" class="small-btn-box" v-model="qTypeTmp">
         <label for="group2-option2" ><div class="small-btn">填空</div></label>
-        <input type="radio" id="group2-option3" name="group2" value="3" class="small-btn-box" v-model="qTypeTmp">
+        <input type="radio" id="group2-option3" name="group2" value="2" class="small-btn-box" v-model="qTypeTmp">
         <label for="group2-option3"><div class="small-btn">简答</div></label>
-        <input type="radio" id="group2-option4" name="group2" value="4" class="small-btn-box" v-model="qTypeTmp">
+        <input type="radio" id="group2-option4" name="group2" value="3" class="small-btn-box" v-model="qTypeTmp">
         <label for="group2-option4"><div class="small-btn">编程</div></label>
       </div>
       <div class="big-btn-box" title="对话模式">
@@ -590,7 +610,7 @@ input[type="radio"]:checked + label .big-btn-display {
   margin-top: 40px;
 }
 #frameless-btn-1{
-  margin-top: 150px;
+  margin-top: 100px;
 }
 .frameless-btn{
   height: 100%;
@@ -703,7 +723,8 @@ input[type="radio"]:checked + label .big-btn-display {
   width: 100%;
   height: 20%;
   display: flex;
-  
+  box-sizing: border-box;
+  margin-bottom: 10px;
   justify-content: flex-end; 
   /* border: 1px solid; */
 }
@@ -812,7 +833,7 @@ input[type="radio"]:checked + label .big-btn-display {
   height: 85%;
   border: 1px solid #fdfdfd;
   border-radius: 20px;
-
+  
 }
 .content-box{
   
@@ -830,19 +851,17 @@ input[type="radio"]:checked + label .big-btn-display {
   margin-top: 8px;
   margin-right: 5px;
   border: none;
-
 }
 .input-content{
   background-color: rgb(247, 247, 247);
-
   margin-top: 5px;
   height: 100%;
   width: 100%;
   border: none;
   resize: none; 
-  overflow: auto; /* 当内容超出元素的内容区时，会出现滚动条 */
-  white-space: pre-wrap; /* 保留空白符序列，但会正常地进行换行 */
-  word-wrap: break-word; /* 在单词内部进行换行 */
+  overflow: auto; 
+  white-space: pre-wrap; 
+  word-wrap: break-word; 
 }
 .input-content:focus{
   outline: none;

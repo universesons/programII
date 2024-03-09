@@ -99,7 +99,7 @@ export default{
     </div>
     <div class="footer">
       <div class="small-btn-box">
-        <button class="small-btn"><i class="bi bi-file-earmark-plus"></i><br>新建</button>
+        <button class="small-btn" @click="CreateNewPage('../../../../../HTML/subHTML/CompilerPage.html')"><i class="bi bi-file-earmark-plus"></i><br>新建</button>
       </div>
       <div class="small-btn-box">
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
