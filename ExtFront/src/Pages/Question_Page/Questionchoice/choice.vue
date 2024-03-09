@@ -314,6 +314,7 @@ input[type="radio"]:checked +label{
 .option:hover{
   background-color: rgba(0, 0, 0, 0.1); 
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+  transition: all 0.3s ease;
 }
 .show-btn{
   margin-left: 0px;
@@ -413,7 +414,7 @@ input[type="radio"] {
   font-size: larger;
   border-radius: 50px / 100%;
   background-image: linear-gradient(to right,rgb(115, 211, 255),rgb(28, 156, 236));
-  transition: background 0.3s ease;
+
 }
 .big-btn-box{
   position: absolute;
@@ -435,8 +436,10 @@ input[type="radio"] {
 .big-btn:hover{
   cursor: pointer;
   background-image: linear-gradient(to right, rgb(155, 231, 255), rgb(68, 186, 256));
+  transition: all 0.3s ease;
 }
 .big-btn:active{
   background-image: linear-gradient(to left,rgb(115, 211, 255),rgb(28, 156, 236));
+  transition: all 0.3s ease;
 }
 </style>
