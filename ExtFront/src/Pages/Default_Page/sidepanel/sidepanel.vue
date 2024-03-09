@@ -12,6 +12,7 @@ data(){
     videoTime:0,//视频播放时间
     scrollPostion:0,//滚动条位置
     qType:0,// 题目类型
+    qTypeTmp:'',
     read_mode:true,//true为文本，false为视频
     qNum:0,// 题目数量
     qList:{},
@@ -281,8 +282,10 @@ methods: {
     if(this.showMode === "chat"){
       this.createNewChatBox()
     }
-    else if(this.showMode === "question" && this.currentUrl &&this.content &&this.qType && this.model === "glm"){
+    else if(this.showMode === "question"){
+      if(this.currentUrl &&this.content &&this.qType && this.model === "glm"){
 
+      }
     }
   },
   // 从原instruction搬运过来的方法
@@ -335,17 +338,11 @@ mounted() {
   })
 
 },
-// watch:{
-//   scrollPosition(){
-//     if(this.scrollPosition === this.nextPosition){
-//       console.log("??????")
-//       this.popNotification()
-//       let positionList = localStorage.getItem('qLists')
-//       localStorage.removeItem('qLists')
-//       console.log(positionList)
-//     }
-//   }
-// },
+watch:{
+  qTypeTmp(){
+    this.qType=parseInt(this.qTypeTmp)
+  }
+},
 beforeDestroy() {
     chrome.storage.onChanged.removeListener(this.updateContent)
   },
@@ -450,10 +447,16 @@ updated(){
         <input type="radio" id="radio1" name="showMode" value="question" class="big-btn" v-model="showMode">
         <label for="radio1"><div class="big-btn-display"><i class="bi bi-lightbulb"></i></div></label>
       </div>
-      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionChoice.html')">选择</button></div>
-      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionGapFilling.html')">填空</button></div>
-      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionAnswer.html')">简答</button></div>
-      <div class="small-btn-box"><button class="small-btn" @click="gotoPage('../../../../HTML/subHTML/QuestionProgramming.html')">编程</button></div>
+      <div class="group2">
+        <input type="radio" id="group2-option1" name="group2" value="1" class="small-btn-box" v-model="qTypeTmp">
+        <label for="group2-option1"><div class="small-btn">选择</div></label>
+        <input type="radio" id="group2-option2" name="group2" value="2" class="small-btn-box" v-model="qTypeTmp">
+        <label for="group2-option2" ><div class="small-btn">填空</div></label>
+        <input type="radio" id="group2-option3" name="group2" value="3" class="small-btn-box" v-model="qTypeTmp">
+        <label for="group2-option3"><div class="small-btn">简答</div></label>
+        <input type="radio" id="group2-option4" name="group2" value="4" class="small-btn-box" v-model="qTypeTmp">
+        <label for="group2-option4"><div class="small-btn">编程</div></label>
+      </div>
       <div class="big-btn-box" title="对话模式">
         <input type="radio" id="radio2" name="showMode" value="chat" class="big-btn" v-model="showMode">
         <label for="radio2"><div class="big-btn-display"><i class="bi bi-chat-left-text"></i></div></label>
@@ -507,28 +510,34 @@ updated(){
   /* border-left: 1px solid; */
 }
 .small-btn-box{
-  border: 1px solid;
-  height: 25px;
-  width: 40px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  margin-left: auto;
-  margin-right: auto;
-  border-radius: 10px;
+  cursor: pointer;
+  display: none;
 }
 .small-btn{
-  height: 100%;
-  width: 100%;
-  background-color: transparent;
-  border: none;
-  font-size: 10px;
+  border: 1px solid;
   text-align: center;
-  cursor: pointer; 
-  transition: 0.3s ease;
-  /* box-shadow: 0 0 10px rgba(0,0,0,0.1); */
+  margin-top: 15px;
+  border-radius: 5px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 5px;
+  width: 40px;
+  margin-left: auto;
+  margin-right: auto;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
-.small-btn:hover{
-  transform: scale(1.1);
+input[type="radio"]:checked + label .small-btn{
+  color: #ff5f5f;
+
+}
+
+
+.qtype-label{
+  border: 1px solid;
+  box-sizing: border-box;
+  margin-top: 5px;
+  text-align: center;
 }
 .big-btn-box {
   position: relative;
