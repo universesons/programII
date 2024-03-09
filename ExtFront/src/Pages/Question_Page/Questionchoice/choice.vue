@@ -223,7 +223,7 @@ export default {
   height: 97vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid;
+  /* border: 1px solid; */
   padding: 0%;
   margin: 0;
 }

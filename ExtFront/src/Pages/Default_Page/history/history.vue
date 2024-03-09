@@ -165,7 +165,7 @@ export default{
   font-size: 25px;
 }
 .body{
-    border: 1px solid #0a0b0b;
+    /* border: 1px solid #0a0b0b; */
 }
 .qType{
     border: 1px solid;

@@ -427,14 +427,14 @@ updated(){
     </div>
   </div>
   <div class="real-footer">
-    <div class="url-box">    当前显示页面为 </div>
+    <div class="url-box">    当前显示页面为:{{ currentUrl }}</div>
   </div>
 </template>
 
 <style scoped>
 .real-footer{
   width: 100%;
-  height: 30px;
+  height: 28px;
   /* border: 1px solid; */
   /* background-color: aqua; */
   /* margin-left: 12px; */
@@ -650,11 +650,12 @@ input[type="radio"]:checked + label .big-btn-display {
 }
 
 .model-selection-btn-box {
-  margin-left: 5px;
+  margin-left: 15px;
   margin-top: 13px;
   position: absolute;
   left: 0;
-  background-color: azure;
+  border-radius: 5px;
+  /* background-color: azure; */
   height: 25px;
   width: 70px;
 }
@@ -673,6 +674,11 @@ input[type="radio"]:checked + label .big-btn-display {
   order: 0;
   text-align: center;
   font-size: 25px;
+  cursor: pointer;
+}
+.other-btn-box:hover{
+  color: blue;
+  transition: 0.3s ease;
 }
 .other-btn-description{
   height: 30px;
@@ -744,10 +750,14 @@ input[type="radio"]:checked + label .big-btn-display {
   width: 90%;
   height: 25px;
   /* margin-top: 20px; */
-  /* padding: 12px; */
+  padding: 5px;
   /* border: 1px solid; */
   border-radius: 5px;
   background-color: rgb(255, 255, 255);
+  box-sizing: border-box;
+  overflow: hidden; 
+  white-space: nowrap; 
+  text-overflow: ellipsis;
 
 }
 </style>
