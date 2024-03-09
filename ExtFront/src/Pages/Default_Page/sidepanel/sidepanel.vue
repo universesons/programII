@@ -366,6 +366,29 @@ updated(){
         <div class="logo-box">
           <img class="logo" src="../../../assets/HIT.png" alt="">
         </div>
+        <div class="display-box">
+          <div v-if="read_mode == false" class="time-selector-box">
+            开始时间：
+            <div class="time-selector">
+              <!-- <input type="number" id="time-box" min="0" max="23" :value="startTime.hour" >  -->
+              <input type="number" id="time-box" min="0" max="23" v-model="startTime.hour" >
+              <label for="start-hour">时</label>
+              <input type="number" id="time-box" min="0" max="59" v-model="startTime.minute"> 
+              <label for="start-minute">分</label>
+              <input type="number" id="time-box" min="0" max="59" v-model="startTime.second">
+              <label for="start-second">秒</label>
+            </div>
+            结束时间：
+            <div class="time-selector">
+                <input type="number" id="time-box" min="0" max="23" v-model="endTime.hour"> 
+                <label for="end-hour">时</label>
+                <input type="number" id="time-box" min="0" max="59" v-model="endTime.minute"> 
+                <label for="end-minute">分</label>
+                <input type="number" id="time-box" min="0" max="59" v-model="endTime.second">
+                <label for="end-second">秒</label>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="chat-display-region" v-else-if="showMode==='chat'">
         <div class="contact-container">
@@ -384,11 +407,11 @@ updated(){
         <div class="btn-box">
           <div class="model-selection-btn-box"><select name="model" id="model" v-model="model"><option>活字3</option><option>glm</option></select></div>
           <div class="btn-combination" title="上传文件">
-            <div class="other-btn-box"><i class="bi bi-file-earmark-arrow-up"></i></div>
+            <div class="other-btn-box"><button class="other-btn"><i class="bi bi-file-earmark-arrow-up"></i></button></div>
             <!-- <div class="other-btn-description">上传</div> -->
           </div>
           <div class="btn-combination" title="切换模式">
-            <div class="other-btn-box"><i class="bi bi-shift"></i></div>
+            <div class="other-btn-box" ><button class="other-btn" @click="shiftReadMode()"><i class="bi bi-shift"></i></button></div>
             <!-- <div class="other-btn-description">切换</div> -->
           </div>
           <!-- <div class="btn-combination">
@@ -675,7 +698,12 @@ input[type="radio"]:checked + label .big-btn-display {
   justify-content: flex-end; 
   /* border: 1px solid; */
 }
-
+.display-box{
+  width: 100%;
+  height: calc(100% - 80px);
+  box-sizing: border-box;
+  /* border: 1px solid; */
+}
 .model-selection-btn-box {
   margin-left: 15px;
   margin-top: 13px;
@@ -703,7 +731,15 @@ input[type="radio"]:checked + label .big-btn-display {
   font-size: 25px;
   cursor: pointer;
 }
-.other-btn-box:hover{
+.other-btn{
+  height: 100%;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+.other-btn:hover{
   color: blue;
   transition: 0.3s ease;
 }
@@ -713,7 +749,37 @@ input[type="radio"]:checked + label .big-btn-display {
   text-align: center;
   /* border: 1px solid; */
 }
+.time-selector-box{
+  margin-left: auto;
+  margin-right: auto;
+  height: 35%;
+  width: 75%;
+  display: flex;
+  flex-direction:column;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.time-selector {
+  height: 40%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.time-selector input[type="number"] {
+  font-size: 28px;
+  text-align: center;
+  border: none;
+}
 
+#time-box{
+  height: 80%;
+  width: 20%;
+  border-radius: 10px;
+  background-color: transparent;
+
+}
 
 .input{
   background-color: rgb(236, 236, 236);
