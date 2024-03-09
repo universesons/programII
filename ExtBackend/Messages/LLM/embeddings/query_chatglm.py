@@ -10,7 +10,6 @@ from zhipuai import ZhipuAI
 def query_using_chatglm(api_key,base_name,query_sentence:str,query_k,threshold):
     
     query_res = []
-    # threshold = threshold  # 设定阈值,测试时候是1
     # 设置绝对路径
     pkl_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vector_store\\{base_name}.pkl")
     index_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vector_store\\{base_name}.index")
@@ -43,6 +42,3 @@ def query_using_chatglm(api_key,base_name,query_sentence:str,query_k,threshold):
             query_res.append(id_to_text[i])
 
     return query_res
-
-# if __name__ == "__main__":
-#     print(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),  f"knowledge_base\\vector_store\\"".index"))

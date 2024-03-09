@@ -6,10 +6,11 @@ import json
 import re
 from .PromptEng.less_prompt_engineering import choicequestion
 from .PromptEng.CoT_prompt_engineering import choicequestion_zero
+
 api_key = os.getenv("ZHIPU_KEY")
 logging.basicConfig(level=logging.INFO)
 
-def Chat_with_GLM4(api_key:str, user_input:str, previous_messages=None):
+def Chat_with_GLM4(api_key:str, user_input:str, previous_messages:list=None):
     client = ZhipuAI(api_key=api_key)  
     messages = previous_messages if previous_messages else []
     messages.append({"role": "user", "content": user_input})
@@ -21,7 +22,7 @@ def Chat_with_GLM4(api_key:str, user_input:str, previous_messages=None):
             tools=[{
                 "type": "retrieval",
                 "retrieval":{
-                    "knowledge_id":1763579903737024512##python知识库ID编号
+                    "knowledge_id":1763579903737024512 #python知识库ID编号
                 }
             }]
         )
@@ -39,15 +40,10 @@ def Chat_with_GLM4(api_key:str, user_input:str, previous_messages=None):
 
 #instruction页面所使用的对话机器人
 def Chat_with_GLM4_to_instruction(api_key:str,chunk=None):
-    # client = ZhipuAI(api_key=api_key)  
-    # messages = previous_messages if previous_messages else []
-    # messages.append({"role": "user", "content": user_input})
-
     prompt_template = f'''            
     '<指令>请根据如下片段回答相关问题,若如下片段不为空，则将原片段内容总结即可，不需要回答原片段的内容。在介绍身份时，你的身份是项目小助手,而不是小智或智谱清言除此之外，若如下片段为空，你需要自行推理或解决问题，而不是回答原片段为空后拒绝解决</指令>\n'
     <片段>{chunk}</片段>'''
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
-
     return modelResponse
 
 def GenerateChoiceQuestion(chunk):
@@ -55,7 +51,6 @@ def GenerateChoiceQuestion(chunk):
     prompt_template =choicequestion(chunk)
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
     return modelResponse
-    
     
 def GenerateAnswerQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
@@ -131,9 +126,3 @@ def format_to_dict(modelResponse):
 
 def FormatOutput(modelResponse):
     model_answer = json.loads(modelResponse[0].model_dump_json())['content']
-    pass
-if __name__ == "__main__":
-    ans = Chat_with_GLM4(api_key=api_key,user_input="你好")
-    print(ans)
-    print(type(ans))
-    # GenerateChoiceQuestion("sssssss")
