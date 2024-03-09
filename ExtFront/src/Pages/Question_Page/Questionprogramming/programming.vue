@@ -16,7 +16,7 @@ export default{
   data(){
     return{
       content:'',
-      questionStem:'题干部分测试',
+      questionStem:'编程题题干(代码填空)',
       questionAnswer:'答案',
       questionAnalysis:'解析',
       isShowAnswer:false,
@@ -84,30 +84,28 @@ export default{
     <div class="stem-box" >
       <div class="stem">
         <div v-html="markdown.render(questionStem)"></div>
-
       </div>
     </div>
-    <div class="answer-box" v-if="isShowAnswer===true">
+    <div class="answer-box" v-if="isShowAnswer===false">
       <div class="answer">
         <div v-html="markdown.render(questionAnswer)"></div>
 
       </div>
     </div>
-    <div class="analysis-box" v-if="isShowAnswer===true">
+    <div class="analysis-box" v-if="isShowAnswer===false">
       <div class="analysis">
         <div v-html="markdown.render(questionAnalysis)"></div>
-
       </div>
     </div>
     <div class="footer">
       <div class="small-btn-box">
-        <button class="small-btn" @click="CreateNewPage('../../../../HTML/subHTML/CompilerPage.html')"></button>
+        <button class="small-btn"><i class="bi bi-file-earmark-plus"></i><br>新建</button>
       </div>
       <div class="small-btn-box">
-        <button class="small-btn" @click="showAnswer">查看答案</button>
+        <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
       </div>
       <div class="big-btn-box">
-        <button class="big-btn"></button>
+        <button class="big-btn"><i class="bi bi-check-all"></i><br>参考代码</button>
       </div>
     </div>
   </div>
@@ -129,8 +127,8 @@ export default{
   /* border: 1px solid; */
 }
 .return{
-    margin-top: 5px;
-    margin-left: 5px;
+    margin-top: 4px;
+    margin-left: 4px;
     border: 0;
     display:flex;
     justify-content:center;
@@ -160,90 +158,115 @@ export default{
   flex: 1;
 }
 .stem{
-  border: 1px solid;
   margin-left: auto;
   margin-right: auto;
-  width: 90%;
-  height: 95%;
+  width: 95%;
+  height: 98%;
   border-radius: 20px;
   overflow-y: auto;
-  text-indent: 20px;
+  text-indent: 5px;
   font-size: 15px;
   font-family: SimSun;
-  padding-left: 10px;
+  padding-left: 5px;
   box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .answer-box{
-  /* border: 1px solid; */
   width: 100%;
   height: 10%;
-  
+  height: 55px;
 }
 .answer{
   margin-bottom: 5px;
-  border: 1px solid;
-  width: 90%;
+  width: 95%;
   height: 90%;
+  margin-top: 2px;
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
-  text-indent: 20px;
+  text-indent: 5px;
   font-size: 15px;
   font-family: SimSun;
-  padding-left: 10px;
+  padding-left: 5px;
   box-sizing: border-box;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
 }
 .analysis-box{
-  /* border: 1px solid; */
   width: 100%;
-  height: 20%;
+  height:25%;
 }
 .analysis{
   margin-bottom: 5px;
-  border: 1px solid;
-  width: 90%;
+  width: 95%;
   height: 97%;
   margin-left: auto;
   margin-right: auto;
   border-radius: 20px;
   overflow-y: auto;
-  text-indent: 20px;
+  text-indent: 5px;
   font-size: 15px;
   font-family: SimSun;
-  padding-left: 10px;
+  padding-left: 5px;
   box-sizing: border-box;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.15);
 }
 .footer{
   position: relative;
   display: flex;
-  border-top: 1px solid;
   width: 100%;
   height: 10%;
 }
 .small-btn{
+  border-radius: 15px;
+  border: none;
   height: 100%;
   width: 100%;
+  color: #717171;
+  background-color: #ffffff;
 }
 .small-btn-box{
   height: 60%;
   width: 20%;
-  border: 1px solid;
   margin: 12px;
   margin-left: 10px;
 }
 .big-btn{
   height: 100%;
   width: 100%;
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: larger;
+  border-radius: 50px / 100%;
+  background-image: linear-gradient(to right,rgb(115, 211, 255),rgb(28, 156, 236));
+
 }
 .big-btn-box{
   position: absolute;
   margin: 12px;
   height: 60%;
   width: 40%;
-  border: 1px solid;
   margin-left: 10px;
   right: 0;
+}
+.bi{
+  font-size: 20px;
+}
+.small-btn:hover{
+  background-color: #dfdfdf;
+  cursor: pointer;
+  color: #000000;
+  transition: 0.3s ease;
+}
+.big-btn:hover{
+  cursor: pointer;
+  background-image: linear-gradient(to right, rgb(155, 231, 255), rgb(68, 186, 256));
+  transition: all 0.3s ease;
+}
+.big-btn:active{
+  background-image: linear-gradient(to left,rgb(115, 211, 255),rgb(28, 156, 236));
+  transition: all 0.3s ease;
 }
 </style>

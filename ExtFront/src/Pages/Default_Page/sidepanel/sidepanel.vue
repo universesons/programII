@@ -539,7 +539,7 @@ input[type="radio"]:checked + label .big-btn-display {
   margin-top: 40px;
 }
 #frameless-btn-1{
-  margin-top: 80px;
+  margin-top: 150px;
 }
 .frameless-btn{
   height: 100%;
@@ -548,7 +548,6 @@ input[type="radio"]:checked + label .big-btn-display {
   border: none;
   font-size: 25px;
   transition: 0.3s ease;
-  /* border: 1px solid; */
 }
 .frameless-btn:hover{
   transform:scale(1.2);
@@ -643,26 +642,40 @@ input[type="radio"]:checked + label .big-btn-display {
 .btn-box {
   position: relative;
   width: 100%;
-  height: 15%;
+  height: 20%;
   display: flex;
+  
   justify-content: flex-end; 
   /* border: 1px solid; */
 }
 
 .model-selection-btn-box {
   margin-left: 5px;
-  margin-top: 13px;
+  margin-top: 40px;
   position: absolute;
   left: 0;
   background-color: azure;
   height: 25px;
   width: 70px;
+  border-radius: 3px;
+  /* border: 1px solid; */
 }
+
 .btn-combination{
   /* border: 1px solid; */
+  margin-bottom: 0px;
+  margin-top: 30px;
   position: relative;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  padding-bottom: 5px;
+  color: #757575;
+}
+.btn-combination:hover{
+  color: black;
+  scale: 1.2;
+  transition: all 0.3s;
 }
 .other-btn-box {
   margin-right: 3px;
@@ -683,11 +696,11 @@ input[type="radio"]:checked + label .big-btn-display {
 
 
 .input{
-  background-color: rgb(236, 236, 236);
+  background-color: rgb(246, 246, 246);
   margin-left: auto;
   margin-right: auto;
   position: relative;
-  width: 90%;
+  width: 95%;
   height: 85%;
   border: 1px solid #fdfdfd;
   border-radius: 20px;
@@ -704,17 +717,17 @@ input[type="radio"]:checked + label .big-btn-display {
 }
 .input-inner-btn-box{
   height: 30px;
-  width: 55px;
+  width: 45px;
   float: right;
-  margin-top: 5px;
+  margin-top: 8px;
   margin-right: 5px;
   border: none;
 
 }
 .input-content{
-  background-color: rgb(236, 236, 236);
+  background-color: rgb(247, 247, 247);
 
-  margin-top: 2px;
+  margin-top: 5px;
   height: 100%;
   width: 100%;
   border: none;
@@ -723,16 +736,24 @@ input[type="radio"]:checked + label .big-btn-display {
   white-space: pre-wrap; /* 保留空白符序列，但会正常地进行换行 */
   word-wrap: break-word; /* 在单词内部进行换行 */
 }
-
+.input-content:focus{
+  outline: none;
+}
+.bi{
+  font-size: large;
+}
 .input-inner-button{
   height: 100%;
   width: 100%;
+  margin-right: 1px;
+  margin-bottom: 1px;
   border: none;
-  background-color: transparent;
+  /* background-color: aqua; */
+  background-color: rgb(246, 246, 246);
   transition: 0.3s ease;
 }
 .input-inner-button:hover{
-  transform: scale(1.5);
+  transform: scale(1.2);
   color: blueviolet;
   cursor: pointer;
 }

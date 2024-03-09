@@ -187,43 +187,20 @@ export default {
   box-sizing: border-box;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
-/* .reply-box {  
-  overflow-y: auto;  
-  position: relative;  
-  margin-top: 5px;  
-  margin-bottom: 5px;   
-  margin-left: auto;  
-  margin-right: auto;  
-  border-radius: 20px;  
-  width: 95%;  
-  flex: 1;  
-  padding: 10px; 
-  box-sizing: border-box; 
-}  
-  
-.reply {  
-  width: 100%;  
-  border: none;   
-  resize: none; 
-  outline: none; 
-  font-family: inherit; 
-  font-size: inherit;  
-  padding: 3px;   
-} */
 .reply-box {  
   overflow-y: auto;  
   position: relative;  
   margin-top: 10px;  
   margin-bottom: 10px;  
-  border: 1px solid #ccc; /* 使用浅灰色边框 */  
+  border: 1px solid #ccc;  
   margin-left: auto;  
   margin-right: auto;  
-  border-radius: 10px; /* 稍微减少圆角大小 */  
+  border-radius: 10px; 
   width: 90%;  
   flex: 1;  
-  padding: 10px; /* 添加一些内边距 */  
-  background-color: #fff; /* 设置背景颜色为白色 */  
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* 添加阴影增加立体感 */  
+  padding: 10px;  
+  background-color: #fff; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
 }  
   
 .reply { 
@@ -233,30 +210,28 @@ export default {
   resize: none;  
   outline: none;  
   font-family: inherit;  
-  font-size: 16px; /* 设置字体大小 */  
-  line-height: 1.5; /* 设置行高 */  
-  padding: 10px; /* 为文本内容添加内边距 */  
-  color: #333; /* 设置文本颜色 */  
-  transition: border-color 0.3s ease; /* 过渡效果，使边框颜色变化更平滑 */  
+  font-size: 16px;  
+  line-height: 1.5; 
+  padding: 10px; 
+  color: #333;   
+  transition: border-color 0.3s ease; 
 }  
   
 .reply:focus {  
-  border-bottom: 2px solid #6db3fe; /* 聚焦时添加底部边框，突出显示 */  
+  border-bottom: 2px solid #6db3fe;   
 }  
   
 .reply::placeholder {  
-  color: #999; /* 设置占位符颜色 */  
-  font-style: italic; /* 设置占位符字体样式 */  
+  color: #999;  
+  font-style: italic;  
 }
 .answer-box{
-  /* border: 1px solid; */
   width: 100%;
   height: 10%;
   height: 55px;
 }
 .answer{
   margin-bottom: 5px;
-  /* border: 1px solid; */
   width: 95%;
   height: 90%;
   margin-top: 2px;
