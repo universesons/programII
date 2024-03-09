@@ -1,5 +1,5 @@
 <script>
-import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions} from '../../../api/api.js'
+import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions,chatWithModel} from '../../../api/api.js'
 export default {
 data(){
   return{
@@ -7,7 +7,7 @@ data(){
     currentUrl:'',// 当前阅读页面的url
     contentId:-1,// 发送数据的Id
     receivedData:null,// 收到的数据
-    isSidebarOpen:false,// sidebar状态
+    // isSidebarOpen:false,// sidebar状态
     isEditable:true,//是否可编辑
     videoTime:0,//视频播放时间
     scrollPostion:0,//滚动条位置
@@ -35,6 +35,8 @@ data(){
     qId:0,
     nextPosition:-10000,
     showMode:"question",//页面内路由使用，分question,chat和preinstall
+    messages: [],//对话使用列表
+    model:"活字3",//使用模型
   }
 },
 methods: {
@@ -239,10 +241,10 @@ methods: {
       })
     })
   },
-  // 调整侧边栏是否展开
-  shiftSidebarStatus(){
-    this.isSidebarOpen = !this.isSidebarOpen
-  },
+  // // 调整侧边栏是否展开
+  // shiftSidebarStatus(){
+  //   this.isSidebarOpen = !this.isSidebarOpen
+  // },
   //调整可编辑模式
   shiftEditStatus(){
     this.isEditable = !this.isEditable
@@ -274,9 +276,29 @@ methods: {
   calculateToSeconds(h,m,s){
     return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
   },
-  toggleBigBtnStyle(){
-    this.bigBtnStyle = !this.bigBtnStyle
-  }
+  //发生信息
+  postMessage(){
+    if(this.showMode === "chat"){
+      this.createNewChatBox()
+    }
+    else if(this.showMode === "question" && this.currentUrl &&this.content &&this.qType && this.model === "glm"){
+
+    }
+  },
+  // 从原instruction搬运过来的方法
+  createNewChatBox() {
+    let userInput = this.content;
+    this.messages.push({ content: userInput, type: 'user-message' })
+    this.userInput = ''
+    chatWithModel(userInput).then(data =>{
+        let botReply = data.assistant
+        this.messages.push({ content: botReply, type: 'bot-message' })
+        this.$nextTick(() => {
+            const container = document.querySelector('.contact-container')
+            container.scrollTop = container.scrollHeight;
+        })
+    }).catch(error=>console.error(error))
+  },
 },
 computed:{
   sideBarWidth(){
@@ -348,11 +370,8 @@ updated(){
       <div class="chat-display-region" v-else-if="showMode==='chat'">
         <div class="contact-container">
             <div class="chat-container">
-              <div class="user-message">
-                  user-message
-              </div>
               <div class="bot-message">
-                  bot-message
+                  您好，请问有什么能够帮到您的吗？
               </div>
                 <div v-for="message in messages" :class="message.type">{{ message.content }}</div>
             </div>
@@ -363,7 +382,7 @@ updated(){
       </div>
       <div class="function-region">
         <div class="btn-box">
-          <div class="model-selection-btn-box"><select name="model" id="model"><option>活字3</option><option>glm</option></select></div>
+          <div class="model-selection-btn-box"><select name="model" id="model" v-model="model"><option>活字3</option><option>glm</option></select></div>
           <div class="btn-combination" title="上传文件">
             <div class="other-btn-box"><i class="bi bi-file-earmark-arrow-up"></i></div>
             <!-- <div class="other-btn-description">上传</div> -->
@@ -390,7 +409,7 @@ updated(){
             <textarea class="input-content" v-model="content" placeholder="请选取范围..."></textarea>
           </div>
           <div class="input-inner-btn-box">
-            <button class="input-inner-button"><i class="bi bi-send"></i></button>
+            <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button>
           </div>
         </div>
       </div>
@@ -421,7 +440,7 @@ updated(){
         <label for="radio3"><div class="big-btn-display"><i class="bi bi-chat-left-text"></i></div></label>
       </div>
       <div class="frameless-btn-box" id="frameless-btn-1" title="历史记录"><button class="frameless-btn" @click="gotoPage('../../../../HTML/subHTML/HistoryPage.html')"><i class="bi bi-clock"></i></button></div>
-      <div class="frameless-btn-box" title="登录"><button class="frameless-btn"><i class="bi bi-door-open"></i></button></div>
+      <div class="frameless-btn-box" title="登录"><button class="frameless-btn" @click="CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')"><i class="bi bi-door-open"></i></button></div>
       <div class="frameless-btn-box" title="设置"><button class="frameless-btn"><i class="bi bi-gear"></i></button></div>
 
     </div>
@@ -560,6 +579,7 @@ input[type="radio"]:checked + label .big-btn-display {
   flex-grow: 1;  
   background-color: white;
   border-radius: 20px;
+  width: 10%; /* 随手打的，什么情况，怎么就好了*/
   /* border: 1px solid; */
   /* background-color: beige; */
 }
@@ -567,13 +587,18 @@ input[type="radio"]:checked + label .big-btn-display {
   width: 100%;
   height: 47%;
   /* border: 1px solid; */
+  box-sizing: border-box;
 }
 .chat-display-region{
   position: relative;
   width: 100%;
-  height: 47%;
+  height: 50%;
   /* border: 1px solid; */
+  box-sizing: border-box;
+
+  /* box-sizing: border-box; */
 }
+
 .contact-container{
   position: relative;
   width: 100%;
@@ -584,7 +609,7 @@ input[type="radio"]:checked + label .big-btn-display {
   position: relative;
   margin-left: auto;
   margin-right: auto;
-  width: 95%;
+  /* width: 95%; */
   height: 100%;
   /* border: 1px solid; */
   overflow-y: auto;
@@ -594,9 +619,10 @@ input[type="radio"]:checked + label .big-btn-display {
   width: 80%;
   border: 1px solid;
   margin: 10px;
-    font-size: 20px;
-    border-radius: 15px;
-    padding: 10px 20px;
+  font-size: 20px;
+  border-radius: 15px;
+  padding: 10px 20px;
+  box-sizing: border-box;
 }
 .bot-message{
   height: auto;
@@ -606,6 +632,7 @@ input[type="radio"]:checked + label .big-btn-display {
   font-size: 20px;
   border-radius: 15px;
   padding: 10px 20px;
+  box-sizing: border-box;
 }
 .preInstall-display-region{
   width: 100%;

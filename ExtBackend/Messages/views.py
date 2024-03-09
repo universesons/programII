@@ -7,8 +7,8 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from .models import Question, Page,PreInstallQuestion
 
-from .LLM.Embeddings.query_chatglm import query_using_chatglm
-from .LLM.Embeddings.vectorize_chatglm import vectorize_chatglm
+from .LLM.embeddings.query_chatglm import query_using_chatglm
+from .LLM.embeddings.vectorize_chatglm import vectorize_chatglm
 
 from .LLM.DocumentLoaders.pdfLoader import RapidOCRPDFLoader
 

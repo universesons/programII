@@ -1,7 +1,7 @@
 from zhipuai import ZhipuAI,ZhipuAIError
 import os
 import logging
-from .Embeddings.query_chatglm import query_using_chatglm
+from .embeddings.query_chatglm import query_using_chatglm
 import json
 import re
 from .PromptEng.less_prompt_engineering import choicequestion
