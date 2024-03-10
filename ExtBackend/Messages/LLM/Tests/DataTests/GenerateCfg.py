@@ -14,7 +14,7 @@ with open(inputs_path, "r", encoding='utf-8') as f:
 with open(inst_path, "r", encoding='utf-8') as f:
     instrctions = json.load(f) #字典
 
-for i in tqdm.tqdm(range(50)):
+for i in tqdm.tqdm(range(200)):
     instruction = instrctions[random.choice(qclass)]
     input = random.choice(inputs[random.choice(iclass)])
 
