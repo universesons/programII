@@ -487,8 +487,8 @@ updated(){
         </div>
         <div class="input">
           <div class="content-box" >
-            <!-- <textarea class="input-content" v-model="content" placeholder="请选取范围..."></textarea> -->
-            <input type="text" class="input-content" v-model="content" placeholder="请选取范围..." @paste="handlePaste">
+            <textarea class="input-content" v-model="content" placeholder="请选取范围..." @paste="handlePaste"></textarea>
+            <!-- <input type="text" class="input-content" v-model="content" placeholder="请选取范围..." > -->
             <!-- <input type="text"  v-model="text" /> -->
             <img v-if="image" :src="image" style="height:50px;"/>
           </div>
