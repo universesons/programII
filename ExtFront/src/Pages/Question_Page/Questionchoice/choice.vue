@@ -1,5 +1,3 @@
-
-
 <script>
 import * as apis from '../../../api/api.js'
 

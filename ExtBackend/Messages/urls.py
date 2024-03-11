@@ -6,6 +6,7 @@ urlpatterns = [
     path("getText/<int:question_id>", views.getNakedQuestion, name="result"),
     path("postText", views.post_contents_page_glm, name="receive_content"),
     path("postVideo",views.post_contents_video_glm,name="receive_video_subtitle"),
+    path("postImg",views.post_img,name="receive_video_subtitle"),
     path("postUrl", views.record_Url_qNum, name="record_Url_qNum"),
     path("detectPage",views.is_Marked_url,name="isMarked_page"),    
     path("pregenerateProblems",views.preGenerate_text,name="Pregenerate"),    

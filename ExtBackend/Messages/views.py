@@ -5,6 +5,10 @@ from django.http import HttpResponse
 from django.utils import timezone
 # from .LLM.SparkApi import input_text
 from django.views.decorators.csrf import csrf_exempt
+
+from django.core.files.storage import default_storage
+from django.core.files.base import ContentFile
+
 from .models import Question, Page,PreInstallQuestion
 
 from .LLM.embeddings.query_chatglm import query_using_chatglm
@@ -16,6 +20,8 @@ from langchain.chains import SimpleSequentialChain
 from langchain.llms import chatglm
 from langchain.prompts import PromptTemplate
 from .LLM.LLM_ChatGLM import *
+
+from .LLM.DocumentLoaders.imgLoader import RapidOCRLoader
 
 from .reptail.scripts.bilibili_subtitle import get_subtitles_in_range,get_all_subtitles,extract_bv,download_subtitle_file,get_download_url
 from .reptail.scripts.download_page_text import crawl_webpage
@@ -355,6 +361,24 @@ def getHistoryInPage(request):
             "stem": questions[i].qstem,
         })
     return HttpResponse(json.dumps(res))
+
+@csrf_exempt
+def post_img(request):
+    if request.method == 'POST':
+        img = request.FILES['image']
+        
+        print(img)
+        print(type(img))
+
+        path = default_storage.save(os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\tmp\\{img.name}") , ContentFile(img.read()))
+
+        loader = RapidOCRLoader(file_path=path)
+        docs = loader.load()
+        print(docs)
+        # elements = loader._get_elements()
+        return HttpResponse('Image received')
+    else:
+        return HttpResponse('Invalid request')
 
 #计算文件的hash作为唯一标识符
 def calculate_file_hash(file_path):

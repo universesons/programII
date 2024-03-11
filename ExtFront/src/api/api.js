@@ -41,6 +41,19 @@ export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
         })
 }
 
+export const postImgMessage = (formData) => {
+    let headers = {
+        'Content-Type': 'multipart/form-data'
+    }
+    return messager.post(`postImg`, formData, {headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
 // 发送原内容先收到预生成题目
 export const PregenerateProblems = (url,content,qType) => {
     let headers = {

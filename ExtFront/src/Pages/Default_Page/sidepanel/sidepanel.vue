@@ -1,5 +1,5 @@
 <script>
-import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions,chatWithModel} from '../../../api/api.js'
+import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions,postImgMessage} from '../../../api/api.js'
 export default {
 data(){
   return{
@@ -38,6 +38,9 @@ data(){
     showMode:"question",//页面内路由使用，分question,chat和preinstall
     messages: [],//对话使用列表
     model:"活字3",//使用模型
+    //如下两个是测试用的，用完即删除
+    text: '',
+    image: null,
   }
 },
 methods: {
@@ -277,37 +280,37 @@ methods: {
   calculateToSeconds(h,m,s){
     return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
   },
-  //发生信息
-  postMessage(){
-    if(this.showMode === "chat"){
-      this.createNewChatBox()
-    }
-    else if(this.showMode === "question"){
-      // 很大程度上是防呆设计
-      if((this.read_mode===true&&this.content)||(this.read_mode== false)){
-        console.log("???")
-        if(this.currentUrl && this.model === "glm"){
-          console.log("!!!")
-          if(this.qType === 0){
-            console.log("xxx")
-            this.generateChoiceQuestion()
-          }
-          else if(this.qType === 1){
-            this.generateGapFillingQuestion()
-          }
-          else if(this.qType === 2){
-            this.generateShortAnswerQuestion()
-          }
-          else if(this.qType === 3){
-            this.generateProgrammingQuestion()
-          }
-          else{
-            console.log("error")
-          }
-        }
-      }
-    }
-  },
+  //发送信息
+  // postMessage(){
+  //   if(this.showMode === "chat"){
+  //     this.createNewChatBox()
+  //   }
+  //   else if(this.showMode === "question"){
+  //     // 很大程度上是防呆设计
+  //     if((this.read_mode===true&&this.content)||(this.read_mode== false)){
+  //       console.log("???")
+  //       if(this.currentUrl && this.model === "glm"){
+  //         console.log("!!!")
+  //         if(this.qType === 0){
+  //           console.log("xxx")
+  //           this.generateChoiceQuestion()
+  //         }
+  //         else if(this.qType === 1){
+  //           this.generateGapFillingQuestion()
+  //         }
+  //         else if(this.qType === 2){
+  //           this.generateShortAnswerQuestion()
+  //         }
+  //         else if(this.qType === 3){
+  //           this.generateProgrammingQuestion()
+  //         }
+  //         else{
+  //           console.log("error")
+  //         }
+  //       }
+  //     }
+  //   }
+  // },
   // 从原instruction搬运过来的方法
   createNewChatBox() {
     let userInput = this.content;
@@ -322,6 +325,44 @@ methods: {
         })
     }).catch(error=>console.error(error))
   },
+  // 控制粘贴
+  handlePaste(e) {
+    const clipboardData = e.clipboardData || window.clipboardData
+    if (!clipboardData) {
+      return
+    }
+    // 如果剪切板中的内容是图片
+    if (clipboardData.items && clipboardData.items.length > 0) {
+      for (let i = 0; i < clipboardData.items.length; i++) {
+        if (clipboardData.items[i].type.indexOf('image') > -1) {
+          const blob = clipboardData.items[i].getAsFile()
+          const reader = new FileReader()
+          reader.onload = (event) => {
+            this.image = event.target.result
+          }
+          reader.readAsDataURL(blob)
+          e.preventDefault()
+          break
+        }
+      }
+    }
+  },
+  // 抄的函数，用于发送图片对象
+  async sendImageToServer() {
+    // 将Base64图片转换为Blob对象
+    const response = await fetch(this.image)
+    const blob = await response.blob()
+
+    // 创建一个FormData对象并添加图片
+    const formData = new FormData()
+    formData.append('image', blob, 'image.png')
+    postImgMessage(formData)
+      .then(data=>{
+        console.log(data)
+      })
+      .catch(error => console.error(error))
+  },
+
 },
 computed:{
   sideBarWidth(){
@@ -446,10 +487,14 @@ updated(){
         </div>
         <div class="input">
           <div class="content-box" >
-            <textarea class="input-content" v-model="content" placeholder="请选取范围..."></textarea>
+            <!-- <textarea class="input-content" v-model="content" placeholder="请选取范围..."></textarea> -->
+            <input type="text" class="input-content" v-model="content" placeholder="请选取范围..." @paste="handlePaste">
+            <!-- <input type="text"  v-model="text" /> -->
+            <img v-if="image" :src="image" style="height:50px;"/>
           </div>
           <div class="input-inner-btn-box">
-            <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button>
+            <!-- <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button> -->
+            <button class="input-inner-button" @click="sendImageToServer"><i class="bi bi-send"></i></button>
           </div>
         </div>
       </div>
