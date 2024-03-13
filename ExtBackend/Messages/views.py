@@ -282,13 +282,12 @@ def q_pre_Test(request):
 @csrf_exempt
 def chat_with_model_glm4(request):
 
-    print(request)
-    print(request.body)
     data = json.loads(request.body)
     content = data.get('content')
 
-    matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name='readme',query_sentence=content,query_k=2,threshold=1.5) 
-    response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),matchedList[0])
+    # matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name='readme',query_sentence=content,query_k=2,threshold=1.5) 
+    # response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),matchedList[0])
+    response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),content)
     assistantResponse = json.loads(response[0].model_dump_json())['content']
     return HttpResponse(json.dumps({'assistant':assistantResponse}))
 
