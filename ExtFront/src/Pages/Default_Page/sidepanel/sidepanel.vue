@@ -1,5 +1,5 @@
 <script>
-import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions,postImgMessage} from '../../../api/api.js'
+import { postUrlTextMessage, postUrlVideoMessage ,isMarkedUrl,getPreInstallQuestions,postImgMessage,chatWithModel} from '../../../api/api.js'
 export default {
 data(){
   return{
@@ -282,36 +282,41 @@ methods: {
     return 3600*parseInt(h)+60*parseInt(m)+parseInt(s)
   },
   //发送信息
-  // postMessage(){
-  //   if(this.showMode === "chat"){
-  //     this.createNewChatBox()
-  //   }
-  //   else if(this.showMode === "question"){
-  //     // 很大程度上是防呆设计
-  //     if((this.read_mode===true&&this.content)||(this.read_mode== false)){
-  //       console.log("???")
-  //       if(this.currentUrl && this.model === "glm"){
-  //         console.log("!!!")
-  //         if(this.qType === 0){
-  //           console.log("xxx")
-  //           this.generateChoiceQuestion()
-  //         }
-  //         else if(this.qType === 1){
-  //           this.generateGapFillingQuestion()
-  //         }
-  //         else if(this.qType === 2){
-  //           this.generateShortAnswerQuestion()
-  //         }
-  //         else if(this.qType === 3){
-  //           this.generateProgrammingQuestion()
-  //         }
-  //         else{
-  //           console.log("error")
-  //         }
-  //       }
-  //     }
-  //   }
-  // },
+  postMessage(){
+    if(!this.image){
+      if(this.showMode === "chat"){
+        this.createNewChatBox()
+      }
+      else if(this.showMode === "question"){
+        // 很大程度上是防呆设计
+        if((this.read_mode===true&&this.content)||(this.read_mode== false)){
+          console.log("???")
+          if(this.currentUrl && this.model === "glm"){
+            console.log("!!!")
+            if(this.qType === 0){
+              console.log("xxx")
+              this.generateChoiceQuestion()
+            }
+            else if(this.qType === 1){
+              this.generateGapFillingQuestion()
+            }
+            else if(this.qType === 2){
+              this.generateShortAnswerQuestion()
+            }
+            else if(this.qType === 3){
+              this.generateProgrammingQuestion()
+            }
+            else{
+              console.log("error")
+            }
+          }
+        }
+      }
+    }
+    else if(this.image){
+      this.sendImageToServer()
+    }
+  },
   // 从原instruction搬运过来的方法
   createNewChatBox() {
     let userInput = this.content;
@@ -499,7 +504,7 @@ updated(){
           </div>
           <div class="input-inner-btn-box">
             <!-- <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button> -->
-            <button class="input-inner-button" @click="sendImageToServer"><i class="bi bi-send"></i></button>
+            <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button>
           </div>
         </div>
       </div>

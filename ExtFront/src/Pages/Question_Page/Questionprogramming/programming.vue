@@ -69,6 +69,7 @@ export default{
     let param = JSON.parse(localStorage.getItem('contentId')).contentId
     this.contentId = param.id
     this.ReceiveQuestion(this.contentId)
+    this.CreateNewPage('../../../../../HTML/subHTML/CompilerPage.html')
   },
 }
 </script>
@@ -166,7 +167,7 @@ export default{
   overflow-y: auto;
   text-indent: 5px;
   font-size: 15px;
-  font-family: SimSun;
+  font-family: 'SimSun';
   padding-left: 5px;
   box-sizing: border-box;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);

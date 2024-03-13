@@ -330,3 +330,20 @@ export const getHistory = (page, pageCap=5) => {
         })
 }
 
+// 把写的代码发送到后端让运行
+export const postPyCode = (pyCode) => {
+    let headers = {
+        
+    }
+    let data = {
+        pyCode:pyCode
+    }
+    return messager.post(`getPyCode`,data,{headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}

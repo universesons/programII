@@ -27,6 +27,9 @@ from .reptail.scripts.bilibili_subtitle import get_subtitles_in_range,get_all_su
 from .reptail.scripts.download_page_text import crawl_webpage
 # from .LLM.configsimport 
 from .LLM.LLM_ChatGLM import Chat_with_GLM4_to_instruction
+
+from .LLM.agent.Functions import python_inter,parse_function_call 
+
 import hashlib
 import asyncio
 
@@ -376,6 +379,30 @@ def post_img(request):
         print(docs)
         # elements = loader._get_elements()
         return HttpResponse('Image received')
+    else:
+        return HttpResponse('Invalid request')
+    
+#解析py代码并且返回结果
+@csrf_exempt
+def Interpret_pyCode(request):
+    if request.method == 'POST':
+
+        data = json.loads(request.body)
+        py_code = data.get('pyCode')
+        
+        result = python_inter(py_code)
+        print(result)
+        state = result['state']
+
+        if(state == 'success'):
+            output = result['output']
+        
+        elif(state == 'error'):
+            output = result['content']
+
+        else:
+            pass
+        return HttpResponse(json.dumps({"state":state,"output":output}))
     else:
         return HttpResponse('Invalid request')
 

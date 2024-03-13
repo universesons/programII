@@ -1,10 +1,24 @@
 <script>
+import { watchEffect, ref } from 'vue'
 export default{
+    setup(props){
+        const log = ref('log');
+        const analysis = ref('analysis');
+
+        watchEffect(() => {
+            if (props.codeLog) {
+                log.value = props.codeLog
+            }
+        })
+
+        return {
+            log,
+            analysis
+        }
+    },
     data(){
         return{
             view:'log',
-            log:'log',
-            analysis:'analysis'
         }
     },
     methods:{
@@ -16,12 +30,12 @@ export default{
         }
     },
     watch:{
-        view(){
 
-        }
-    }
+    },
+    props:['codeLog'],
 }
 </script>
+
 <template>
 <div class="panel">
     <div class="btn-box">

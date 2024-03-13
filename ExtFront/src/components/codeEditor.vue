@@ -11,42 +11,42 @@
 </template>
 
 <script>
-import Codemirror from "codemirror-editor-vue3";
+import Codemirror from "codemirror-editor-vue3"
 
 // placeholder
-import "codemirror/addon/display/placeholder.js";
+import "codemirror/addon/display/placeholder.js"
 
 // language
-import "codemirror/mode/clike/clike.js";
-import "codemirror/mode/python/python.js"; // Import Python mode
+import "codemirror/mode/clike/clike.js"
+import "codemirror/mode/python/python.js" 
 // placeholder
-import "codemirror/addon/display/placeholder.js";
+import "codemirror/addon/display/placeholder.js"
 // theme
-import "codemirror/theme/base16-light.css";
+import "codemirror/theme/base16-light.css"
 
-import { ref } from "vue";
+import { ref, watchEffect } from "vue"
+
 export default {
   components: { Codemirror },
-  setup() {
-    const code = ref(`
-// hello_world.cpp  
-#include <iostream> // 包含输入输出流头文件  
-  
-int main() { // 定义主函数  
-    std::cout << "Hello, World!" << std::endl;
-    return 0; // 返回 0 表示程序正常结束  
-}//请您完成您的代码……`);
-
-
+  setup(props) {
+    let code = ref(`print('hello,world!')`)
+    watchEffect(() => {
+      if (props.PreCode) {
+        code.value = props.PreCode
+      }
+    })
     return {
       code,
       cmOptions: {
-        mode: "text/x-c++src", // Language mode
+        mode: "python", // Language mode
         theme: "base16-light", // Theme
       },
-    };
+    }
   },
-};
+  props:['PreCode']
+}
+
+
 </script>
 
 <style scoped>

@@ -24,35 +24,46 @@ def parse_function_call(client, tools, model_response, messages):
         messages.append(response.choices[0].message.model_dump())
 
 
+import io
+import sys
+
 def python_inter(py_code:str, g:dict=globals()):
     # 核心在评估函数eval()
     global_vars_before = set(g.keys())
+    output = io.StringIO()  # 创建一个StringIO对象来保存输出
+    sys.stdout = output  # 重定向标准输出到StringIO对象
     try:
         exec(py_code, g)
     except Exception as e:
+        sys.stdout = sys.__stdout__  # 恢复标准输出
         return {"state" : "error",
-                "content" : f"{e}"}
+                "content" : f"{e}",
+                "output" : output.getvalue()}  # 返回执行的输出
 
+    sys.stdout = sys.__stdout__  # 恢复标准输出
     global_vars_after = set(g.keys())
     new_vars = global_vars_after - global_vars_before
     # 若有新变量产生
     if new_vars:
         result = {var: g[var] for var in new_vars}
         return {"state" : "success",
-                "content" : str(result)}
+                "content" : str(result),
+                "output" : output.getvalue()}  # 返回执行的输出
     # 若没有新变量产生，则可能是需要直接运行结果，也可能是代码执行过程中抛出异常
     else:
         try:
             # 若当前是需要直接输出，则返回最终执行结果
             return {"state" : "success",
-                    "content" : str(eval(py_code, g))}
-            # 注意，此处前端是否会对非字符串类型进行处理
+                    "content" : str(eval(py_code, g)),
+                    "output" : output.getvalue()}  # 返回执行的输出
         except Exception as e:
             try:
                 exec(py_code, g)
                 return {"state" : "success",
-                        "content" : "代码成功执行"}
+                        "content" : "代码成功执行",
+                        "output" : output.getvalue()}  # 返回执行的输出
             except Exception as e:
                 pass
             return {"state" : "error",
-                    "content" : f"{e}"}
+                    "content" : f"{e}",
+                    "output" : output.getvalue()}  # 返回执行的输出

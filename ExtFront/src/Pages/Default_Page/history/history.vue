@@ -191,6 +191,7 @@ export default{
     border-bottom: 1px solid;
     transition: 0.3s ease;
     /* margin-top: 10px; */
+    /* background-color: rgb(218, 240, 255); */
 }
 .box:hover{
     background-color: #d6d6d6;
