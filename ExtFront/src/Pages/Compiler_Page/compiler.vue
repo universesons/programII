@@ -12,6 +12,7 @@
         questionStem:'',
         questionAnswer:'',
         questionAnalysis:'',
+        questionCode:''
       }
     },
     components:{
@@ -28,7 +29,17 @@
           this.questionAnswer = this.receivedObject.answer
           this.questionAnalysis = this.receivedObject.analysis
         })
-    },
+      },
+      parseCode(){
+        const regex = /```([^]*?)```/g; // 使用 [\s\S]*? 来匹配任何字符，包括换行符
+        const codeMatch = this.questionStem.match(regex)
+        console.log(codeMatch)
+        if (codeMatch) {
+          this.questionCode = codeMatch[0].trim()
+        } else {
+          console.log("解析失败")
+        }
+      }
     },
     mounted(){
       let param = JSON.parse(localStorage.getItem('contentId')).contentId
@@ -36,6 +47,7 @@
       if(this.qId != -1){
         this.ReceiveQuestion(this.qId)
       }
+      this.parseCode()
     }
   }
 </script>
@@ -47,64 +59,50 @@
           <div>问题描述</div>
           <div>{{ questionStem }}</div>
           <div>示例</div>
+          {{ questionCode }}
         </div>
         <div class="problem-footer">
         </div>
       </div>
       <div class="editor-section">
-        <div class="language-tabs">
-          <codemenu />
-          <!-- More tabs... -->
-        </div>
-        <!-- <textarea class="code-editor">
-          // 代码编辑器
-        </textarea> -->
         <div class="editor-footer">
           <button-1 iconClass="bi bi-caret-right-fill" buttontext="运行"/>         
+          <codemenu />
           <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
         </div>
-        <code-editor></code-editor>
-        <div class="log">
+        <div class="code-editor-box">
+          <code-editor></code-editor>
+        </div>
+        <div class="log-box">
           <code-log></code-log>
         </div>
-        <!-- <div class="editor-footer">
-          <button-1 iconClass="bi bi-caret-right-fill" buttontext="运行"/>         
-          <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
-
-        </div> -->
       </div>
     </div>
   </template>
   
   <style scoped>
-body, html {
-  height: 100%;
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f5f5f5;
-}
-
 .container {
   display: flex;
   justify-content: space-between;
   padding: 20px;
   height: calc(100vh - 40px);
+  /* background-color: #333; */
 }
 
 .problem-section {
+  box-sizing: border-box;
   width: 46%;
   background-color: #fff;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
-
 .editor-section{
-  width: 46%;
-  background-color: #fdfdfd;
-  padding: 20px;
+  box-sizing: border-box;
+  width: 50%;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  height: 100%;
 }
 .problem-title, .language-tabs {
   font-size: 1.5rem;
@@ -130,23 +128,19 @@ body, html {
   justify-content: space-around;
   margin-bottom: 10px;
 }
+.code-editor-box{
 
-.code-editor {
-  width: 100%;
-  height: 300px;
-  margin-bottom: 20px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 10px;
-  font-family: 'Courier New', monospace;
 }
-  .editor-footer {
-    display: flex;
-    justify-content: space-between;
-  }
-  .log{
-    display: flex;
+.log-box{
 
-  }
-  </style>
+}
+::v-deep code-log {
+
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+}
+</style>
   

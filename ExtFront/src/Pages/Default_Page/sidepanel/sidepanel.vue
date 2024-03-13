@@ -41,6 +41,7 @@ data(){
     //如下两个是测试用的，用完即删除
     text: '',
     image: null,
+    selectedFile:null
   }
 },
 methods: {
@@ -263,15 +264,15 @@ methods: {
   updateInnerContent(event) {
     this.content = event.target.innerText
   },
-  //上传文件(不知道这个通信函数能不能用？)
-  uploadFile(event){
-    const file = event.target.files[0]
-    uploadFile(file).then(data=>{
-      console.log("upload file successfully!")
-    }).catch(error=>{
-      console.log("upload file failed")
-    })
-  },
+  // //上传文件(不知道这个通信函数能不能用？)
+  // uploadFile(event){
+  //   const file = event.target.files[0]
+  //   uploadFile(file).then(data=>{
+  //     console.log("upload file successfully!")
+  //   }).catch(error=>{
+  //     console.log("upload file failed")
+  //   })
+  // },
   //转换显示模式（视频还是文本）
   shiftReadMode(){
     this.read_mode = !this.read_mode
@@ -362,7 +363,11 @@ methods: {
       })
       .catch(error => console.error(error))
   },
-
+  //接收文件的函数
+  handleFileUpload(event) {
+      this.selectedFile = event.target.files[0];
+      console.log(this.selectedFile);
+    }
 },
 computed:{
   sideBarWidth(){
@@ -465,8 +470,8 @@ updated(){
         <div class="btn-box">
           <div class="model-selection-btn-box"><select name="model" id="model" v-model="model"><option>活字3</option><option>glm</option></select></div>
           <div class="btn-combination" title="上传文件">
-            <div class="other-btn-box"><button class="other-btn"><i class="bi bi-file-earmark-arrow-up"></i></button></div>
-            <!-- <div class="other-btn-description">上传</div> -->
+            <div class="other-btn-box"><button class="other-btn" @click=" this.$refs.fileInput.click()"><i class="bi bi-file-earmark-arrow-up"></i></button></div>
+            <input type="file" class="upload-file-box" ref="fileInput" @change="handleFileUpload">
           </div>
           <div class="btn-combination" title="切换模式">
             <div class="other-btn-box" ><button class="other-btn" @click="shiftReadMode()"><i class="bi bi-shift"></i></button></div>
@@ -779,6 +784,9 @@ input[type="radio"]:checked + label .big-btn-display {
   box-sizing: border-box;
   /* border: 1px solid; */
 }
+#model{
+  border-radius: 5px;
+}
 .model-selection-btn-box {
   margin-left: 5px;
   margin-top: 40px;
@@ -836,6 +844,9 @@ input[type="radio"]:checked + label .big-btn-display {
   width: 100%;
   text-align: center;
   /* border: 1px solid; */
+}
+.upload-file-box{
+  display: none;
 }
 .time-selector-box{
   margin-left: auto;

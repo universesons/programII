@@ -6,6 +6,7 @@
                     <i class="bi bi-arrow-left-short"></i>
                 </button>
             </div>
+            <div class="title">历史记录</div>
         </div>
       <div class="body">
         <!-- {{ objects }} -->
@@ -19,9 +20,9 @@
         </div>
       </div>
       <div class="footer">
-        <button @click="lastPage">上一页</button>
-        <input type="text" v-model="pageNum" @change="showHistory(pageNum,5)" @input="updatePageNum($event)" @keyup.enter="handleEnterKey">
-        <button @click="nextPage">下一页</button>
+        <button @click="lastPage" class="page-turning-btn"><i class="bi bi-arrow-bar-left"></i></button>
+        <input type="text" class="page-number-box" v-model="pageNum" @change="showHistory(pageNum,5)" @input="updatePageNum($event)" @keyup.enter="handleEnterKey">
+        <button @click="nextPage" class="page-turning-btn"><i class="bi bi-arrow-bar-right"></i></button>
       </div>
     </div>
 </template>
@@ -164,6 +165,12 @@ export default{
 .bi-arrow-left-short{
   font-size: 25px;
 }
+.title{
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 20px;
+    font-family: 'Simsun';
+}
 .body{
     /* border: 1px solid #0a0b0b; */
 }
@@ -226,7 +233,18 @@ export default{
   padding: 0;
   cursor: pointer;
 }
-
+.page-number-box{
+    width: 30px;
+    text-align: center;
+    border: none;
+}
+.page-turning-btn{
+    background-color: transparent;
+    border: none;
+}
+.page-turning-btn:hover{
+    color: blue;
+}
 .item-title {
   /* width: 200px;  */
   overflow: hidden; 
