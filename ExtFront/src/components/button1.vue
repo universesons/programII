@@ -11,13 +11,13 @@ const props = defineProps({
     }
 });
     const btnStyle = ref({
-        backgroundColor:'rgb(240,240,240)'
+        backgroundColor:'rgb(250,250,250)'
     });
     const handleMouseOver=()=>{
         btnStyle.value.backgroundColor='rgb(220,220,220)';
     };
     const handleMouseLeave=()=>{
-        btnStyle.value.backgroundColor='rgb(240,240,240)';
+        btnStyle.value.backgroundColor='rgb(250,250,250)';
     };
 
 </script>

@@ -1,6 +1,6 @@
 <template>
     <div>
-      <button @click="toggleDropdown" @mouseleave="handleMouseLeave" @mouseover="handleMouseOver" :style="btnStyle" class="dropdown-button">{{ buttonText }}</button>
+      <button @click="toggleDropdown" @mouseleave="handleMouseLeave" @mouseover="handleMouseOver" :style="btnStyle" class="dropdown-button"><i class="bi bi-caret-down-fill"></i>&nbsp;{{ buttonText }}</button>
       <transition name="fade">
         <ul v-if="isOpen" class="dropdown-menu">
             <li  @click="selectItem">{{ dropdownText }}</li>
@@ -20,14 +20,14 @@
   // ]);
   const dropdownText = ref('python');
   const btnStyle = ref({
-    backgroundColor: 'rgh(240,240,240)'
+    backgroundColor: 'rgh(250,250,250)'
   });
   
   const handleMouseOver=()=>{
-        btnStyle.value.backgroundColor='rgb(210,210,210)';
+        btnStyle.value.backgroundColor='rgb(220,220,220)';
     };
   const handleMouseLeave=()=>{
-        btnStyle.value.backgroundColor='rgb(240,240,240)';
+        btnStyle.value.backgroundColor='rgb(250,250,250)';
     };
 
   const toggleDropdown = () => {
@@ -42,7 +42,7 @@
     buttonText.value = 'python';
     dropdownText.value = 'C++';
   }
-    btnStyle.value.backgroundColor = 'rgb(240,240,240)';
+    btnStyle.value.backgroundColor = 'rgb(250,250,250)';
     isOpen.value = false;
   };
   </script>
@@ -51,7 +51,7 @@
 .dropdown-button {  
   /* padding: 10px 20px;   */
   width: 90px;
-  height: 40px;
+  height: 42px;
   font-size: 16px;  
   border: none;  
   cursor: pointer;  
@@ -88,7 +88,7 @@
   border: none;  
   cursor: pointer;  
   border-radius: 5%;  
-  background-color: rgb(240,240,240);  
+  background-color: rgb(250,250,250);  
   transition: background-color 0.3s ease;
 }  
   

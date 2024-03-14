@@ -102,12 +102,14 @@
         </div>
       </div>
       <div class="editor-section">
+        <h1 class="editor-title">代码编辑</h1>
         <div class="editor-footer">
-          <button-1 iconClass="bi bi-caret-right-fill" buttontext="运行" @click="postCode()"/>
-          <!-- <button ></button>          -->
           <codemenu />
-          <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
-          <button-1 iconClass="bi bi-box-arrow-in-up" buttontext="刷新代码"/>
+          <div class="btn-container">
+            <button-1 class="btn" iconClass="bi bi-caret-right-fill" buttontext="运行" @click="postCode()"/> 
+            <button-1 class="btn" iconClass="bi bi-box-arrow-in-up" buttontext="提交"/>
+            <button-1 class="btn" iconClass="bi bi-arrow-repeat" buttontext="刷新"/>
+          </div>  
         </div>
         <div class="code-editor-box">
           <!-- 由于不会写跨组件的双向数据绑定，因此决定把code-editor展开 -->
@@ -145,15 +147,21 @@
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  height: 100%;
 }
+/* .btn{
+  display: flex;
+  justify-content: flex-end;
+} */
 .editor-section{
   box-sizing: border-box;
   width: 50%;
   border-radius: 10px;
   box-shadow: 0 0 10px rgba(0,0,0,0.1);
   height: 100%;
+  padding: 20px;
 }
-.problem-title, .language-tabs {
+.problem-title, .language-tabs,.editor-title {
   font-size: 1.5rem;
   color: #333;
   margin-bottom: 20px;
@@ -167,29 +175,40 @@
   font-size: 15px;
 }
 
-.problem-footer, .editor-footer {
+.problem-footer{
   display: flex;
   justify-content: space-around;
   margin-top: 10px;
   background-color: rgb(250, 250,250);
 }
 
+
 .language-tabs {
   display: flex;
   justify-content: space-around;
   margin-bottom: 10px;
 }
-.code-editor-box{
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
 
-}
-.log-box{
-
+  .problem-section, .editor-section {
+    width: 100%;
+    margin-bottom: 20px;
+  }
 }
 
 
 .editor-footer {
   display: flex;
   justify-content: space-between;
+  background-color: rgb(250, 250,250);
+}
+
+.editor-footer > codemenu{
+  margin-right: auto;
 }
 
 :deep(.CodeMirror) {
