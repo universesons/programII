@@ -21,6 +21,8 @@ export default {
       isShowAnswer:false,
       receivedObject:'null',
       items:[],
+      inputs: [],
+      questionParts: [],
       markdown: new MarkdownIt()  
                     .use(MarkdownItAbbr)
                     .use(MarkdownItAnchor)
@@ -40,13 +42,17 @@ export default {
         window.location.href = page_url;
     },
     createItems() {
-      this.items = this.questionStem.split(' ').map(word => {
-        if (word === '_') {
-          return { component: 'input', value: '' }
-        } else {
-          return { component: 'span', value: word + ' ' }
-        }
-      })
+      // let parts = this.questionStem.split('_');
+      // this.inputs = new Array(parts.length - 1).fill('');
+      // this.questionStem = parts.map((part, index) => {
+      //     if (index < parts.length - 1) {
+      //         return `${part}<input type="text" style="width:40px" v-model="inputs[${index}]">`;
+      //     } else {
+      //         return part;
+      //     }
+      // }).join('');
+      this.questionParts = this.questionStem.split('_');
+      this.inputs = new Array(this.questionParts.length - 1).fill('');
     },
     ReceiveQuestion(QuestionId){
       apis.getTextMessage(QuestionId).then(data=>{
@@ -55,11 +61,17 @@ export default {
         this.questionAnswer = this.receivedObject.answer
         this.questionAnalysis = this.receivedObject.analysis
         this.createItems()
+        // this.parseStem()
       })
     },
 
     parseStem(){
-      this.questionStem =this.questionStem.replace('_','<div>')
+      console.log("进入parse函数")
+      // this.questionStem =this.questionStem.replace('_','<div>')
+      // this.questionStem =this.questionStem.replaceAll('_','<div class="gap" style="background:#66ccff;border:1px solid;height:20px;width:40px;display:inline-block;display:relative;box-sizing: border-box;margin:0;padding:0"><input type="text" style="height:100% width:100%"></div>')
+      this.questionStem =this.questionStem.replaceAll('_','<input type="text" style="width:40px ">')
+      console.log(this.questionStem)
+        console.log("执行完了")
     },
     updateValue(index, value) {
       this.items[index].value = value
@@ -70,7 +82,6 @@ export default {
         this.questionStem = this.receivedObject.stem
         this.questionAnswer = this.receivedObject.answer
         this.questionAnalysis = this.receivedObject.analysis
-        console.log(111)
       })
     }
   },
@@ -96,18 +107,25 @@ export default {
     </div>
     <div class="stem-box" >
       <div class="stem">
-        <div v-html="markdown.render(questionStem)"></div>
+        <!-- <div v-html="markdown.render(questionStem)"></div> -->
+        <!-- <div v-html="questionStem"></div> -->
+        <div>
+            <template v-for="(part, index) in questionParts">
+                <span v-html="part"></span>
+                <input v-if="index < questionParts.length - 1" type="text" style="width:40px;border-radius: 5px;border-color: aqua;" v-model="inputs[index]">
+            </template>
+        </div>
       </div>
     </div>
-    <div class="reply-box">
+    <!-- <div class="reply-box">
       <textarea class="reply" placeholder="请输入您的答案……"></textarea>
-    </div>
-    <div class="answer-box" v-if="isShowAnswer===false">
+    </div> -->
+    <div class="answer-box" v-if="isShowAnswer===true">
       <div class="answer">
         <div v-html="markdown.render(questionAnswer)"></div>
       </div>
     </div>
-    <div class="analysis-box" v-if="isShowAnswer===false">
+    <div class="analysis-box" v-if="isShowAnswer===true">
       <div class="analysis">
         <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
@@ -132,7 +150,7 @@ export default {
   height: 97vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid;
+  /* border: 1px solid; */
 }
 
 .header{
@@ -169,8 +187,10 @@ export default {
   flex-direction: column;
   width: 100%;
   height: 350px;
+  flex: 1;
 }
 .stem{
+  padding-top: 10px;
   margin-left: auto;
   margin-right: auto;
   width: 95%;
@@ -266,6 +286,7 @@ export default {
   display: flex;
   width: 100%;
   height: 10%;
+  bottom: 0;
 }
 .small-btn{
   border-radius: 15px;
@@ -318,4 +339,10 @@ export default {
   background-image: linear-gradient(to left,rgb(115, 211, 255),rgb(28, 156, 236));
   transition: 0.3s ease;
 }
+/* .gap{
+  height: 20px;
+  width: 40px;
+  background-color: #6db3fe;
+  border: 1px solid;
+} */
 </style>

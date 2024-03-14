@@ -46,33 +46,8 @@ export default {
     },
     //确认
     //变色效果不会写
-  confirmQuestion() {
-    // 清除所有选项的颜色
-      this.optionAClass = ''
-      this.optionBClass = ''
-      this.optionCClass = ''
-      this.optionDClass = ''
-
-      // 根据选择的选项和正确答案来设置颜色
-      if (this.selectedOption == this.questionAnswer) {
-        this['option' + this.selectedOption + 'Class'] = 'correct'
-      } else {
-        this['option' + this.selectedOption + 'Class'] = 'incorrect'
-        this['option' + this.questionAnswer + 'Class'] = 'correct'
-      }
-
-      // 确认按钮已被点击
-      this.isConfirmed = true
-
-      // 使用 nextTick 来等待 DOM 更新
-      this.$nextTick(() => {
-        // 这里的代码会在 DOM 更新后立即执行
-        this.optionAClass = this.optionAClass
-        this.optionBClass = this.optionBClass
-        this.optionCClass = this.optionCClass
-        this.optionDClass = this.optionDClass
-      })
-      this.showAnswer()
+    confirmQuestion() {
+      this.isConfirmed =true
     },
     //不会
     showNotUnderstand() {
@@ -165,41 +140,61 @@ export default {
         <div v-html="markdown.render(questionDescription)"></div>
       </div>
       <div class="option-box">
-        <div class="option" :class="{ 'selected': selectedOption === 'A' }"  @click="selectOption('A')" >
-          <div class="show-btn">A</div>
+        <div class="option"      
+        :style="isConfirmed && (selectedOption === 'A' && selectedOption === questionAnswer ? 'background-color: rgb(0, 255, 64)' :
+                                  selectedOption === 'A' && selectedOption !== questionAnswer ? 'background-color: red' :
+                                  questionAnswer === 'A' ? 'background-color: rgb(0, 255, 64)' :
+                                  'background-color: transparent')" 
+                                          @click="selectOption('A')">
+          <div class="show-btn":style="selectedOption==='A'? 'background-color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);' : 'background-color:rgb(239, 239, 239)'">A</div>
           <div class="input-btn">
             <input type="radio" id="optionA" name="option" value="A" v-model="selectedOption" >
-            <label for="optionA" :class="optionAClass">{{ optionA }}</label>
+            <label for="optionA">{{ optionA }}</label>
           </div>
         </div>
-        <div class="option" @click="selectOption('B')">
-          <div class="show-btn">B</div>
+        <div class="option"      
+        :style="isConfirmed && (selectedOption === 'B' && selectedOption === questionAnswer ? 'background-color: rgb(0, 255, 64)' :
+                                  selectedOption === 'B' && selectedOption !== questionAnswer ? 'background-color: red' :
+                                  questionAnswer === 'B' ? 'background-color: rgb(0, 255, 64)' :
+                                  'background-color: transparent')" 
+                                          @click="selectOption('B')">
+          <div class="show-btn":style="selectedOption==='B'? 'background-color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);' : 'background-color:rgb(239, 239, 239)'">B</div>
           <div class="input-btn">
             <input type="radio" id="optionB" name="option" value="B" v-model="selectedOption" >
-            <label for="optionB" :class="optionBClass">{{ optionB }}</label>
+            <label for="optionB">{{ optionB }}</label>
           </div>
         </div>
-        <div class="option" @click="selectOption('C')">
-          <div class="show-btn">C</div>
+        <div class="option"      
+        :style="isConfirmed && (selectedOption === 'C' && selectedOption === questionAnswer ? 'background-color: rgb(0, 255, 64)' :
+                                  selectedOption === 'C' && selectedOption !== questionAnswer ? 'background-color: red' :
+                                  questionAnswer === 'C' ? 'background-color: rgb(0, 255, 64)' :
+                                  'background-color: transparent')"  
+                                          @click="selectOption('C')">
+          <div class="show-btn":style="selectedOption==='C'? 'background-color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);' : 'background-color:rgb(239, 239, 239)'">C</div>
           <div class="input-btn">
             <input type="radio" id="optionC" name="option" value="C" v-model="selectedOption" >
-            <label for="optionC" :class="optionCClass">{{ optionC }}</label>
+            <label for="optionC">{{ optionC }}</label>
           </div>
         </div>
-        <div class="option" @click="selectOption('D')">
-          <div class="show-btn">D</div>
+        <div class="option"      
+        :style="isConfirmed && (selectedOption === 'D' && selectedOption === questionAnswer ? 'background-color: rgb(0, 255, 64)' :
+                                  selectedOption === 'D' && selectedOption !== questionAnswer ? 'background-color: red' :
+                                  questionAnswer === 'D' ? 'background-color: rgb(0, 255, 64)' :
+                                  'background-color: transparent')"  
+                                          @click="selectOption('D')">
+          <div class="show-btn":style="selectedOption==='D'? 'background-color: #ffffff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);' : 'background-color:rgb(239, 239, 239)'">D</div>
           <div class="input-btn">
             <input type="radio" id="optionD" name="option" value="D" v-model="selectedOption" >
-            <label for="optionD" :class="optionDClass">{{ optionD }}</label>
+            <label for="optionD">{{ optionD }}</label>
           </div>
         </div>
       </div>
-      <div class="answer-box" v-if="isShowAnswer===false">
+      <div class="answer-box" v-if="isShowAnswer===true">
         <div class="answer">
           <div v-html="markdown.render(questionAnswer)"></div>
         </div>
       </div>
-      <div class="analysis-box" v-if="isShowAnswer===false">
+      <div class="analysis-box" v-if="isShowAnswer===true">
         <div class="analysis">
           <div v-html="markdown.render(questionAnalysis)"></div>
         </div>
@@ -213,7 +208,7 @@ export default {
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
       </div>
       <div class="big-btn-box">
-        <button class="big-btn"><i class="bi bi-check-all"></i><br>确认</button>
+        <button class="big-btn" @click="confirmQuestion"><i class="bi bi-check-all"></i><br>确认</button>
       </div>
     </div>
   </div>
@@ -296,18 +291,22 @@ export default {
   background-color: #ffffff;
 }
 .option{
-  height: 40px;
+  min-height: 50px;
+  height: auto;
   width: 98%;
   /* border: 1px solid; */
   margin-left: auto;
   margin-right: auto;
-  margin-top: 8px;
+  margin-top: 10px;
   border-radius: 10px;
   cursor: pointer;
+  padding-top: 5px;
+  box-sizing: border-box;
 }
 input[type="radio"]:checked +label{
-  color: blue;
-  font-size: larger;
+  /* background-color: rgb(188, 224, 255); */
+  /* color: blue; */
+  /* font-size: larger; */
 }
 .option:hover{
   background-color: rgba(0, 0, 0, 0.1); 
@@ -440,4 +439,5 @@ input[type="radio"] {
   background-image: linear-gradient(to left,rgb(115, 211, 255),rgb(28, 156, 236));
   transition: all 0.3s ease;
 }
+
 </style>

@@ -104,12 +104,12 @@ export default {
     <div class="reply-box">
       <textarea class="reply" placeholder="请输入您的答案……"></textarea>
     </div>
-    <div class="answer-box" v-if="isShowAnswer===false">
+    <div class="answer-box" v-if="isShowAnswer===true">
       <div class="answer">
         <div v-html="markdown.render(questionAnswer)"></div>
       </div>
     </div>
-    <div class="analysis-box" v-if="isShowAnswer===false">
+    <div class="analysis-box" v-if="isShowAnswer===true">
       <div class="analysis">
         <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
@@ -134,7 +134,7 @@ export default {
   height: 97vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid;
+  /* border: 1px solid; */
 }
 
 .header{
