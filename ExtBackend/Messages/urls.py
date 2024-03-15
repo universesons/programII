@@ -16,5 +16,6 @@ urlpatterns = [
     path("chatWithModel",views.chat_with_model_glm4,name="chat"),   
     path("getPreinstall",views.get_Preinstall_Question,name="getPreinstall"),
     path("getHistoryInPage",views.getHistoryInPage,name="getHistoryInPage"),
-    path("getPyCode",views.Interpret_pyCode,name="parsePyCode")
+    path("getPyCode",views.Interpret_pyCode,name="parsePyCode"),
+    path("postInputs",views.getUserInput,name="postInputs"),
 ]

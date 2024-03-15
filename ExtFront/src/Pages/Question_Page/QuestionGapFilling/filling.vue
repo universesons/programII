@@ -83,6 +83,12 @@ export default {
         this.questionAnswer = this.receivedObject.answer
         this.questionAnalysis = this.receivedObject.analysis
       })
+    },
+    postUserAnswer(){
+      apis.postAnswer(this.inputs).then(data=>{
+        console.log("success")
+      }).catch(error=>{
+        console.error(error)})
     }
   },
   created(){
@@ -138,7 +144,7 @@ export default {
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
       </div>
       <div class="big-btn-box">
-        <button class="big-btn"><i class="bi bi-check-all"></i><br>确认</button>
+        <button class="big-btn" @click="postUserAnswer"><i class="bi bi-check-all"></i><br>确认</button>
       </div>
     </div>
   </div>

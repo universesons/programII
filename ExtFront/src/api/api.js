@@ -347,3 +347,20 @@ export const postPyCode = (pyCode) => {
             console.log(error)
         })
 }
+// 主观题发送答案的函数
+export const postAnswer = (inputs) => {
+    let headers = {
+        
+    }
+    let data = {
+        inputs:inputs
+    }
+    return messager.post(`postInputs`,data,{headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}

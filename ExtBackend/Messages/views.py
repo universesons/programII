@@ -406,6 +406,18 @@ def Interpret_pyCode(request):
     else:
         return HttpResponse('Invalid request')
 
+#获得user_input后对其进行解析，并考虑一种算法来判断正确情况？
+@csrf_exempt
+def getUserInput(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        user_input = data.get('inputs')
+        print(user_input)
+        return HttpResponse()
+    else:
+        return HttpResponse('Invalid request')
+
+
 #计算文件的hash作为唯一标识符
 def calculate_file_hash(file_path):
     with open(file_path, 'rb') as f:

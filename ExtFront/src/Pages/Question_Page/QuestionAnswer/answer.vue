@@ -23,6 +23,7 @@ export default {
       questionAnalysis:'解析',
       isShowAnswer:false,
       receivedObject:'null',
+      inputs:'',
       markdown: new MarkdownIt()  
                     .use(MarkdownItAbbr)
                     .use(MarkdownItAnchor)
@@ -71,6 +72,12 @@ export default {
       } else {
         console.error('Matching failed')
       }
+    },
+    postUserAnswer(){
+      apis.postAnswer(this.inputs).then(data=>{
+        console.log("success")
+      }).catch(error=>{
+        console.error(error)})
     }
   },
   mounted() {
@@ -102,7 +109,7 @@ export default {
       </div>
     </div>
     <div class="reply-box">
-      <textarea class="reply" placeholder="请输入您的答案……"></textarea>
+      <textarea class="reply" placeholder="请输入您的答案……" v-model="inputs"></textarea>
     </div>
     <div class="answer-box" v-if="isShowAnswer===true">
       <div class="answer">
@@ -122,7 +129,7 @@ export default {
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
       </div>
       <div class="big-btn-box">
-        <button class="big-btn"><i class="bi bi-check-all"></i><br>确认</button>
+        <button class="big-btn" @click="postUserAnswer()"><i class="bi bi-check-all"></i><br>确认</button>
       </div>
     </div>
   </div>

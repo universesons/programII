@@ -41,7 +41,7 @@ data(){
     //如下两个是测试用的，用完即删除
     text: '',
     image: null,
-    selectedFile:null
+    selectedFile:"null",
   }
 },
 methods: {
@@ -474,6 +474,10 @@ updated(){
       <div class="function-region">
         <div class="btn-box">
           <div class="model-selection-btn-box"><select name="model" id="model" v-model="model"><option>活字3</option><option>glm</option></select></div>
+          <div class="file-name" title="切换模式">
+            <div class="file-name-box" >{{ selectedFile === 'null'?"暂未选取文件":selectedFile.name }}</div>
+            <!-- <div class="other-btn-description">切换</div> -->
+          </div>
           <div class="btn-combination" title="上传文件">
             <div class="other-btn-box"><button class="other-btn" @click=" this.$refs.fileInput.click()"><i class="bi bi-file-earmark-arrow-up"></i></button></div>
             <input type="file" class="upload-file-box" ref="fileInput" @change="handleFileUpload">
@@ -820,6 +824,32 @@ input[type="radio"]:checked + label .big-btn-display {
   color: black;
   scale: 1.2;
   transition: all 0.3s;
+}
+.file-name{
+  margin-bottom: 0px;
+  margin-top: 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #204cff;
+  height: 40px;
+  width: 80px;
+  margin-right: 40px;
+  box-sizing: border-box;
+}
+.file-name-box{
+  border-radius: 10px;
+  border: 1px solid;
+  height: 30px;
+  width: 120px;
+  /* border: 1px solid; */
+  order: 0;
+  text-align: center;
+  padding: 5px;
+  box-sizing: border-box;
+    overflow: hidden; 
+  white-space: nowrap; 
+  text-overflow: ellipsis;
 }
 .other-btn-box {
   margin-right: 3px;
