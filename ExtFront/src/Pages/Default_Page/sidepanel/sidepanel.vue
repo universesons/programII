@@ -320,7 +320,7 @@
             createNewChatBox() {
                 let userInput = this.content;
                 this.messages.push({ content: userInput, type: 'user-message' })
-                this.userInput = ''
+                this.content = ''
                 chatWithModel(userInput).then(data => {
                     let botReply = data.assistant
                     this.messages.push({ content: botReply, type: 'bot-message' })
@@ -520,7 +520,6 @@
                         @paste="handlePaste"></textarea>
                     <img v-if="image" :src="image" style="height:50px;" />
                     <div class="input-inner-btn-box">
-                        <!-- <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button> -->
                         <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button>
                     </div>
                 </div>
@@ -736,11 +735,9 @@
 
 
     .display-region {
-        /* background-color: red; */
         overflow-y: hidden;
         width: 100%;
         height: 48%;
-        /* border: 1px solid; */
         box-sizing: border-box;
     }
 
@@ -749,66 +746,34 @@
         position: relative;
         width: 100%;
         height: 50%;
-        /* border: 1px solid; */
         box-sizing: border-box;
-
-        /* box-sizing: border-box; */
     }
 
     .contact-container {
         position: relative;
         width: 100%;
         height: 100%;
-        /* background-color: antiquewhite; */
     }
 
     .chat-container {
         position: relative;
         margin-left: auto;
         margin-right: auto;
-        /* width: 95%; */
         height: 100%;
-        /* border: 1px solid; */
         overflow-y: auto;
     }
-
-    /* .user-message {
-        background-color: #43c0ff;
-        height: auto;
-        width: 70%;
-        border: 1px solid;
-        color: rgb(248, 248, 248);
-        margin-top: 10px;
-        margin-left: 20%;
-        font-size: 15px;
-        border-radius: 20px;
-        padding: 10px 20px;
-        box-sizing: border-box;
-    }
-
-    .bot-message {
-        background-color: rgb(246, 246, 246);
-        height: auto;
-        width: 80%;
-        border: 1px solid;
-        margin: 10px;
-        font-size: 15px;
-        border-radius: 20px;
-        padding: 10px 20px;
-        box-sizing: border-box;
-    } */
 
     .chat-container {  
     display: flex;  
     flex-direction: column;  
     align-items: flex-start;  
-    width: 100%; /* 容器宽度 */  
+    width: 100%;   
     }  
     
     .chat-message-wrapper {  
         display: flex;  
         align-items: flex-start;  
-        margin-bottom: 10px; /* 消息之间的间距 */  
+        margin-bottom: 10px;
     }  
     
     .bot-avatar{  
@@ -836,7 +801,7 @@
         padding: 10px;  
         border-radius: 10px;  
         max-width: 70%; 
-        word-wrap: break-word; /* 防止文字溢出 */  
+        word-wrap: break-word;  
     }  
 
 
@@ -851,9 +816,9 @@
         padding: 10px;  
         border-radius: 10px;  
         max-width: 70%; 
-        word-wrap: break-word; /* 防止文字溢出 */
-        background-color: #43c0ff; /* 用户消息背景色 */  
-        color: rgb(248, 248, 248); /* 用户消息文字颜色 */  
+        word-wrap: break-word; 
+        background-color: #43c0ff;  
+        color: rgb(248, 248, 248);  
         margin-left: auto; 
     }
 
@@ -891,10 +856,9 @@
     .display-box {
         margin: 5px;
         width: 95%;
-        /* height: calc(100% - 80px); */
         height: (60% - 13vh);
         box-sizing: border-box;
-        /* border: 1px solid; */
+
     }
 
     #model {
@@ -914,16 +878,11 @@
     }
 
     .btn-combination {
-        /* overflow-y:hidden; */
-        /* border: 1px solid; */
         margin-top: 1px;
-        /* padding-top: 5%;
-  margin-top: auto; */
         position: relative;
         display: flex;
         flex-direction: column;
         cursor: pointer;
-        /* padding-bottom: 5px; */
         color: #757575;
     }
 
@@ -936,7 +895,6 @@
     .other-btn-box {
         height: 90%;
         width: 10%;
-        /* border: 1px solid; */
         order: 0;
         text-align: center;
         font-size: 25px;
