@@ -1,0 +1,9 @@
+data/*
+logs/*
+models/*
+runs/*
+
+__pycache__
+
+!.keep
+!data/example.json
