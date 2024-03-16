@@ -317,13 +317,13 @@ def record_Url_qNum(request):
 def is_Marked_url(request):
     data = json.loads(request.body)
     url = data.get('url')
-
-    page = Page.objects.get(url=url)
-
-    if page:
-        # qNum = page.qNum
+    try:
+        page = Page.objects.get(url=url)
+        print(f"page:{page.url}")
         return HttpResponse(json.dumps({"qNum": page.qNum}))
-    else:
+    except Page.DoesNotExist:
+        # 如果对象不存在，返回-1
+        print("页面不存在！")
         return HttpResponse(json.dumps({"qNum": -1}))
 
 # 根据url和位置获取题目，为了保证是依次往下的，传的时候可以把上次位置传进来，找比上次大的那个
