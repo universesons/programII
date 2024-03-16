@@ -461,10 +461,25 @@
             <div class="chat-display-region" v-else-if="showMode==='chat'">
                 <div class="contact-container">
                     <div class="chat-container">
-                        <div class="bot-message">
-                            您好，请问有什么能够帮到您的吗？
+                        <div class="chat-message-wrapper">
+                            <div class="bot-avatar">  
+                                <img src="../../../../public/img/bot.jpeg" alt="Bot Avatar">  
+                            </div>
+                            <div class="bot-message">
+                                您好，请问有什么能够帮到您的吗？
+                            </div>
                         </div>
-                        <div v-for="message in messages" :class="message.type">{{ message.content }}</div>
+                        <div v-for="message in messages" class="chat-message-wrapper" :class="{'user-message-wrapper': message.type === 'user-message'}">  
+                            <div class="user-message" v-if="message.type === 'user-message'">  
+                                {{ message.content }}  
+                            </div>  
+                            <div class="bot-message" v-else>  
+                                {{ message.content }}  
+                            </div>  
+                            <div class="user-avatar" v-if="message.type === 'user-message'">  
+                                <img src="../../../../public/img/user.jpg" alt="User Avatar">  
+                            </div>  
+                        </div>                       
                     </div>
                 </div>
             </div>
@@ -503,8 +518,6 @@
                 <div class="content-box">
                     <textarea class="input-content" v-model="content" placeholder="请选取范围..."
                         @paste="handlePaste"></textarea>
-                    <!-- <input type="text" class="input-content" v-model="content" placeholder="请选取范围..." > -->
-                    <!-- <input type="text"  v-model="text" /> -->
                     <img v-if="image" :src="image" style="height:50px;" />
                     <div class="input-inner-btn-box">
                         <!-- <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button> -->
@@ -715,11 +728,9 @@
         position: relative;
         height: 100%;
         flex-grow: 1;
-        /* background-color: white; */
         background-color: white;
         border-radius: 20px;
         width: 10%;
-        /* 随手打的，什么情况，怎么就好了*/
 
     }
 
@@ -761,13 +772,15 @@
         overflow-y: auto;
     }
 
-    .user-message {
-        background-color: #d1d5da;
+    /* .user-message {
+        background-color: #43c0ff;
         height: auto;
-        width: 80%;
-        /* border: 1px solid; */
-        margin: 10px;
-        font-size: 17px;
+        width: 70%;
+        border: 1px solid;
+        color: rgb(248, 248, 248);
+        margin-top: 10px;
+        margin-left: 20%;
+        font-size: 15px;
         border-radius: 20px;
         padding: 10px 20px;
         box-sizing: border-box;
@@ -777,12 +790,71 @@
         background-color: rgb(246, 246, 246);
         height: auto;
         width: 80%;
-        /* border: 1px solid; */
+        border: 1px solid;
         margin: 10px;
-        font-size: 17px;
+        font-size: 15px;
         border-radius: 20px;
         padding: 10px 20px;
         box-sizing: border-box;
+    } */
+
+    .chat-container {  
+    display: flex;  
+    flex-direction: column;  
+    align-items: flex-start;  
+    width: 100%; /* 容器宽度 */  
+    }  
+    
+    .chat-message-wrapper {  
+        display: flex;  
+        align-items: flex-start;  
+        margin-bottom: 10px; /* 消息之间的间距 */  
+    }  
+    
+    .bot-avatar{  
+        width: 40px; 
+        height: 40px;   
+        border-radius: 50%;  
+        margin-right: 5px;   
+    }  
+    .user-avatar{
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-left: 5px;
+        margin-top: 0px;
+    }
+    
+    .bot-avatar img, .user-avatar img {  
+        width: 100%;  
+        height: auto;  
+        border-radius: inherit;  
+    }  
+    
+    .bot-message {  
+        background-color: rgb(246, 246, 246);  
+        padding: 10px;  
+        border-radius: 10px;  
+        max-width: 70%; 
+        word-wrap: break-word; /* 防止文字溢出 */  
+    }  
+
+
+    
+    .user-message-wrapper {  
+        align-items: flex-end;   
+        margin-left: auto;
+        margin-right: 0;
+    }  
+    
+    .user-message {  
+        padding: 10px;  
+        border-radius: 10px;  
+        max-width: 70%; 
+        word-wrap: break-word; /* 防止文字溢出 */
+        background-color: #43c0ff; /* 用户消息背景色 */  
+        color: rgb(248, 248, 248); /* 用户消息文字颜色 */  
+        margin-left: auto; 
     }
 
     .preInstall-display-region {
@@ -862,9 +934,6 @@
     }
 
     .other-btn-box {
-        /* margin-top: auto;
-  margin-right: 3px;
-  margin-left: 3px; */
         height: 90%;
         width: 10%;
         /* border: 1px solid; */
