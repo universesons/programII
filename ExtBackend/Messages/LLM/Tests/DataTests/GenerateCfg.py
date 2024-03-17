@@ -21,6 +21,3 @@ for i in tqdm.tqdm(range(200)):
     ioidic = getInstructionIO(instruction, input)
     ioilst.append(ioidic)
 
-with open(save_path, "w", encoding='utf-8') as f:
-    json.dump(ioilst, f, indent=4, ensure_ascii=False)
-
