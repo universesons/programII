@@ -48,7 +48,15 @@ def Chat_with_GLM4_to_instruction(api_key:str,chunk=None):
 
 def GenerateChoiceQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
-    prompt_template =choicequestion(chunk)
+    # prompt_template =choicequestion(chunk)
+    prompt_template =''''<指令>请根据选取片段的主要知识点，生成一道选择题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+            '生成内容请使用中文，生成题目尽可能为根据知识点生成的需要逻辑推理的应用题，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限)：。 </指令>\n'
+            <格式>:
+            题目:xxx...
+            答案:xxx...
+            解析:xxx...
+            </格式>
+    <片段>{chunk}</片段>'''
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
     return modelResponse
     
@@ -68,7 +76,7 @@ def GenerateAnswerQuestion(chunk):
 
 def GenerateProgrammingQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
-    prompt_template = f'''            
+    prompt_template = f'''
     '<指令>请根据选取片段的主要知识点，生成一道编程练习题，使用语言为Python语言,限定Python版本为3.9。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
             '生成内容请使用中文，生成题目为代码补全类型题目，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"<input>"表示被挖空位置)：。 </指令>\n'
             <格式>:

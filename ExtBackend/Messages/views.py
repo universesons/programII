@@ -136,7 +136,7 @@ def post_contents_video_glm(request):
         # 没找到那就先构建向量数据库,提取字幕信息写为raw_content
         print("视频数据缺失,即将开始构建...")
 
-        SESSDATA = "e1530166%2C1724810530%2C6ccd5%2A32CjDKEtUjty--pi-XAJ-peCvqeEX4qcjRLMGDS_B6OSLMkLHKmRIzMjK8zsoWH8-CXqcSVlFGWXl5QVZYLUt2eXUyRTF0MjBhMmhLQWNDOWpnVzRXWTZaYjhIeWtrMkM4dExwRXFUVEw5QW1DZWtkUGZZd2d5YXRnRUxwbEpleFIwTS1wQjRtZ0tBIIEC"
+        SESSDATA = "c30fed15%2C1727069552%2C85da9%2A32CjDa1oc0KZbMeeKY9CHjWZiofMAs2gEfjQrrBnaI9JcsUT3t-MG1Yuo5LZmEaO9aA_USVlY2N0tIUS1fT1pXWFdhOHRUT3M5Y2MyU3lxUy1VOTcyUERuSm9UdnkwLTBhUGF5WDNZRnVMV0V1cERTZkVBZ1RYSmVaQW00clpfWG01WWJkd0RfSl9nIIEC"
 
         subtitle_url = asyncio.run(get_download_url(bv_number=bv_number,sessData=SESSDATA))# 自动化获取SESSDATA
         download_subtitle_file(subtitle_url=subtitle_url,bv_number=bv_number)
