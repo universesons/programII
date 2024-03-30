@@ -119,7 +119,7 @@ export default{
   display: flex;
   flex-direction: column;
   /* padding-bottom: 100px;  */
-  border: 1px solid;
+  /* border: 1px solid; */
 }
 
 .header{

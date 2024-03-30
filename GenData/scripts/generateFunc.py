@@ -2,12 +2,20 @@ from zhipuai import ZhipuAI, ZhipuAIError
 import os, logging
 
 api_key = "af081be5402489a8eb0c446bd7e619db.Tv6CKlr3MiAlVE5f"
+
 client = ZhipuAI(api_key=api_key)
 
 def getInstructionIO(instruction:str, input:str):
     instios = getInstructionIOs(instruction, input)
     if instios is None:
         return None
+    print(instios)
+    cnt = 0
+    for i in instios:
+        cnt+=1
+        print(cnt)
+    print("+"*100)
+    print(cnt)
     instios["output"] = str(instios["output"][0].message.content)
     return instios
 

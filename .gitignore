@@ -33,3 +33,6 @@ ExtBackend/Messages/reptail/scripts/config.py
 
 #忽略bilibili下载字幕文件
 ExtBackend/Messages/reptail/bilibili_subtitle_files/*
+
+GenData/scripts/password.txt
+GenData/scripts/huozi_openai.py
