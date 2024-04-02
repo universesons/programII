@@ -17,7 +17,7 @@ window.addEventListener('scroll', function() {
   // 获取滚动条的位置
   scrollPosition = window.scrollY
   chrome.runtime.sendMessage({scrollPosition: scrollPosition})
-  console.log(scrollPosition)
+  // console.log(scrollPosition)
   // 监听指令
 })
 

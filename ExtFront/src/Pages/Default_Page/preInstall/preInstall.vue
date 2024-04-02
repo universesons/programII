@@ -57,6 +57,12 @@ export default {
       this.scrollPositionList.push(this.scrollPosition)
       this.qNums +=1
     },
+    deleteScrollPosition(){
+      if(this.scrollPositionList.length>0){
+        this.scrollPositionList.pop()
+        this.qNums -=1
+      }
+    },
     //在当前文字页面设置题目
     //记录题目
     recordQuestion(){
@@ -71,14 +77,17 @@ export default {
         this.questionStem = data.stem
         this.questionAnalysis = data.analysis
         this.questionAnswer = data.answer
-        if (questionType == 0) {
-          this.questionStem = this.parseStem_choice(this.questionStem)
+        if (this.questionType == 0) {
+          this.parseStem_choice()
           console.log("选择题格式化成功")
-        }else if(this.questionType == 1){
-          this.questionStem = this.parseStem_Filling(this.questionStem)
-          // let container = document.getElementsByClassName('stem')
-          // container.innerHTML = this.questionStem
         }
+        // else if(this.questionType == 1){
+        //   //填空
+        // }else if(this.questionType == 2){
+        //   //简答
+        // }else if(this.questionType == 3){
+        //   //编程
+        // }
       }).catch(error => {
         console.error(error)
       })
@@ -112,15 +121,10 @@ export default {
         window.location.href = page_url;
     },
     parseStem_choice(){
-      console.log("开始解析")
       const stemRegex = /^(.*?)选项:/s;
       const optionsRegex = /选项:(.*)$/s;
       const stemMatch = this.questionStem.match(stemRegex)
       const optionsMatch = this.questionStem.match(optionsRegex)
-      console.log(1)
-      // console.log(stemMatch)
-      console.log(2)
-      // console.log(optionsMatch)
       this.questionDescription = stemMatch
       if(stemMatch && optionsMatch) {
         this.questionDescription = stemMatch[1].trim()
@@ -130,7 +134,6 @@ export default {
           acc[`option${key}`] = value.trim()
           return acc
         }, {})
-        // console.log(this.questionDescription)
 
         this.optionA = this.options.optionA
         this.optionB = this.options.optionB
@@ -140,25 +143,20 @@ export default {
         console.error('Matching failed')
       }
     },
-    // 填空题模式解析，重点是要把__换成能填的input等
-    // 风格极度混乱
-    parseStem_Filling(text){
-        return text.replace(/_/g, '<input type="text" />')
-    },
-    testttt(){
-      apis.qpreInstallTest(9).then(data => {
-        this.questionStem = data.stem
-        this.questionAnalysis = data.analysis
-        this.questionAnswer = data.answer
-        this.questionStem = this.parseStem_choice(this.questionStem)
-        // let container = document.getElementsByClassName('stem')
-        // container.innerHTML = this.questionStem
-        console.log(">????????????")
+    // testttt(){
+    //   apis.qpreInstallTest(9).then(data => {
+    //     this.questionStem = data.stem
+    //     this.questionAnalysis = data.analysis
+    //     this.questionAnswer = data.answer
+    //     this.questionStem = this.parseStem_choice(this.questionStem)
+    //     // let container = document.getElementsByClassName('stem')
+    //     // container.innerHTML = this.questionStem
+    //     console.log(">????????????")
 
-      }).error(error=>{
-        console.error(error)
-      })
-    }
+    //   }).error(error=>{
+    //     console.error(error)
+    //   })
+    // }
   },
   mounted() {
     //监听滚动条
@@ -202,14 +200,17 @@ export default {
         <button @click="documentScrollPosition">
           设置弹出
         </button>
+        <button @click="deleteScrollPosition">
+          删除坐标
+        </button>
         <button @click="generateQuestions">
           生成题目
         </button>
         <button @click="confirm">
-          确认无误
+          确认
         </button>
-        <button @click="testttt">
-          测试函数
+        <button @click="getUrl">
+          刷新
         </button>
         <!-- <el-button type="primary">
           Primary

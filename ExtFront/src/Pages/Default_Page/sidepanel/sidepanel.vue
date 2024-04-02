@@ -10,7 +10,7 @@ export default {
             // isSidebarOpen:false,// sidebar状态
             isEditable: true,//是否可编辑
             videoTime: 0,//视频播放时间
-            scrollPostion: 0,//滚动条位置
+            scrollPosition: 0,//滚动条位置
             qType: 0,// 题目类型
             qTypeTmp: '0',//默认为选择
             read_mode: true,//true为文本，false为视频
@@ -199,6 +199,9 @@ export default {
                 localStorage.setItem('qLists', JSON.stringify({ 'qLists': positionList }))
                 this.nextPosition = positionList[0]
                 console.log("nextPosition:", this.nextPosition)
+                if(this.scrollPosition == this.nextPosition){
+                    this.popNotification("题目")
+                }
             }
         },
         //这个貌似没用，因为监听页面滚动条是contentscript的功能，应该只是测试用的
@@ -236,6 +239,7 @@ export default {
             chrome.runtime.sendMessage({ action: 'getUrl' }, (response) => {
                 this.currentUrl = response.url
             })
+            this.isMarkedPages()
         },
         getUrl_async() {
             return new Promise((resolve, reject) => {
@@ -388,10 +392,9 @@ export default {
         },
         //接收文件的函数
         handleFileUpload(event) {
-            this.selectedFile = event.target.files[0];
-            console.log(this.selectedFile);
+            this.selectedFile = event.target.files[0]
+            console.log(this.selectedFile)
         },
-        
     },
     computed: {
         sideBarWidth() {
@@ -399,9 +402,8 @@ export default {
         }
     },
     mounted() {
-        chrome.storage.onChanged.addListener(this.updateContent)
         this.listenToBackground()
-
+        chrome.storage.onChanged.addListener(this.updateContent)
         // 监听视频播放进度
         chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
             if (request.currentTime) {
@@ -409,18 +411,18 @@ export default {
             }
         })
         this.popProblem()
-        chrome.runtime.onMessage.addListener((request, sender, sendRequest) => {
-            if (request.scrollPosition) {
-                this.scrollPostion = parseInt(request.scrollPosition)
-                if (this.scrollPosition === this.nextPosition) {
-                    console.log("??????")
-                    this.popNotification()
-                    let positionList = localStorage.getItem('qLists')
-                    localStorage.removeItem('qLists')
-                    console.log(positionList)
-                }
-            }
-        })
+        // chrome.runtime.onMessage.addListener((request, sender, sendRequest) => {
+        //     if (request.scrollPosition) {
+        //         this.scrollPosition = parseInt(request.scrollPosition)
+        //         if (this.scrollPosition === this.nextPosition) {
+        //             console.log("??????")
+        //             this.popNotification()
+        //             let positionList = localStorage.getItem('qLists')
+        //             localStorage.removeItem('qLists')
+        //             console.log(positionList)
+        //         }
+        //     }
+        // })
 
         chrome.runtime.sendMessage({ action: 'getUrl' }, (response) => {
             this.currentUrl = response.url
@@ -431,7 +433,7 @@ export default {
     watch: {
         qTypeTmp() {
             this.qType = parseInt(this.qTypeTmp)
-        }
+        },
     },
     beforeDestroy() {
         chrome.storage.onChanged.removeListener(this.updateContent)
@@ -455,6 +457,7 @@ export default {
                 </div>
                 <div class="display-box">
                     <div v-if="read_mode == true" class="text-center">我来帮你出题吧</div>
+                    <!-- {{ scrollPosition }} -->
                     <div v-if="read_mode == false" class="time-selector-box">
                         开始时间：
                         <div class="time-selector">
@@ -600,7 +603,7 @@ export default {
             <div class="frameless-btn-box" id="frameless-btn-2" title="登录"><button class="frameless-btn"
                     @click="CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')"><i
                         class="bi bi-door-open"></i></button></div>
-            <div class="frameless-btn-box" id="frameless-btn-3" title="设置"><button class="frameless-btn"><i
+            <div class="frameless-btn-box" id="frameless-btn-3" title="设置" @click="gotoPage('../../../../HTML/subHTML/PreInstall.html')"><button class="frameless-btn"><i
                         class="bi bi-gear"></i></button></div>
         </div>
     </div>

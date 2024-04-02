@@ -51,29 +51,6 @@ export default {
         this.questionAnalysis = this.receivedObject.analysis
       })
     },
-    parseStem(){
-      const stemRegex = /^(.*?)选项:/s;
-      const optionsRegex = /选项:(.*)$/s;
-      const stemMatch = this.questionStem.match(stemRegex)
-      const optionsMatch = this.questionStem.match(optionsRegex)
-      this.questionDescription = stemMatch
-      if(stemMatch && optionsMatch) {
-        this.questionDescription = stemMatch[1].trim()
-        const optionsArray = optionsMatch[1].trim().split(/(?=A:|B:|C:|D:)/)
-        this.options = optionsArray.reduce((acc, option) => {
-          const [key, value] = option.split(/:(.+)/)
-          acc[`option${key}`] = value.trim()
-          return acc
-        }, {})
-
-        this.optionA = this.options.optionA
-        this.optionB = this.options.optionB
-        this.optionC = this.options.optionC
-        this.optionD = this.options.optionD
-      } else {
-        console.error('Matching failed')
-      }
-    },
     postUserAnswer(){
       if(this.inputs && this.questionStem != '题干部分测试'){
           apis.postAnswer_GLM(this.questionStem,this.inputs,this.questionAnswer).then(data=>{
