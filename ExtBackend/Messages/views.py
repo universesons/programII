@@ -347,6 +347,14 @@ def getNakedQuestion(request,question_id):
     return HttpResponse(json.dumps({"stem": question.qstem,
                                     "answer":question.answer,
                                     "analysis":question.analysis}))
+@csrf_exempt
+def getNakedQuestion_pre(request,question_id):
+    print(question_id)
+    id = question_id
+    question = PreInstallQuestion.objects.get(id=id)
+    return HttpResponse(json.dumps({"stem": question.qstem,
+                                    "answer":question.answer,
+                                    "analysis":question.analysis}))
 
 @csrf_exempt
 def getHistoryInPage(request):

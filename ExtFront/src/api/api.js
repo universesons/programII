@@ -228,6 +228,18 @@ export const getTextMessage = (id=-1) => {
         })
 }
 
+export const getTextMessage_pre = (id=-1) => {
+    return messager.get(`getText_pre/${id}`)
+        .then(response => {
+            console.log(response.content)
+            // return JSON.parse(response.content)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
+
 //get行为
 //发送:url
 //返回:一个列表，包含多个字典，每个字典包含以下键值对

@@ -192,16 +192,17 @@ export default {
                 await this.getPreQuestionsByUrl_async()
                 console.log("qList:", this.qList)
                 let positionList = []
+                let qIdList = []
                 // 如果qNum不对的话会导致数组越界
                 for (let i = 0; i < this.qNum; i++) {
                     positionList.push(this.qList["questions"][i]['position'])
+                    qIdList.push(this.qList["questions"][i]['id'])
                 }
                 localStorage.setItem('qLists', JSON.stringify({ 'qLists': positionList }))
+                localStorage.setItem('pre_qId', JSON.stringify({ 'pre_qId': qIdList }))
                 this.nextPosition = positionList[0]
                 console.log("nextPosition:", this.nextPosition)
-                if(this.scrollPosition == this.nextPosition){
-                    this.popNotification("题目")
-                }
+                console.log("qIdList",qIdList)
             }
         },
         //这个貌似没用，因为监听页面滚动条是contentscript的功能，应该只是测试用的
@@ -411,18 +412,26 @@ export default {
             }
         })
         this.popProblem()
-        // chrome.runtime.onMessage.addListener((request, sender, sendRequest) => {
-        //     if (request.scrollPosition) {
-        //         this.scrollPosition = parseInt(request.scrollPosition)
-        //         if (this.scrollPosition === this.nextPosition) {
-        //             console.log("??????")
-        //             this.popNotification()
-        //             let positionList = localStorage.getItem('qLists')
-        //             localStorage.removeItem('qLists')
-        //             console.log(positionList)
-        //         }
-        //     }
-        // })
+
+        //屎山警告！
+        let isNotificationPopped = false;
+
+        chrome.runtime.onMessage.addListener((request, sender, sendRequest) => {
+            if (request.scrollPosition) {
+                this.scrollPosition = parseInt(request.scrollPosition)
+                if (this.scrollPosition === this.nextPosition) {
+                    if (!isNotificationPopped) {
+                        this.popNotification("有新的题目")
+                        isNotificationPopped = true;
+                        // localStorage.removeItem('qLists')
+                        this.gotoPage('../../../../HTML/subHTML/pre_QuestionChoice.html')
+                    }
+                } else {
+                    isNotificationPopped = false;
+                }
+            }
+        })
+
 
         chrome.runtime.sendMessage({ action: 'getUrl' }, (response) => {
             this.currentUrl = response.url
