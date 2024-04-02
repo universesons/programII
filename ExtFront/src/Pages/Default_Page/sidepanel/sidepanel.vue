@@ -493,14 +493,14 @@ export default {
                             <div class="user-message" v-if="message.type === 'user-message'">
                                 {{ message.content }}
                             </div>
-                            <div class="bot-message" v-else>
-                                {{ message.content }}
-                            </div>
                             <div class="user-avatar" v-if="message.type === 'user-message'">
                                 <img src="../../../../public/img/user.jpg" alt="User Avatar">
                             </div>
-                            <div class="bot-avatar" v-else>
+                            <div class="bot-avatar" v-if="message.type !== 'user-message'">
                                 <img src="../../../../public/img/bot.jpeg" alt="Bot Avatar">
+                            </div>
+                            <div class="bot-message" v-if="message.type !== 'user-message'">
+                                {{ message.content }}
                             </div>
                         </div>
                     </div>
