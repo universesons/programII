@@ -349,15 +349,16 @@ export const postPyCode = (pyCode) => {
         })
 }
 // 主观题发送答案的函数
-export const postAnswer = (stem,inputs) => {
+export const postAnswer_GLM = (stem,inputs,goldReference) => {
     let headers = {
         
     }
     let data = {
         stem:stem,
-        inputs:inputs
+        inputs:inputs,
+        goldReference:goldReference
     }
-    return messager.post(`postInputs`,data,{headers: headers})
+    return messager.post(`postInputsGLM`,data,{headers: headers})
         .then(response => {
             console.log(response)
             return response.data

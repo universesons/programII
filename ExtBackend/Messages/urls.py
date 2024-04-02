@@ -17,5 +17,5 @@ urlpatterns = [
     path("getPreinstall",views.get_Preinstall_Question,name="getPreinstall"),
     path("getHistoryInPage",views.getHistoryInPage,name="getHistoryInPage"),
     path("getPyCode",views.Interpret_pyCode,name="parsePyCode"),
-    path("postInputs",views.getUserInput,name="postInputs"),
+    path("postInputsGLM",views.getUserInput_GLM,name="postInputs"),
 ]

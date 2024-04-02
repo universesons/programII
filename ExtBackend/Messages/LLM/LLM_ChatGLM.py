@@ -120,8 +120,18 @@ def CountingAndVotes():
     #投票选择
     pass
 
-def evaluateUserAnswers():
-    pass
+def evaluate_QuestionAnswer_GLM(qStem,user_input,goldReference):
+    #评估用户简答题答案
+    print("开始分析......")
+    api_key = os.getenv("ZHIPU_KEY")
+    prompt_template = f'''
+        <指令>请根据这个主观题的题目、可能的参考答案（不一定正确）对用户的回答做一个评估，首先对用户的回答做出正确与否的评价。如果用户的回答错误，逐步分析用户的回答，指出错误的步骤；如果正确，同样逐步分析用户回答</指令>
+        <题目>{qStem}</题目>
+        <可能的参考答案>{goldReference}</可能的参考答案>
+        <用户回答>{user_input}</用户回答>
+    '''
+    modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
+    return modelResponse
 
 def format_to_dict(modelResponse):
     input_str = json.loads(modelResponse[0].model_dump_json())['content']

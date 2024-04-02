@@ -115,6 +115,7 @@ export default {
       <div class="stem">
         <!-- <div v-html="markdown.render(questionStem)"></div> -->
         <!-- <div v-html="questionStem"></div> -->
+        <!-- <div class="">题目：</div> -->
         <div>
             <template v-for="(part, index) in questionParts">
                 <span v-html="part"></span>

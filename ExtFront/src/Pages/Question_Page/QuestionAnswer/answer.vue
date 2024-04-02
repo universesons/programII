@@ -24,6 +24,7 @@ export default {
       isShowAnswer:false,
       receivedObject:'null',
       inputs:'',
+      modelAnalysis:'无',
       markdown: new MarkdownIt()  
                     .use(MarkdownItAbbr)
                     .use(MarkdownItAnchor)
@@ -74,10 +75,13 @@ export default {
       }
     },
     postUserAnswer(){
-      apis.postAnswer(this.inputs).then(data=>{
-        console.log("success")
-      }).catch(error=>{
-        console.error(error)})
+      if(this.inputs && this.questionStem != '题干部分测试'){
+          apis.postAnswer_GLM(this.questionStem,this.inputs,this.questionAnswer).then(data=>{
+            this.modelAnalysis = data.assistant
+          console.log("success")
+        }).catch(error=>{
+          console.error(error)})
+        }
     }
   },
   mounted() {
@@ -118,6 +122,10 @@ export default {
     </div>
     <div class="analysis-box" v-if="isShowAnswer===true">
       <div class="analysis">
+        <div>模型分析结果:</div>
+        <div v-html="markdown.render(modelAnalysis)" style="color: aqua;"></div>
+        <!-- {{ modelAnalysis }} -->
+        <div>标准答案:</div>
         <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
     </div>
@@ -129,7 +137,7 @@ export default {
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
       </div>
       <div class="big-btn-box">
-        <button class="big-btn" @click="postUserAnswer()"><i class="bi bi-check-all"></i><br>确认</button>
+        <button class="big-btn" @click="postUserAnswer"><i class="bi bi-check-all"></i><br>确认</button>
       </div>
     </div>
   </div>
