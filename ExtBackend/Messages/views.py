@@ -20,6 +20,7 @@ from langchain.chains import SimpleSequentialChain
 from langchain.llms import chatglm
 from langchain.prompts import PromptTemplate
 from .LLM.LLM_ChatGLM import *
+# from .LLM.LLM_Huozi3 import *
 
 from .LLM.DocumentLoaders.imgLoader import RapidOCRLoader
 
@@ -49,6 +50,8 @@ def post_contents_page_glm(request):
         url = data.get('url')
         query_sentence = data.get('content')
         qtype = data.get('qType')
+        model = data.get('model')
+
         file_name = del_symbols(url=url)
         file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\raw_content\\{file_name}.txt")
         index_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\vector_store\\{file_name}.index")

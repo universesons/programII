@@ -107,7 +107,7 @@ export default {
             this.qType = 0
             if (this.read_mode == true) {
                 if (this.currentUrl && this.content) {
-                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType)
+                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType ,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -127,7 +127,7 @@ export default {
             this.qType = 1
             if (this.read_mode == true) {
                 if (this.currentUrl && this.content) {
-                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType)
+                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType ,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -147,7 +147,7 @@ export default {
             this.qType = 2
             if (this.read_mode == true) {
                 if (this.currentUrl && this.content) {
-                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType)
+                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType ,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -167,7 +167,7 @@ export default {
             this.qType = 3
             if (this.read_mode == true) {
                 if (this.currentUrl && this.content) {
-                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType)
+                    this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType ,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -291,6 +291,25 @@ export default {
                     if ((this.read_mode === true && this.content) || (this.read_mode == false)) {
                         console.log("???")
                         if (this.currentUrl && this.model === "glm") {
+                            console.log("!!!")
+                            if (this.qType === 0) {
+                                console.log("xxx")
+                                this.generateChoiceQuestion()
+                            }
+                            else if (this.qType === 1) {
+                                this.generateGapFillingQuestion()
+                            }
+                            else if (this.qType === 2) {
+                                this.generateShortAnswerQuestion()
+                            }
+                            else if (this.qType === 3) {
+                                this.generateProgrammingQuestion()
+                            }
+                            else {
+                                console.log("error")
+                            }
+                        }
+                        else if (this.currentUrl && this.model === "活字3") {
                             console.log("!!!")
                             if (this.qType === 0) {
                                 console.log("xxx")

@@ -25,6 +25,7 @@ export default {
       qId: -1,
       receivedObject: {},
       questionStem: '',
+      parsedQuestionStem:'',
       questionAnswer: '',
       questionAnalysis: '',
       questionCode: 'print("hello,world!")',
@@ -52,9 +53,12 @@ export default {
     },
     parseCode(str) {
       const regex = /```python([\s\S]*?)```/g
+      // const Qregex = /^.*?```/s
       const match = regex.exec(str)
       if (match) {
         this.questionCode = match[1]
+        this.parsedQuestionStem = this.questionStem.replace(this.questionCode,"")
+        this.parsedQuestionStem = this.parsedQuestionStem.replace("```python```","")
       }
       else {
         console.log('解析失败')
@@ -92,11 +96,11 @@ export default {
 <template>
   <div class="container">
     <div class="problem-section">
-      <h1 class="problem-title">问题标题</h1>
+      <h1 class="problem-title">题目</h1>
       <div class="problem-description">
-        <div>问题描述</div>
-        <div>{{ questionStem }}</div>
-        <div>示例</div>
+        <!-- <div>问题描述</div> -->
+        <div>{{ parsedQuestionStem }}</div>
+        <div></div>
       </div>
       <div class="problem-footer">
       </div>

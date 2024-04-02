@@ -4,6 +4,7 @@ __pycache__/
 #忽略build相关
 ExtFront/build/
 ExtFront/node_modules/
+node_modules
 
 #忽略配置
 .vscode/
@@ -34,5 +35,7 @@ ExtBackend/Messages/reptail/scripts/config.py
 #忽略bilibili下载字幕文件
 ExtBackend/Messages/reptail/bilibili_subtitle_files/*
 
+#忽略活字脚本
 GenData/scripts/password.txt
 GenData/scripts/huozi_openai.py
+

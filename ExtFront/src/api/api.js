@@ -1,14 +1,15 @@
 import messager from './index'
 
 //文章阅读模式
-export const postUrlTextMessage = (url,content,qType) => {
+export const postUrlTextMessage = (url,content,qType,model) => {
     let headers = {
         
     }
     let data = {
         url:url,
         content:content,
-        qType:qType
+        qType:qType,
+        model:model
     }
     return messager.post(`postText`,data,{headers: headers})
         .then(response => {

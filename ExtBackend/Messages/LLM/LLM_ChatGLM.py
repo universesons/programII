@@ -49,10 +49,16 @@ def Chat_with_GLM4_to_instruction(api_key:str,chunk=None):
 def GenerateChoiceQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     # prompt_template =choicequestion(chunk)
-    prompt_template =''''<指令>请根据选取片段的主要知识点，生成一道选择题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+    prompt_template =f'''            
+    '<指令>请根据选取片段的主要知识点，生成一道选择题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
             '生成内容请使用中文，生成题目尽可能为根据知识点生成的需要逻辑推理的应用题，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限)：。 </指令>\n'
             <格式>:
             题目:xxx...
+            选项:
+            A:xx...,
+            B:xx...,
+            C:xx...,
+            D:xx...,
             答案:xxx...
             解析:xxx...
             </格式>
@@ -96,10 +102,12 @@ def GenerateGapFillingQuestion(chunk):
     '<指令>请根据选取片段的主要知识点，生成一道填空题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
             '生成内容请使用中文，生成题目为根据知识点生成的原文填空，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"_"表示被挖空位置)：。 </指令>\n'
             <格式>:
-            题目:xxx_xxx_...
+            题目:xxx<gap>xxx...其中<gap>表示被挖空部分，如题目
             答案:第一处:xxx\n第二处:xxx\n...
             解析:xxx...
             </格式>
+            <参考题目格式1>“插入元素<gap>时，为了维护栈的单调性，需要依次弹出所有小于<gap>的元素?'其中<gap>为待输入部分”</参考题目格式1>
+            <参考题目格式2>“在平面上的一个直角三角形中，两个直角边边长的平方加起来等于斜边长的平方，即<gap>”。</参考题目格式2>
     <片段>{chunk}</片段>'''
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
     return modelResponse
@@ -110,6 +118,9 @@ def GenerateSolution():
 
 def CountingAndVotes():
     #投票选择
+    pass
+
+def evaluateUserAnswers():
     pass
 
 def format_to_dict(modelResponse):

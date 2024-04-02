@@ -69,7 +69,7 @@ export default {
       console.log("进入parse函数")
       // this.questionStem =this.questionStem.replace('_','<div>')
       // this.questionStem =this.questionStem.replaceAll('_','<div class="gap" style="background:#66ccff;border:1px solid;height:20px;width:40px;display:inline-block;display:relative;box-sizing: border-box;margin:0;padding:0"><input type="text" style="height:100% width:100%"></div>')
-      this.questionStem =this.questionStem.replaceAll('_','<input type="text" style="width:40px ">')
+      this.questionStem =this.questionStem.replaceAll('<gap>','<input type="text" style="width:40px ">')
       console.log(this.questionStem)
         console.log("执行完了")
     },
@@ -138,7 +138,7 @@ export default {
     </div>
     <div class="footer">
       <div class="small-btn-box">
-        <button class="small-btn"><i class="bi bi-skip-end-circle"></i><br>跳过</button>
+        <button class="small-btn" @click="gotoPage('../../../../../sidepanel.html')"><i class="bi bi-skip-end-circle"></i><br>跳过</button>
       </div>
       <div class="small-btn-box">
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
