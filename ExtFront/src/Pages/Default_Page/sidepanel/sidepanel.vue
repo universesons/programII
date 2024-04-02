@@ -390,7 +390,8 @@ export default {
         handleFileUpload(event) {
             this.selectedFile = event.target.files[0];
             console.log(this.selectedFile);
-        }
+        },
+        
     },
     computed: {
         sideBarWidth() {
@@ -585,21 +586,22 @@ export default {
                     <div class="big-btn-display"><i class="bi bi-chat-left-text"></i></div>
                 </label>
             </div>
-            <div class="big-btn-box" title="预设模式">
+            <!-- <div class="big-btn-box" title="预设模式">
                 <input type="radio" id="radio3" name="showMode" value="preinstall" class="big-btn" v-model="showMode">
                 <label for="radio3">
                     <div class="big-btn-display"><i class="bi bi-chat-left-text"></i></div>
                 </label>
-            </div>
+            </div> -->
             <div class="frameless-btn-box" id="frameless-btn-1" title="历史记录"><button class="frameless-btn"
                     @click="gotoPage('../../../../HTML/subHTML/HistoryPage.html')"><i class="bi bi-clock"></i></button>
             </div>
+            <div class="frameless-btn-box" id="frameless-btn-2" title="刷新"><button class="frameless-btn"
+                    @click="getUrl"><i class="bi bi-arrow-clockwise"></i></button></div>
             <div class="frameless-btn-box" id="frameless-btn-2" title="登录"><button class="frameless-btn"
                     @click="CreateNewPage('../../../../HTML/subHTML/WelcomePage.html')"><i
                         class="bi bi-door-open"></i></button></div>
             <div class="frameless-btn-box" id="frameless-btn-3" title="设置"><button class="frameless-btn"><i
                         class="bi bi-gear"></i></button></div>
-
         </div>
     </div>
 </template>

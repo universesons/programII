@@ -30,9 +30,15 @@ chrome.runtime.onMessage.addListener(
     if (request.url) {
       currentUrl = request.url
       console.log(currentUrl)
+      //并且这个函数非常优秀
     }
     if (request.action === 'getUrl') {
       sendResponse({url: currentUrl})
+      //也就是说这个函数是没发过去的那个函数
+      // console.log(currentUrl)
     }
     return true
 })
+
+
+

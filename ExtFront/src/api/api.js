@@ -349,11 +349,12 @@ export const postPyCode = (pyCode) => {
         })
 }
 // 主观题发送答案的函数
-export const postAnswer = (inputs) => {
+export const postAnswer = (stem,inputs) => {
     let headers = {
         
     }
     let data = {
+        stem:stem,
         inputs:inputs
     }
     return messager.post(`postInputs`,data,{headers: headers})
