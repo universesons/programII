@@ -190,5 +190,5 @@ def FormatOutput(modelResponse):
     model_answer = json.loads(modelResponse[0].model_dump_json())['content']
 
 if __name__ == "__main__":
-    ans = Chat_with_Huozi3(api_key=os.getenv("Huozi_key"), user_input="你好")
+    ans = Chat_with_Huozi3(api_key=os.getenv("Huozi_key"), user_input="你好，qing")
     print(ans)

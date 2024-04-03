@@ -39,3 +39,11 @@ ExtBackend/Messages/reptail/bilibili_subtitle_files/*
 GenData/scripts/password.txt
 GenData/scripts/huozi_openai.py
 
+#忽略opro数据
+ExtBackend/Messages/opro-main/outputs/*
+!ExtBackend/Messages/opro-main/outputs
+ExtBackend/Messages/opro-main/data/*
+!ExtBackend/Messages/opro-main/data
+!ExtBackend/Messages/opro-main/data/Question-data
+ExtBackend/Messages/opro-main/img
+
