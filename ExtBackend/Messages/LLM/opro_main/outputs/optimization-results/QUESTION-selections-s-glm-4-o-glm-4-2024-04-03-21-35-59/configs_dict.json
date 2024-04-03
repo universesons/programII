@@ -1,0 +1,20 @@
+{
+    "scorer_llm_dict": {
+        "model_type": "glm-4",
+        "max_decode_steps": 1024,
+        "temperature": 0.1,
+        "num_decodes": 1,
+        "batch_size": 1,
+        "num_servers": 1
+    },
+    "optimizer_llm_dict": {
+        "max_decode_steps": 1024,
+        "temperature": 0.99,
+        "batch_size": 1,
+        "num_decodes": 1
+    },
+    "instruction_pos": "Q_begin",
+    "optimizer_llm_temperature": 0.99,
+    "optimizer_llm_temperature_schedule": "constant",
+    "optimizer_llm_temperature_end": null
+}

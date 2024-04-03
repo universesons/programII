@@ -4,9 +4,7 @@ import logging
 from .embeddings.query_chatglm import query_using_chatglm
 import json
 import re
-from .PromptEng.less_prompt_engineering import choicequestion
-from .PromptEng.CoT_prompt_engineering import choicequestion_zero
-
+from .opro_main.opro.run_script import main
 api_key = os.getenv("ZHIPU_KEY")
 logging.basicConfig(level=logging.INFO)
 
@@ -49,9 +47,8 @@ def Chat_with_GLM4_to_instruction(api_key:str,chunk=None):
 def GenerateChoiceQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     # prompt_template =choicequestion(chunk)
-    prompt_template =f'''            
-    '<指令>请根据选取片段的主要知识点，生成一道选择题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
-            '生成内容请使用中文，生成题目尽可能为根据知识点生成的需要逻辑推理的应用题，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限)：。 </指令>\n'
+    prompt_template = main()+"下面是你要出题所依据的信息，题目内容不可和示例样本主题一致："+chunk+'''
+    '生成内容请使用中文，生成题目尽可能为根据知识点生成的需要逻辑推理的应用题，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限)：。 </指令>\n'
             <格式>:
             题目:xxx...
             选项:
@@ -62,7 +59,7 @@ def GenerateChoiceQuestion(chunk):
             答案:xxx...
             解析:xxx...
             </格式>
-    <片段>{chunk}</片段>'''
+    '''
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
     return modelResponse
     
