@@ -6,6 +6,7 @@ export default {
             content: '',// 用户选取内容
             currentUrl: '',// 当前阅读页面的url
             contentId: -1,// 发送数据的Id
+            loading: false,
             receivedData: null,// 收到的数据
             // isSidebarOpen:false,// sidebar状态
             isEditable: true,//是否可编辑
@@ -287,6 +288,7 @@ export default {
         },
         //发送信息
         postMessage() {
+            this.loading = true
             if (!this.image) {
                 if (this.showMode === "chat") {
                     this.createNewChatBox()
@@ -458,14 +460,14 @@ export default {
 </script>
 
 <template>
-    <div class="container">
-        <div class="panel">
-            <div class="display-region" v-if="showMode === 'question'">
+    <div class="container" >
+        <div class="panel" >
+            <div class="display-region" v-if="showMode === 'question'" >
                 <div class="logo-box">
                     <img class="logo" src="../../../assets/HIT.png" alt="">
                 </div>
-                <div class="display-box">
-                    <div v-if="read_mode == true" class="text-center">我来帮你出题吧</div>
+                <div class="display-box" >
+                    <div v-if="read_mode == true" class="text-center" >我来帮你出题吧</div>
                     <!-- {{ scrollPosition }} -->
                     <div v-if="read_mode == false" class="time-selector-box">
                         开始时间：
@@ -522,11 +524,14 @@ export default {
             <div class="preInstall-display-region" v-else-if="showMode === 'preInstall'">
 
             </div>
-            <div class="btn-box">
+            <div class="btn-box" >
                 <div class="model-selection-btn-box"><select name="model" id="model" v-model="model">
                         <option>活字3</option>
                         <option>glm</option>
-                    </select></div>
+                    </select>
+                    
+                </div>
+                <div v-if="loading && showMode==='question'" class="loading-animation"></div>
                 <div class="btn-combination" title="上传文件">
                     <div class="other-btn-box"><button class="other-btn" @click=" this.$refs.fileInput.click()"><i
                                 class="bi bi-file-earmark-arrow-up"></i></button></div>
@@ -535,28 +540,19 @@ export default {
                 <div class="btn-combination" title="切换模式">
                     <div class="other-btn-box"><button class="other-btn" @click="shiftReadMode()"><i
                                 class="bi bi-shift"></i></button></div>
-                    <!-- <div class="other-btn-description">切换</div> -->
                 </div>
-                <!-- <div class="btn-combination">
-            <div class="other-btn-box"><i class="bi bi-link-45deg"></i></div>
-            <div class="other-btn-description">链接</div>
-          </div>
-          <div class="btn-combination">
-            <div class="other-btn-box"><i class="bi bi-stopwatch"></i></div>
-            <div class="other-btn-description">{{ videoTime }}</div>
-          </div>
-          <div class="btn-combination">
-            <div class="other-btn-box"><i class="bi bi-hourglass-split"></i></div>
-            <div class="other-btn-description">{{ scrollPosition }}</div>
-          </div> -->
             </div>
-            <div class="input">
-                <div class="content-box">
+            <div class="input" >
+                <div class="content-box" >
                     <textarea class="input-content" v-model="content" placeholder="请选取范围..."
                         @paste="handlePaste"></textarea>
                     <img v-if="image" :src="image" style="height:50px;" />
+                    
                     <div class="input-inner-btn-box">
-                        <button class="input-inner-button" @click="postMessage"><i class="bi bi-send"></i></button>
+                        
+                        <button class="input-inner-button" @click="postMessage" :disabled="loading">
+                            <i class="bi bi-send"></i>       
+                        </button>
                     </div>
                 </div>
             </div>
@@ -629,7 +625,7 @@ export default {
     display: flex;
     flex-direction: row;
     box-sizing: border-box;
-
+    z-index: 10000;
 }
 
 .sidebar {
@@ -767,7 +763,6 @@ input[type="radio"]:checked+label .big-btn-display {
     background-color: white;
     border-radius: 20px;
     width: 10%;
-
 }
 
 
@@ -1102,4 +1097,23 @@ input[type="radio"]:checked+label .big-btn-display {
     text-overflow: ellipsis;
     overflow-y: hidden;
 }
+
+
+.loading-animation {
+    /* display: inline-block;s */
+    width: 40px;
+    height: 40px;
+    margin-right: 50px;
+    border: 5px solid #ccc;
+    border-radius: 50%;
+    border-top-color: #333;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
 </style>
