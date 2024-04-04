@@ -130,7 +130,7 @@ def evaluate_QuestionAnswer_GLM(qStem,user_input,goldReference):
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
     return modelResponse
 
-def format_to_dict(modelResponse):
+def format_to_dict_glm(modelResponse):
     input_str = json.loads(modelResponse[0].model_dump_json())['content']
     pattern = r'题目[:：](.*?)答案[:：](.*?)解析[:：](.*)'
     match = re.search(pattern, input_str, re.S)

@@ -72,8 +72,12 @@ export default {
       this.showRatingPanel =!this.showRatingPanel;
     },
     rate() {
-        alert('You rated ' + this.rating + '.');
         this.showRatingPanel = false; // 点击提交后隐藏评价面板
+        apis.rating(this.contentId,this.rating).then(
+          alert("你的评价是："+ this.rating)
+        ).catch(
+          error=>{console.error(error)}
+        )
     },
     parseStem(){
       console.log("进入parse函数")
@@ -161,12 +165,12 @@ export default {
         </div> -->
         <input type="range" min="0" max="5" step="1" v-model="rating" @mousemove="hoverRating">
             
-            <p>Your rating: {{ rating }}</p>
-            <button @click="rate">Submit</button>
+            <p>你的评分: {{ rating }}</p>
+            <button @click="rate">提交</button>
     </div>
     <div class="footer">
       <div class="small-btn-box">
-        <button class="small-btn" @click="gotoPage('../../../../../sidepanel.html')"><i class="bi bi-skip-end-circle"></i><br>跳过</button>
+        <button class="small-btn" @click="toggleRatiingPanel"><i class="bi bi-star-fill" style="color: rgb(240, 210, 51);"></i><br>评价</button>
       </div>
       <div class="small-btn-box">
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>

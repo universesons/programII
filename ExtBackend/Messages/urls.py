@@ -19,4 +19,6 @@ urlpatterns = [
     path("getHistoryInPage",views.getHistoryInPage,name="getHistoryInPage"),
     path("getPyCode",views.Interpret_pyCode,name="parsePyCode"),
     path("postInputsGLM",views.getUserInput_GLM,name="postInputs"),
+    path("rating",views.user_rating,name="rating"),
+
 ]
