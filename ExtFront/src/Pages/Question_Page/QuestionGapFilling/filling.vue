@@ -15,6 +15,9 @@ export default {
   data() {    
     return {
       content:'',
+      showRatingPanel: false, //控制评价面板的显示与隐藏
+      rating:0, //用户评价的星级
+      options:{},
       questionStem:'填空',
       questionAnswer:'答案',
       questionAnalysis:'解析',
@@ -65,7 +68,13 @@ export default {
         // this.parseStem()
       })
     },
-
+    toggleRatiingPanel(){
+      this.showRatingPanel =!this.showRatingPanel;
+    },
+    rate() {
+        alert('You rated ' + this.rating + '.');
+        this.showRatingPanel = false; // 点击提交后隐藏评价面板
+    },
     parseStem(){
       console.log("进入parse函数")
       // this.questionStem =this.questionStem.replace('_','<div>')
@@ -144,6 +153,16 @@ export default {
         <div>标准答案:</div>
           <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
+    </div>
+    <div v-if="showRatingPanel" id="ratingPanel">
+        <p style="font-size: 15px; font-weight: 600;">请评价：</p>
+        <!-- <div class="stars" id="stars">
+            <span v-for="i in 5" class="star" @click="rate(i)">&#9733;</span>
+        </div> -->
+        <input type="range" min="0" max="5" step="1" v-model="rating" @mousemove="hoverRating">
+            
+            <p>Your rating: {{ rating }}</p>
+            <button @click="rate">Submit</button>
     </div>
     <div class="footer">
       <div class="small-btn-box">

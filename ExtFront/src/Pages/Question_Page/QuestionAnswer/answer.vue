@@ -18,6 +18,8 @@ export default {
     return {
       content:'',
       reply: '', 
+      showRatingPanel: false, //控制评价面板的显示与隐藏
+      rating:0, //用户评价的星级
       questionStem:'题干部分测试',
       questionAnswer:'答案',
       questionAnalysis:'解析',
@@ -50,6 +52,13 @@ export default {
         this.questionAnswer = this.receivedObject.answer
         this.questionAnalysis = this.receivedObject.analysis
       })
+    },
+    toggleRatiingPanel(){
+      this.showRatingPanel =!this.showRatingPanel;
+    },
+    rate() {
+        alert('You rated ' + this.rating + '.');
+        this.showRatingPanel = false; // 点击提交后隐藏评价面板
     },
     postUserAnswer(){
       if(this.inputs && this.questionStem != '题干部分测试'){
@@ -105,6 +114,13 @@ export default {
         <div>标准答案:</div>
         <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
+    </div>
+    <div v-if="showRatingPanel" id="ratingPanel">
+        <p style="font-size: 15px; font-weight: 600;">请评价：</p>
+        <input type="range" min="0" max="5" step="1" v-model="rating" @mousemove="hoverRating">
+            
+          <p>Your rating: {{ rating }}</p>
+          <button @click="rate">Submit</button>
     </div>
     <div class="footer">
       <div class="small-btn-box">
