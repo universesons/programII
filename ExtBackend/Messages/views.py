@@ -20,7 +20,7 @@ from langchain.chains import SimpleSequentialChain
 from langchain.llms import chatglm
 from langchain.prompts import PromptTemplate
 from .LLM.LLM_ChatGLM import *
-# from .LLM.LLM_Huozi3 import *
+from .LLM.LLM_Huozi3 import *
 
 from .LLM.DocumentLoaders.imgLoader import RapidOCRLoader
 
@@ -95,19 +95,35 @@ def post_contents_page_glm(request):
     matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
     print("匹配完毕")
     if qtype == 0:
-        modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
+        if model == "glm":
+            modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
+        elif model == "huozi3":
+            modelResponse = GenerateChoiceQuestion_huozi3(matchedList[0]) 
     elif qtype ==1:
-        modelResponse = GenerateGapFillingQuestion(matchedList[0])
+        if model == "glm":
+            modelResponse = GenerateGapFillingQuestion(matchedList[0])
+        elif model == "huozi3":
+            modelResponse = GenerateGapFillingQuestion_huozi3(matchedList[0]) 
     elif qtype == 2:
-        modelResponse = GenerateAnswerQuestion(matchedList[0])
-        print(modelResponse)
+        if model == "glm":
+            modelResponse = GenerateAnswerQuestion(matchedList[0])
+        elif model == "huozi3":
+            modelResponse = GenerateAnswerQuestion_huozi3(matchedList[0]) 
+        # print(modelResponse)
     elif qtype == 3:
-        modelResponse = GenerateProgrammingQuestion(matchedList[0])
+        if model == "glm":
+            modelResponse = GenerateProgrammingQuestion(matchedList[0])
+        elif model == "huozi3":
+            modelResponse = GenerateProgrammingQuestion_huozi3(matchedList[0]) 
     else:
         print("未选择题目类型!")
         exit()
     
-    result = format_to_dict(modelResponse=modelResponse)
+    if model == "glm":
+        result = format_to_dict_glm(modelResponse=modelResponse)
+    elif model == "huozi3":
+        result = format_to_dict_huozi3(modelResponse=modelResponse)
+
     print(f"result:{result}")
 
     receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
@@ -127,6 +143,7 @@ def post_contents_video_glm(request):
         start_time = data.get('startTime')
         end_time = data.get('endTime')
         qtype = data.get('qType')
+        model = data.get('model')
         bv_number = extract_bv(url)
         file_name = del_symbols(url=url)
         file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\raw_content\\{file_name}.txt")
@@ -165,19 +182,33 @@ def post_contents_video_glm(request):
     print("+"*100)
     matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
     if qtype == 0:
-        modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
+        if model == "glm":
+            modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
+        elif model == "huozi3":
+            modelResponse = GenerateChoiceQuestion_huozi3(matchedList[0]) 
     elif qtype ==1:
-        modelResponse = GenerateGapFillingQuestion(matchedList[0])
+        if model == "glm":
+            modelResponse = GenerateGapFillingQuestion(matchedList[0])
+        elif model == "huozi3":
+            modelResponse = GenerateGapFillingQuestion_huozi3(matchedList[0]) 
     elif qtype == 2:
-        modelResponse = GenerateAnswerQuestion(matchedList[0])
-        print(modelResponse)
+        if model == "glm":
+            modelResponse = GenerateAnswerQuestion(matchedList[0])
+        elif model == "huozi3":
+            modelResponse = GenerateAnswerQuestion_huozi3(matchedList[0]) 
+        # print(modelResponse)
     elif qtype == 3:
-        modelResponse = GenerateProgrammingQuestion(matchedList[0])
+        if model == "glm":
+            modelResponse = GenerateProgrammingQuestion(matchedList[0])
+        elif model == "huozi3":
+            modelResponse = GenerateProgrammingQuestion_huozi3(matchedList[0]) 
     else:
         print("未选择题目类型!")
         exit()
-    
-    result = format_to_dict(modelResponse=modelResponse)
+    if model == "glm":
+        result = format_to_dict_glm(modelResponse=modelResponse)
+    elif model == "huozi3":
+        result = format_to_dict_huozi3(modelResponse=modelResponse)
     print(f"result:{result}")
 
     receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
@@ -195,6 +226,7 @@ def preGenerate_text(request):
         url = data.get('url')
         query_sentence = data.get('content')
         qtype = data.get('qType')
+        model = data.get('model')
         file_name = del_symbols(url=url)
         file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\raw_content\\{file_name}.txt")
         index_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\vector_store\\{file_name}.index")
@@ -238,7 +270,10 @@ def preGenerate_text(request):
         print("未选择题目类型!")
         exit()
     
-    result = format_to_dict(modelResponse=modelResponse)
+    if model == "glm":
+        result = format_to_dict_glm(modelResponse=modelResponse)
+    elif model == "huozi3":
+        result = format_to_dict_huozi3(modelResponse=modelResponse)
     print(f"result:{result}")
         
     return HttpResponse(json.dumps({'stem':result['stem'],'analysis':result['analysis'],'answer':result['answer']}))
@@ -290,7 +325,7 @@ def chat_with_model_glm4(request):
 
     data = json.loads(request.body)
     content = data.get('content')
-
+    model = data.get('model')
     # matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name='readme',query_sentence=content,query_k=2,threshold=1.5) 
     # response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),matchedList[0])
     response = Chat_with_GLM4_to_instruction(os.getenv("ZHIPU_KEY"),content)

@@ -37,7 +37,7 @@ export default {
             nextPosition: -10000,
             showMode: "question",//页面内路由使用，分question,chat和preinstall
             messages: [],//对话使用列表
-            model: "活字3",//使用模型
+            model: "huozi3",//使用模型
             //如下两个是测试用的，用完即删除
             text: '',
             image: null,
@@ -314,7 +314,7 @@ export default {
                                 console.log("error")
                             }
                         }
-                        else if (this.currentUrl && this.model === "活字3") {
+                        else if (this.currentUrl && this.model === "huozi3") {
                             console.log("!!!")
                             if (this.qType === 0) {
                                 console.log("xxx")
@@ -524,7 +524,7 @@ export default {
             </div>
             <div class="btn-box">
                 <div class="model-selection-btn-box"><select name="model" id="model" v-model="model">
-                        <option>活字3</option>
+                        <option>huozi3</option>
                         <option>glm</option>
                     </select></div>
                 <div class="btn-combination" title="上传文件">
