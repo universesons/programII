@@ -382,3 +382,21 @@ export const postAnswer_GLM = (stem,inputs,goldReference) => {
             console.log(error)
         })
 }
+
+export const rating = (id,rate) => {
+    let headers = {
+        
+    }
+    let data = {
+        rate:rate,
+        id:id
+    }
+    return messager.post(`rating`,data,{headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}

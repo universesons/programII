@@ -62,8 +62,12 @@ export default {
       this.showRatingPanel =!this.showRatingPanel;
     },
     rate() {
-        alert('You rated ' + this.rating + '.');
         this.showRatingPanel = false; // 点击提交后隐藏评价面板
+        apis.rating(this.contentId,this.rating).then(
+          alert("你的评价是："+ this.rating)
+        ).catch(
+          error=>{console.error(error)}
+        )
     },
     //更新显示内容函数
     updateContent(changes, namespace) {
@@ -217,8 +221,8 @@ export default {
         </div> -->
         <input type="range" min="0" max="5" step="1" v-model="rating" @mousemove="hoverRating">
             
-            <p>Your rating: {{ rating }}</p>
-            <button @click="rate">Submit</button>
+            <p>你的评分: {{ rating }}</p>
+            <button @click="rate">提交</button>
     </div>
     <div class="footer">
       <div class="small-btn-box">
@@ -408,7 +412,7 @@ input[type="radio"] {
   display: flex;
   width: 100%;
   height: 10%;
-  border:1px solid
+  /* border:1px solid */
 }
 
 .stars {

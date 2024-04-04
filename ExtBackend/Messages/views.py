@@ -469,6 +469,22 @@ def getUserInput_GLM(request):
         return HttpResponse('Invalid request')
 
 
+@csrf_exempt
+def user_rating(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        id = data.get('id')
+        rate = data.get('rate')
+        
+        q = Question.objects.get(id = id)
+        q.rate = rate
+        q.save()
+
+        return HttpResponse('success')
+    else:
+        return HttpResponse('Invalid request')
+
+
 #计算文件的hash作为唯一标识符
 def calculate_file_hash(file_path):
     with open(file_path, 'rb') as f:

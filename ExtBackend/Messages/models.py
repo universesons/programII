@@ -9,7 +9,7 @@ class Question(models.Model):
     position = models.IntegerField(default=0)
     answer = models.CharField(max_length=2000, default="")
     analysis = models.CharField(max_length=2000, default="")
-
+    rate = models.IntegerField(default=5)
     def __str__(self):
         return "Answer:" + self.answer + "\nAnalysis:" + self.analysis
     
