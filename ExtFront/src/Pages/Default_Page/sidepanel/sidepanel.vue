@@ -109,6 +109,7 @@ export default {
             if (this.read_mode == true) {
                 if (this.currentUrl && this.content) {
                     this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType ,this.model)
+                    console.log("测试1:",this.contentId)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -531,7 +532,7 @@ export default {
                     </select>
                     
                 </div>
-                <div v-if="loading && showMode==='question'" class="loading-animation"></div>
+                <!-- <div v-if="loading && showMode==='question'" class="loading-animation"></div> -->
                 <div class="btn-combination" title="上传文件">
                     <div class="other-btn-box"><button class="other-btn" @click=" this.$refs.fileInput.click()"><i
                                 class="bi bi-file-earmark-arrow-up"></i></button></div>
@@ -548,10 +549,12 @@ export default {
                         @paste="handlePaste"></textarea>
                     <img v-if="image" :src="image" style="height:50px;" />
                     
+                    <!-- <div v-if="loading && showMode==='question'" class="loading-animation"></div> -->
                     <div class="input-inner-btn-box">
                         
                         <button class="input-inner-button" @click="postMessage" :disabled="loading">
-                            <i class="bi bi-send"></i>       
+                            <div v-if="loading && showMode==='question'" class="loading-animation"></div>
+                            <i  v-else class="bi bi-send"></i>       
                         </button>
                     </div>
                 </div>
@@ -1101,9 +1104,10 @@ input[type="radio"]:checked+label .big-btn-display {
 
 .loading-animation {
     /* display: inline-block;s */
-    width: 40px;
-    height: 40px;
-    margin-right: 50px;
+    width: 20px;
+    height: 20px;
+    margin-left: 40%;
+    margin-bottom: 0px;
     border: 5px solid #ccc;
     border-radius: 50%;
     border-top-color: #333;

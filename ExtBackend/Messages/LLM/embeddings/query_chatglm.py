@@ -38,7 +38,15 @@ def query_using_chatglm(api_key,base_name,query_sentence:str,query_k,threshold):
     if D[0][0] > threshold:
         query_res.append("null")
     else:
+        print("1"*100)
+        print(I[0])
+        print(id_to_text)
         for i in I[0]:
-            query_res.append(id_to_text[i])
+            print("i:",i)
+            if i>=0:
+                print("`"*100)
+                print("i:",i)
+                query_res.append(id_to_text[i])
+
 
     return query_res

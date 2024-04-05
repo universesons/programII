@@ -65,8 +65,9 @@ def Chat_with_GLM4_to_instruction(api_key:str,chunk=None):
 
 def GenerateChoiceQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
-    # prompt_template =choicequestion(chunk)
-    prompt_template = main()+"上面是一些你可以借鉴的知识点，下面是你要出题所依据的信息，题目内容不可和示例样本内容相关："+chunk+'''
+    print("================================")
+    print(chunk)
+    prompt_template = main()+f"上面是一些你可以借鉴的知识点和示例，你要依据下面内容{chunk}出题，题目内容一定不可以和示例样本相关："+chunk+'''
     '生成内容请使用中文，生成题目尽可能为根据知识点生成的需要逻辑推理的应用题，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限)：。 </指令>\n'
             <格式>:
             题目:xxx...
