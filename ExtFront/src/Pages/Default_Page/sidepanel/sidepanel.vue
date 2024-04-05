@@ -109,6 +109,7 @@ export default {
             if (this.read_mode == true) {
                 if (this.currentUrl && this.content) {
                     this.contentId = await postUrlTextMessage(this.currentUrl, this.content, this.qType ,this.model)
+                    console.log("测试1:",this.contentId)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }

@@ -129,7 +129,7 @@ export default {
     // this.parseStem()
     // this.testttt()
     let param = JSON.parse(localStorage.getItem('contentId')).contentId
-    console.log(param)
+    console.log("param:",param)
     this.contentId = param.id
     this.ReceiveQuestion(this.contentId)
   },
@@ -327,11 +327,6 @@ export default {
   cursor: pointer;
   padding-top: 5px;
   box-sizing: border-box;
-}
-input[type="radio"]:checked +label{
-  /* background-color: rgb(188, 224, 255); */
-  /* color: blue; */
-  /* font-size: larger; */
 }
 .option:hover{
   background-color: rgba(0, 0, 0, 0.1); 
