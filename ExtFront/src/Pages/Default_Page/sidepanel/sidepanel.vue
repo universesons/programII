@@ -116,7 +116,7 @@ export default {
                 this.startTime.to_second = this.calculateToSeconds(this.startTime.hour, this.startTime.minute, this.startTime.second)
                 this.endTime.to_second = this.calculateToSeconds(this.endTime.hour, this.endTime.minute, this.endTime.second)
                 if ((this.endTime.to_second >= this.startTime.to_second) && this.currentUrl) {
-                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType)
+                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -136,7 +136,7 @@ export default {
                 this.startTime.to_second = this.calculateToSeconds(this.startTime.hour, this.startTime.minute, this.startTime.second)
                 this.endTime.to_second = this.calculateToSeconds(this.endTime.hour, this.endTime.minute, this.endTime.second)
                 if ((this.endTime.to_second >= this.startTime.to_second) && this.currentUrl) {
-                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType)
+                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -156,7 +156,7 @@ export default {
                 this.startTime.to_second = this.calculateToSeconds(this.startTime.hour, this.startTime.minute, this.startTime.second)
                 this.endTime.to_second = this.calculateToSeconds(this.endTime.hour, this.endTime.minute, this.endTime.second)
                 if ((this.endTime.to_second >= this.startTime.to_second) && this.currentUrl) {
-                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType)
+                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }
@@ -176,7 +176,7 @@ export default {
                 this.startTime.to_second = this.calculateToSeconds(this.startTime.hour, this.startTime.minute, this.startTime.second)
                 this.endTime.to_second = this.calculateToSeconds(this.endTime.hour, this.endTime.minute, this.endTime.second)
                 if ((this.endTime.to_second >= this.startTime.to_second) && this.currentUrl) {
-                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType)
+                    this.contentId = await postUrlVideoMessage(this.currentUrl, this.startTime.to_second, this.endTime.to_second, this.qType,this.model)
                     localStorage.setItem('contentId', JSON.stringify({ contentId: this.contentId }))
                 }
             }

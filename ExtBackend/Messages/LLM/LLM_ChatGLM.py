@@ -23,7 +23,7 @@ def get_answer_data_file_path():
     return os.path.join(os.path.dirname(__file__), 'opro_main', 'data', 'Question_data','selections.json')
 ##如果用户觉得好，就调用这个函数
 def add_choice_data(chunk,modelResponse):
-    new_dict=add_dict_to_data(chunk+",依据上述内容出一道选择题",format_to_dict(modelResponse)['stem']+format_to_dict(modelResponse)['answer']+format_to_dict(modelResponse)['analysis'])
+    new_dict=add_dict_to_data(chunk+",依据上述内容出一道选择题",format_to_dict_glm(modelResponse)['stem']+format_to_dict_glm(modelResponse)['answer']+format_to_dict_glm(modelResponse)['analysis'])
     selection_file_path = get_choice_data_file_path()
     print(selection_file_path)
     add_dictionary_to_json(selection_file_path, new_dict)
@@ -102,7 +102,7 @@ def GenerateProgrammingQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     prompt_template = f'''
     '<指令>请根据选取片段的主要知识点，生成一道编程练习题，使用语言为Python语言,限定Python版本为3.9。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
-            '生成内容请使用中文，生成题目为代码补全类型题目，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"<input>"表示被挖空位置)：。 </指令>\n'
+            '生成内容请使用中文，生成题目为代码补全类型题目，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"<input>"表示需要填空位置)：。 </指令>\n'
             <格式>:
             题目:xxx...
             代码:xxx<input>xxx...
@@ -117,15 +117,17 @@ def GenerateProgrammingQuestion(chunk):
 def GenerateGapFillingQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     prompt_template = f'''            
-    '<指令>请根据选取片段的主要知识点，生成一道填空题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
-            '生成内容请使用中文，生成题目为根据知识点生成的原文填空，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"_"表示被挖空位置)：。 </指令>\n'
+    '<特殊要求>由于填空部分需要使用正则表达式解析，因此请使用“@@”符号来代替，不要使用其他任何符号，否则会导致解析错误</特殊要求>
+    <指令>请根据选取片段的主要知识点，生成一道填空题。若选取片段为'null',请说 “题目选取范围有误，请重新选取:)”，'
+            '生成内容请使用中文，生成题目为根据知识点生成的原文填空，填空部分使用符号@@标记使得可以使用正则表达式解析，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限,"_"表示需要填空位置)：。 </指令>\n'
             <格式>:
-            题目:xxx<gap>xxx...其中<gap>表示被挖空部分，如题目
+            题目:xxx“@@”xxx...其中“@@”表示需要填空部分，
+            需要填空部分代替符号:“@@”，不要有任何其它符号(不包括引号)，尤其是禁止使用"_"代替需要填空部分
             答案:第一处:xxx\n第二处:xxx\n...
             解析:xxx...
             </格式>
-            <参考题目格式1>“插入元素<gap>时，为了维护栈的单调性，需要依次弹出所有小于<gap>的元素?'其中<gap>为待输入部分”</参考题目格式1>
-            <参考题目格式2>“在平面上的一个直角三角形中，两个直角边边长的平方加起来等于斜边长的平方，即<gap>”。</参考题目格式2>
+            <参考题目格式1>“插入元素“@@”时，为了维护栈的单调性，需要依次弹出所有小于“@@”的元素?'其中“@@”为待输入部分”</参考题目格式1>
+            <参考题目格式2>“在平面上的一个直角三角形中，两个直角边边长的平方加起来等于斜边长的平方，即“@@”'其中“@@”为待输入部分”。</参考题目格式2>
     <片段>{chunk}</片段>'''
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
     return modelResponse

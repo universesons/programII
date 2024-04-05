@@ -144,6 +144,7 @@ def post_contents_video_glm(request):
         end_time = data.get('endTime')
         qtype = data.get('qType')
         model = data.get('model')
+        print("data:",data)
         bv_number = extract_bv(url)
         file_name = del_symbols(url=url)
         file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),  f"LLM\\knowledge_base\\raw_content\\{file_name}.txt")
@@ -156,7 +157,7 @@ def post_contents_video_glm(request):
         # 没找到那就先构建向量数据库,提取字幕信息写为raw_content
         print("视频数据缺失,即将开始构建...")
 
-        SESSDATA = "c30fed15%2C1727069552%2C85da9%2A32CjDa1oc0KZbMeeKY9CHjWZiofMAs2gEfjQrrBnaI9JcsUT3t-MG1Yuo5LZmEaO9aA_USVlY2N0tIUS1fT1pXWFdhOHRUT3M5Y2MyU3lxUy1VOTcyUERuSm9UdnkwLTBhUGF5WDNZRnVMV0V1cERTZkVBZ1RYSmVaQW00clpfWG01WWJkd0RfSl9nIIEC"
+        SESSDATA = "d447bb6f%2C1727633597%2Cc1aaa%2A42CjCzDU_dWvYc53gFg6gRe12T1yoCyto7GsZlPLl_LpcQWnKY4kRQx5J44hSvTXMS_BYSVi1IUnBicWppOWd6am1fbU5LMzI1eU94NV8tc0szT1BWQTJ2RUdfUWZLWk9NRk9hcllCOTJBY2tRaWNFeUFnRFpnaG94dlB4MEFHd0ZPUlQzM3E1bnRRIIEC"
 
         subtitle_url = asyncio.run(get_download_url(bv_number=bv_number,sessData=SESSDATA))# 自动化获取SESSDATA
         download_subtitle_file(subtitle_url=subtitle_url,bv_number=bv_number)
@@ -207,8 +208,11 @@ def post_contents_video_glm(request):
         exit()
     if model == "glm":
         result = format_to_dict_glm(modelResponse=modelResponse)
+        print(result)
     elif model == "huozi3":
         result = format_to_dict_huozi3(modelResponse=modelResponse)
+    print("2"*100)
+    print("model:",model)
     print(f"result:{result}")
 
     receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 

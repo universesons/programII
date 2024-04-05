@@ -10,7 +10,7 @@ import time
 import json
 # from selenium import webdriver
 # from configs.config import SESSDATA
-SESSDATA = "c30fed15%2C1727069552%2C85da9%2A32CjDa1oc0KZbMeeKY9CHjWZiofMAs2gEfjQrrBnaI9JcsUT3t-MG1Yuo5LZmEaO9aA_USVlY2N0tIUS1fT1pXWFdhOHRUT3M5Y2MyU3lxUy1VOTcyUERuSm9UdnkwLTBhUGF5WDNZRnVMV0V1cERTZkVBZ1RYSmVaQW00clpfWG01WWJkd0RfSl9nIIEC"
+SESSDATA = "d447bb6f%2C1727633597%2Cc1aaa%2A42CjCzDU_dWvYc53gFg6gRe12T1yoCyto7GsZlPLl_LpcQWnKY4kRQx5J44hSvTXMS_BYSVi1IUnBicWppOWd6am1fbU5LMzI1eU94NV8tc0szT1BWQTJ2RUdfUWZLWk9NRk9hcllCOTJBY2tRaWNFeUFnRFpnaG94dlB4MEFHd0ZPUlQzM3E1bnRRIIEC"
 import json
 
 async def get_subtitle_for_bv(bv_number:str,sessData:str) -> dict:
@@ -59,6 +59,8 @@ def download_subtitle_file(subtitle_url:str,bv_number:str):
         print("视频信息提取成功！")
     except:
         traceback.print_exc()
+        print("请求失败！请检查该视频是否存在字幕或SESSDATA是否过期")
+        exit()
 
 '''获取指定范围内的字幕并连接为字符串'''
 def get_subtitles_in_range(subtitle_file_path:str, start_time:str, end_time:str) -> str:
