@@ -5,9 +5,28 @@ from .embeddings.query_chatglm import query_using_chatglm
 import json
 import re
 from .opro_main.opro.run_script import main
+from .opro_main.data.add_data_choice import add_dictionary_to_json
 api_key = os.getenv("ZHIPU_KEY")
 logging.basicConfig(level=logging.INFO)
-
+##输入str转换为字典加入opro——data中
+def add_dict_to_data(input_str,output_str):
+    new_dict = {"input": input_str,"output":output_str}
+    return new_dict
+##得到路径
+def get_choice_data_file_path():
+    return os.path.join(os.path.dirname(__file__), 'opro_main', 'data', 'Question_data','selections.json')
+def get_fillinggap_data_file_path():
+    return os.path.join(os.path.dirname(__file__), 'opro_main', 'data', 'Question_data','selections.json')
+def get_programming_data_file_path():
+    return os.path.join(os.path.dirname(__file__), 'opro_main', 'data', 'Question_data','selections.json')
+def get_answer_data_file_path():
+    return os.path.join(os.path.dirname(__file__), 'opro_main', 'data', 'Question_data','selections.json')
+##如果用户觉得好，就调用这个函数
+def add_choice_data(chunk,modelResponse):
+    new_dict=add_dict_to_data(chunk+",依据上述内容出一道选择题",format_to_dict(modelResponse)['stem']+format_to_dict(modelResponse)['answer']+format_to_dict(modelResponse)['analysis'])
+    selection_file_path = get_choice_data_file_path()
+    print(selection_file_path)
+    add_dictionary_to_json(selection_file_path, new_dict)
 def Chat_with_GLM4(api_key:str, user_input:str, previous_messages:list=None):
     client = ZhipuAI(api_key=api_key)  
     messages = previous_messages if previous_messages else []
@@ -47,7 +66,7 @@ def Chat_with_GLM4_to_instruction(api_key:str,chunk=None):
 def GenerateChoiceQuestion(chunk):
     api_key = os.getenv("ZHIPU_KEY")
     # prompt_template =choicequestion(chunk)
-    prompt_template = main()+"下面是你要出题所依据的信息，题目内容不可和示例样本主题一致："+chunk+'''
+    prompt_template = main()+"上面是一些你可以借鉴的知识点，下面是你要出题所依据的信息，题目内容不可和示例样本内容相关："+chunk+'''
     '生成内容请使用中文，生成题目尽可能为根据知识点生成的需要逻辑推理的应用题，并且输出格式要求如下(其中"x"表示任意字符,"..."表示长度不限)：。 </指令>\n'
             <格式>:
             题目:xxx...
@@ -61,6 +80,8 @@ def GenerateChoiceQuestion(chunk):
             </格式>
     '''
     modelResponse = Chat_with_GLM4(api_key=api_key,user_input=prompt_template)
+    add_choice_data(chunk, modelResponse)
+    
     return modelResponse
     
 def GenerateAnswerQuestion(chunk):
