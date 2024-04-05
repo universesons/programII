@@ -22,7 +22,7 @@ export const postUrlTextMessage = (url,content,qType,model) => {
 }
 
 //b站视频模式
-export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
+export const postUrlVideoMessage = (url,startTime,endTime,qType,model) => {
     let headers = {
 
     }
@@ -30,7 +30,8 @@ export const postUrlVideoMessage = (url,startTime,endTime,qType) => {
         url:url,
         startTime:startTime,
         endTime:endTime,
-        qType:qType
+        qType:qType,
+        model:model
     }
     return messager.post(`postVideo`,data,{headers:headers})
         .then(response => {
@@ -56,14 +57,15 @@ export const postImgMessage = (formData) => {
         })
 }
 // 发送原内容先收到预生成题目
-export const PregenerateProblems = (url,content,qType) => {
+export const PregenerateProblems = (url,content,qType,model) => {
     let headers = {
         
     }
     let data = {
         url:url,
         content:content,
-        qType:qType
+        qType:qType,
+        model:model
     }
     return messager.post(`pregenerateProblems`,data,{headers: headers})
         .then(response => {
@@ -137,12 +139,13 @@ export const qpreInstallTest = (id) => {
 }
 
 // 小助手交谈函数
-export const chatWithModel = (content) => {
+export const chatWithModel = (content,model) => {
     let headers = {
 
     }
     let data = {
         content:content,
+        model:model
     }
     return messager.post(`chatWithModel`,data,{headers:headers})
         .then(response => {
@@ -371,6 +374,24 @@ export const postAnswer_GLM = (stem,inputs,goldReference) => {
         goldReference:goldReference
     }
     return messager.post(`postInputsGLM`,data,{headers: headers})
+        .then(response => {
+            console.log(response)
+            return response.data
+        })
+        .catch(error => {
+            console.log(error)
+        })
+}
+
+export const rating = (id,rate) => {
+    let headers = {
+        
+    }
+    let data = {
+        rate:rate,
+        id:id
+    }
+    return messager.post(`rating`,data,{headers: headers})
         .then(response => {
             console.log(response)
             return response.data

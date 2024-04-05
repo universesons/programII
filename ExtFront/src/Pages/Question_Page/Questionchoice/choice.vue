@@ -15,6 +15,8 @@ export default {
   data() {
     return {
       content:'',
+      showRatingPanel: false, //控制评价面板的显示与隐藏
+      rating:0, //用户评价的星级
       options:{},
       optionA:'显示错误',
       optionB:'显示错误',
@@ -54,6 +56,18 @@ export default {
     },
     //跳过
     skipQuestion() {
+    },
+    
+    toggleRatiingPanel(){
+      this.showRatingPanel =!this.showRatingPanel;
+    },
+    rate() {
+        this.showRatingPanel = false; // 点击提交后隐藏评价面板
+        apis.rating(this.contentId,this.rating).then(
+          alert("你的评价是："+ this.rating)
+        ).catch(
+          error=>{console.error(error)}
+        )
     },
     //更新显示内容函数
     updateContent(changes, namespace) {
@@ -200,9 +214,19 @@ export default {
         </div>
       </div>
     </div>
+    <div v-if="showRatingPanel" id="ratingPanel">
+        <p style="font-size: 15px; font-weight: 600;">请评价：</p>
+        <!-- <div class="stars" id="stars">
+            <span v-for="i in 5" class="star" @click="rate(i)">&#9733;</span>
+        </div> -->
+        <input type="range" min="0" max="5" step="1" v-model="rating" @mousemove="hoverRating">
+            
+            <p>你的评分: {{ rating }}</p>
+            <button @click="rate">提交</button>
+    </div>
     <div class="footer">
       <div class="small-btn-box">
-        <button class="small-btn" @click="gotoPage('../../../../../sidepanel.html')"><i class="bi bi-skip-end-circle"></i><br>跳过</button>
+        <button class="small-btn" @click="toggleRatiingPanel"><i class="bi bi-star-fill" style="color: rgb(240, 210, 51);"></i><br>评价</button>
       </div>
       <div class="small-btn-box">
         <button class="small-btn" @click="showAnswer"><i class="bi bi-eye"></i><br>查看答案</button>
@@ -211,6 +235,7 @@ export default {
         <button class="big-btn" @click="confirmQuestion"><i class="bi bi-check-all"></i><br>确认</button>
       </div>
     </div>
+    
   </div>
 </template>
 <style scoped>
@@ -387,7 +412,18 @@ input[type="radio"] {
   display: flex;
   width: 100%;
   height: 10%;
+  /* border:1px solid */
 }
+
+.stars {
+    unicode-bidi: bidi-override;
+    direction: ltr;
+}
+.star {
+    display: inline-block;
+    cursor: pointer;
+}
+
 .small-btn{
   border-radius: 15px;
   border: none;
