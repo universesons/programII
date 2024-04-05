@@ -92,10 +92,13 @@ def post_contents_page_glm(request):
             vectorize_chatglm(api_key=os.getenv("ZHIPU_KEY"),seperator='',chunk_size=400,chunk_overlap=10,raw_content_name=f"{file_name}.txt",base_name=file_name)
             print("构建完毕")
         # 创建新的Page对象并保存到数据库
-    matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=1) #base_name怎么确定？
+    matchedList = query_using_chatglm(api_key=os.getenv("ZHIPU_KEY"),base_name=file_name,query_sentence=query_sentence,query_k=2,threshold=2) #base_name怎么确定？
     print("匹配完毕")
+    print(matchedList)
     if qtype == 0:
         if model == "glm":
+            print("-"*100)
+            print(matchedList[0])
             modelResponse = GenerateChoiceQuestion(matchedList[0]) #用0吗？0应该是最匹配的片段
         elif model == "huozi3":
             modelResponse = GenerateChoiceQuestion_huozi3(matchedList[0]) 
@@ -129,6 +132,8 @@ def post_contents_page_glm(request):
     receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
                         analysis=result['analysis'])
     receive_msg.save()
+    print("3"*100)
+    print(receive_msg.id)
 
         
     return HttpResponse(json.dumps({"id": receive_msg.id}))
@@ -214,8 +219,6 @@ def post_contents_video_glm(request):
     receive_msg = Question(qstem=result['stem'], qtype=qtype,url=url_msg, answer=result['answer'], 
                         analysis=result['analysis'])
     receive_msg.save()
-
-        
     return HttpResponse(json.dumps({"id": receive_msg.id}))
 
 @csrf_exempt
