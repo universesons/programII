@@ -152,7 +152,7 @@ export default {
     <div class="analysis-box" v-if="isShowAnswer===true">
       <div class="analysis">
         <div>模型分析结果:</div>
-          <div v-html="markdown.render(modelAnalysis)" style="color: aqua;"></div>
+          <div v-html="markdown.render(modelAnalysis)" style="color: red;"></div>
         <!-- {{ modelAnalysis }} -->
         <div>标准答案:</div>
           <div v-html="markdown.render(questionAnalysis)"></div>
