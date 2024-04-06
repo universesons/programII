@@ -25,7 +25,7 @@ def get_answer_data_file_path():
 def add_choice_data(chunk,modelResponse):
     new_dict=add_dict_to_data(chunk+",依据上述内容出一道选择题",format_to_dict_glm(modelResponse)['stem']+format_to_dict_glm(modelResponse)['answer']+format_to_dict_glm(modelResponse)['analysis'])
     selection_file_path = get_choice_data_file_path()
-    print(selection_file_path)
+    # print(selection_file_path)
     add_dictionary_to_json(selection_file_path, new_dict)
 def Chat_with_GLM4(api_key:str, user_input:str, previous_messages:list=None):
     client = ZhipuAI(api_key=api_key)  

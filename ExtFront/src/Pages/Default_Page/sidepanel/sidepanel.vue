@@ -38,7 +38,7 @@ export default {
             nextPosition: -10000,
             showMode: "question",//页面内路由使用，分question,chat和preinstall
             messages: [],//对话使用列表
-            model: "huozi3",//使用模型
+            model: "glm",//使用模型
             //如下两个是测试用的，用完即删除
             text: '',
             image: null,
