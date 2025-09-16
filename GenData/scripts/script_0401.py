@@ -105,7 +105,7 @@ if __name__ == '__main__':
             data['human_answer'] = input_answer
             #获取模型的答案
             response=client.chat.completions.create(
-                model="glm-4",
+                model="glm-4-flash-250414",
                 messages=[
                     {"role":"user","content":"题目："+question+"A："+option_A+"B："+option_B+"C："+option_C+"D："+option_D+"。请你给出这道选择题的答案，直接给出你最后选择的选项A/B/C/D即可,不需要给出解释,也不需要复述选项"}
                 ]

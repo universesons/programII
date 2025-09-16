@@ -14,7 +14,7 @@ export const postUrlTextMessage = (url,content,qType,model) => {
     return messager.post(`postText`,data,{headers: headers})
         .then(response => {
             console.log(response)
-            alert("题目已经生成，点击查看题目"+response.data)
+            // alert("题目已经生成，点击查看题目")
             return response.data
         })
         .catch(error => {

@@ -196,6 +196,7 @@ export default {
     align-items: center;
   }
 
+
   .problem-section,
   .editor-section {
     width: 100%;

@@ -28,7 +28,7 @@ def getInstructionIOs(instruction:str, input:str):
 
     try:
         response = client.chat.completions.create(
-            model="glm-4", 
+            model="glm-4-flash-250414", 
             messages=messages,
         )
     except ZhipuAIError as e:

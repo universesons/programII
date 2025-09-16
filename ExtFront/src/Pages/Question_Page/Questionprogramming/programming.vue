@@ -16,6 +16,8 @@ export default{
   data(){
     return{
       content:'',
+      showRatingPanel: false, //控制评价面板的显示与隐藏
+      rating:0, //用户评价的星级
       questionStem:'编程题题干(代码填空)',
       questionAnswer:'答案',
       questionAnalysis:'解析',
@@ -41,6 +43,13 @@ export default{
     },
     showAnswer(){
       this.isShowAnswer = !this.isShowAnswer
+    },
+    toggleRatiingPanel(){
+      this.showRatingPanel =!this.showRatingPanel;
+    },
+    rate() {
+        alert('You rated ' + this.rating + '.');
+        this.showRatingPanel = false; // 点击提交后隐藏评价面板
     },
     //根据题目id调取题目
     ReceiveQuestion(QuestionId){
@@ -97,6 +106,13 @@ export default{
       <div class="analysis">
         <div v-html="markdown.render(questionAnalysis)"></div>
       </div>
+    </div>
+    <div v-if="showRatingPanel" id="ratingPanel">
+        <p style="font-size: 15px; font-weight: 600;">请评价：</p>
+        <input type="range" min="0" max="5" step="1" v-model="rating" @mousemove="hoverRating">
+            
+            <p>Your rating: {{ rating }}</p>
+            <button @click="rate">Submit</button>
     </div>
     <div class="footer">
       <div class="small-btn-box">

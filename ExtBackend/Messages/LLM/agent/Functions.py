@@ -16,7 +16,7 @@ def parse_function_call(client, tools, model_response, messages):
             "tool_call_id":tool_call.id
         })
         response = client.chat.completions.create(
-            model="glm-4",  # 填写需要调用的模型名称
+            model="glm-4-flash-250414",  # 填写需要调用的模型名称
             messages=messages,
             tools=tools,
         )

@@ -10,7 +10,7 @@ import time
 import json
 # from selenium import webdriver
 # from configs.config import SESSDATA
-SESSDATA = "4b1cd2cf%2C1727942028%2Cfde0a%2A42CjADPW9WFUW9yAOdInhwlXvCVUqn6X1AUqtQfG_UQNGqF12HU0ugqOCWMNMSaLGiNZ0SVlRLN0FhMDBhcW0zUHd0RngtSFB3RFEwd0JuUTU3djUzMmRSSk9LSHExOEhXRXgtZTRUQzRsd3JpWVV4LWZoVG1fZU9ZOU5zMm1NVHJLazNjbkM3bmxnIIEC"
+SESSDATA = "8e700c13%2C1727954315%2C89ebf%2A41CjDHLaHUJver64KgkVVrhU9a8CbdR4yxP0H6WNoJ7KY3may_D_19maRdSs73rGJLPegSVmlaTjBHVXM5M0tCX2gwVDlaM19XWVA1TG1QSWhpTlZTTnd5akdYVzYyMkp0bFhaRmxsY3A4S3VXOW5vRzNYUkFqOXIzLUxjTXQ0M2xIV2EwbHlLWWhRIIEC"
 import json
 
 async def get_subtitle_for_bv(bv_number:str,sessData:str) -> dict:

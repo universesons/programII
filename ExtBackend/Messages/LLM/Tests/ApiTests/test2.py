@@ -17,7 +17,7 @@ messages = [
 
 llm = ChatZhipuAI(
     temperature=0.95,
-    model="glm-4"
+    model="glm-4-flash-250414"
 )
 
 llm(messages)

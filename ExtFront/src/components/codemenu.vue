@@ -13,7 +13,7 @@
   import { ref } from 'vue';
   
   const isOpen = ref(false);
-  const buttonText = ref('C++');
+  const buttonText = ref('Python');
   // const items = ref([
   //   { id: 1, text: 'python' },
   //   { id: 2, text: 'C++'}

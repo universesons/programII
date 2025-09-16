@@ -12,7 +12,7 @@ messages.append({"role": "system", "content": "不要假设或猜测传入函数
 messages.append({"role": "user", "content": "请帮我运行以下python代码，看看结果是什么，并解释其原因：\nprint('hello world')"})
 
 response = client.chat.completions.create(
-    model="glm-4",  # 填写需要调用的模型名称
+    model="glm-4-flash-250414",  # 填写需要调用的模型名称
     messages=messages,
     tools=tools,
 )
@@ -28,7 +28,7 @@ messages.append({"role": "system", "content": "不要假设或猜测传入函数
 messages.append({"role": "user", "content": "请帮我运行以下python代码，看看结果是什么，并解释其原因：\nprin('hello world')"})
 
 response = client.chat.completions.create(
-    model="glm-4",  # 填写需要调用的模型名称
+    model="glm-4-flash-250414",  # 填写需要调用的模型名称
     messages=messages,
     tools=tools,
 )

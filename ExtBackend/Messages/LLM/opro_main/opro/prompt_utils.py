@@ -150,7 +150,7 @@ def generate_token(apikey:str,exp_seconds:int):
     algorithm="HS256",
     headers={"alg":"HS256","sign_type":"SIGN"}
   )
-# def call_chatglm4(input_text,model="glm-4",max_decode_steps=50,temperature=0.8):
+# def call_chatglm4(input_text,model="glm-4-flash-250414",max_decode_steps=50,temperature=0.8):
 #     apikey="f5520224a77d7d1df6c1bb6e6b0485f1.wj1qDYZ8tdeSQUfb"
 #     exp_seconds=100000
 #     tokens=generate_token(apikey,exp_seconds)
@@ -177,7 +177,7 @@ def generate_token(apikey:str,exp_seconds:int):
 #     print("calling sucess")
     
 def call_chatglm4(
-  input_text, model="glm-4",max_decode_steps=50,temperature=0.8
+  input_text, model="glm-4-flash-250414",max_decode_steps=50,temperature=0.8
 ):
   "调用智谱ai"
   client=ZhipuAI(api_key="610fa972690b79f26e33d5f4d1d37ecf.6C8i6HUc5YdCWEuB")

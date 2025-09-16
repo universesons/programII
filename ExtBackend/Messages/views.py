@@ -1,7 +1,7 @@
 import os
 import json
 from django.shortcuts import get_object_or_404
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.utils import timezone
 # from .LLM.SparkApi import input_text
 from django.views.decorators.csrf import csrf_exempt
@@ -10,7 +10,7 @@ from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
 
 from .models import Question, Page,PreInstallQuestion
-
+from .models import HarmfulContentDetection,UserFeedback
 from .LLM.embeddings.query_chatglm import query_using_chatglm
 from .LLM.embeddings.vectorize_chatglm import vectorize_chatglm
 
@@ -30,7 +30,7 @@ from .reptail.scripts.download_page_text import crawl_webpage
 from .LLM.LLM_ChatGLM import Chat_with_GLM4_to_instruction
 
 from .LLM.agent.Functions import python_inter,parse_function_call 
-
+from .LLM.harmful_content_detector import check_harmful_content
 import hashlib
 import asyncio
 
@@ -162,7 +162,7 @@ def post_contents_video_glm(request):
         # 没找到那就先构建向量数据库,提取字幕信息写为raw_content
         print("视频数据缺失,即将开始构建...")
 
-        SESSDATA = "4b1cd2cf%2C1727942028%2Cfde0a%2A42CjADPW9WFUW9yAOdInhwlXvCVUqn6X1AUqtQfG_UQNGqF12HU0ugqOCWMNMSaLGiNZ0SVlRLN0FhMDBhcW0zUHd0RngtSFB3RFEwd0JuUTU3djUzMmRSSk9LSHExOEhXRXgtZTRUQzRsd3JpWVV4LWZoVG1fZU9ZOU5zMm1NVHJLazNjbkM3bmxnIIEC"
+        SESSDATA = "8e700c13%2C1727954315%2C89ebf%2A41CjDHLaHUJver64KgkVVrhU9a8CbdR4yxP0H6WNoJ7KY3may_D_19maRdSs73rGJLPegSVmlaTjBHVXM5M0tCX2gwVDlaM19XWVA1TG1QSWhpTlZTTnd5akdYVzYyMkp0bFhaRmxsY3A4S3VXOW5vRzNYUkFqOXIzLUxjTXQ0M2xIV2EwbHlLWWhRIIEC"
 
         subtitle_url = asyncio.run(get_download_url(bv_number=bv_number,sessData=SESSDATA))# 自动化获取SESSDATA
         download_subtitle_file(subtitle_url=subtitle_url,bv_number=bv_number)
@@ -491,6 +491,221 @@ def user_rating(request):
     else:
         return HttpResponse('Invalid request')
 
+
+@csrf_exempt
+def post_contents_page_glm_with_check(request):
+    """处理选中文本的新函数，包含有害内容检测"""
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            selected_text = data.get('selectedText', '')
+            url = data.get('url', '')
+            
+            if not selected_text:
+                return JsonResponse({
+                    'success': False,
+                    'error': '没有选中的文本'
+                })
+            
+            # 首先进行有害内容检测
+            harm_detection_result = check_harmful_content(selected_text)
+            
+            # 保存检测记录到数据库
+            detection_record = HarmfulContentDetection.objects.create(
+                url=url,
+                selected_text=selected_text,
+                is_harmful=harm_detection_result['is_harmful'],
+                harm_types=harm_detection_result['harm_type'],
+                confidence=harm_detection_result['confidence'],
+                reasons=harm_detection_result['reasons'],
+                suggestions=harm_detection_result['suggestions']
+            )
+            
+            response_data = {
+                'success': True,
+                'selected_text': selected_text,
+                'detection_id': detection_record.id,
+                'harm_detection': harm_detection_result
+            }
+            
+            if harm_detection_result['is_harmful']:
+                # 如果检测到有害内容，返回警告信息
+                response_data.update({
+                    'warning': True,
+                    'message': '检测到可能的有害或误导信息',
+                    'harm_types': harm_detection_result['harm_type'],
+                    'suggestions': harm_detection_result['suggestions'],
+                    'confidence': harm_detection_result['confidence']
+                })
+            else:
+                # 如果内容安全，继续原有的处理流程
+                try:
+                    # 调用原有的内容处理逻辑
+                    # 您需要根据实际的函数名进行调整
+                    response_data.update({
+                        'content_safe': True,
+                        'message': '内容检测安全，可以正常处理'
+                    })
+                except Exception as e:
+                    response_data.update({
+                        'processing_error': True,
+                        'error': f'处理内容时出错: {str(e)}'
+                    })
+            
+            return JsonResponse(response_data)
+            
+        except json.JSONDecodeError:
+            return JsonResponse({
+                'success': False,
+                'error': '无效的JSON数据'
+            })
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'error': f'处理请求时出错: {str(e)}'
+            })
+    else:
+        return JsonResponse({
+            'success': False,
+            'error': '只支持POST请求'
+        })
+
+@csrf_exempt
+def check_harmful_text(request):
+    """专门用于检测有害内容的API端点"""
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            text = data.get('text', '')
+            url = data.get('url', '')
+            
+            if not text:
+                return JsonResponse({
+                    'success': False,
+                    'error': '文本不能为空'
+                })
+            
+            result = check_harmful_content(text)
+            
+            # 保存检测记录
+            detection_record = HarmfulContentDetection.objects.create(
+                url=url,
+                selected_text=text,
+                is_harmful=result['is_harmful'],
+                harm_types=result['harm_type'],
+                confidence=result['confidence'],
+                reasons=result['reasons'],
+                suggestions=result['suggestions']
+            )
+            
+            return JsonResponse({
+                'success': True,
+                'detection_id': detection_record.id,
+                'result': result
+            })
+            
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'error': str(e)
+            })
+    else:
+        return JsonResponse({
+            'success': False,
+            'error': '只支持POST请求'
+        })
+
+@csrf_exempt
+def submit_feedback(request):
+    """提交用户反馈"""
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            detection_id = data.get('detection_id')
+            feedback_type = data.get('feedback_type')
+            comment = data.get('comment', '')
+            
+            detection = HarmfulContentDetection.objects.get(id=detection_id)
+            
+            UserFeedback.objects.create(
+                detection=detection,
+                feedback_type=feedback_type,
+                comment=comment
+            )
+            
+            # 更新检测记录的用户反馈字段
+            detection.user_feedback = feedback_type
+            detection.save()
+            
+            return JsonResponse({
+                'success': True,
+                'message': '反馈提交成功'
+            })
+            
+        except HarmfulContentDetection.DoesNotExist:
+            return JsonResponse({
+                'success': False,
+                'error': '检测记录不存在'
+            })
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'error': str(e)
+            })
+    else:
+        return JsonResponse({
+            'success': False,
+            'error': '只支持POST请求'
+        })
+
+@csrf_exempt
+def get_detection_history(request):
+    """获取检测历史记录"""
+    if request.method == 'GET':
+        try:
+            url = request.GET.get('url', '')
+            page = int(request.GET.get('page', 1))
+            page_size = int(request.GET.get('page_size', 10))
+            
+            queryset = HarmfulContentDetection.objects.all()
+            if url:
+                queryset = queryset.filter(url__icontains=url)
+            
+            start = (page - 1) * page_size
+            end = start + page_size
+            records = queryset[start:end]
+            
+            data = []
+            for record in records:
+                data.append({
+                    'id': record.id,
+                    'url': record.url,
+                    'selected_text': record.selected_text[:100] + '...' if len(record.selected_text) > 100 else record.selected_text,
+                    'detection_time': record.detection_time.strftime('%Y-%m-%d %H:%M:%S'),
+                    'is_harmful': record.is_harmful,
+                    'harm_types': record.harm_types,
+                    'confidence': record.confidence,
+                    'user_feedback': record.user_feedback
+                })
+            
+            return JsonResponse({
+                'success': True,
+                'data': data,
+                'total': queryset.count(),
+                'page': page,
+                'page_size': page_size
+            })
+            
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'error': str(e)
+            })
+    else:
+        return JsonResponse({
+            'success': False,
+            'error': '只支持GET请求'
+        })
 
 #计算文件的hash作为唯一标识符
 def calculate_file_hash(file_path):
